@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 2 课 键盘地图与找键 · 零基础钢琴弹奏</title>
+<script>window.__errors=[];window.addEventListener('error',function(e){window.__errors.push(String((e&&e.message)||e)+(e&&e.lineno?(' @line '+e.lineno):'')+(e&&e.filename?(' '+String(e.filename).split('/').pop()):''));});</script>
+<link rel="stylesheet" href="assets/book.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2a4a7f">
+
+</head>
+<body data-chlabel="第 2 课" data-chtitle="键盘地图与找键" data-page="l02_keyboard.html">
+<div id="progress"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44484e"/></marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9a9ea4"/></marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5f9600"/></marker>
+    <marker id="arr-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker>
+    <marker id="arr-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker>
+    <marker id="arr-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00b894"/></marker>
+    <marker id="arr-s5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ee7fac"/></marker>
+    <marker id="arr-s6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#008a17"/></marker>
+    <marker id="arr-s7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a4ce2"/></marker>
+    <marker id="arr-s8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ec4647"/></marker>
+  </defs>
+</svg>
+<header class="topbar">
+  <button class="tbtn toc-btn" id="tocBtn" type="button">☰ 目录</button>
+  <span class="brand"><a href="index.html">零基础钢琴弹奏</a></span>
+  <span class="crumb" id="crumb"></span>
+  <span class="vol" title="音量">音量 <input id="volRange" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="音量"></span>
+  <button class="tbtn" id="stopAll" type="button" title="停止当前所有声音">■ 停止</button>
+  <span class="navbtns"><a class="tbtn" rel="prev" href="l01_posture.html" title="第 1 课 你的 FP-18、坐姿与手型">‹ 上一页</a><a class="tbtn" rel="next" href="l03_beat.html" title="第 3 课 稳定的拍子：数、拍、在一个键上弹">下一页 ›</a></span>
+</header>
+<div class="layout" id="top">
+  <nav class="toc" id="toc" aria-label="目录"><a class="home" href="index.html">⌂ 封面与总目录</a>
+<div class="part">前言与开课准备</div><ol>
+<li class="l2" data-page="00_preface.html"><a href="00_preface.html">前言：怎样用这本书，怎样练琴<span class="rd"></span></a></li>
+<li class="l2" data-page="01_intro.html"><a href="01_intro.html">导论：一张图看完全程<span class="rd"></span></a></li>
+<li class="l2" data-page="02_setup.html"><a href="02_setup.html">开课准备：把琴、iPad 和书准备好<span class="rd"></span></a></li>
+</ol>
+<div class="part">阶段 0 · 坐到琴前</div><ol>
+<li class="l2" data-page="l01_posture.html"><a href="l01_posture.html"><span class="no">1</span>你的 FP-18、坐姿与手型<span class="rd"></span></a></li>
+<li class="l2 cur open" data-page="l02_keyboard.html"><a href="l02_keyboard.html"><span class="no">2</span>键盘地图与找键<span class="rd"></span></a><ol><li class="l3"><a href="#sec-l02-move">动作讲解：黑键地图、七个音名、八度编号与非连奏</a></li><li class="l3"><a href="#sec-l02-drills">分解练习</a></li><li class="l3"><a href="#sec-l02-etudes">练习曲：六张“键盘谱”</a></li><li class="l3"><a href="#sec-l02-strands">三线任务：唱 C、黑键上自由弹、听左右</a></li><li class="l3"><a href="#sec-l02-theory">当下的知识：音名、八度与中央 C</a></li><li class="l3"><a href="#sec-l02-plan">这一课怎么练</a></li><li class="l3"><a href="#sec-l02-pass">过关</a></li><li class="l3"><a href="#sec-l02-remedy">没过关怎么办</a></li></ol></li>
+<li class="l2" data-page="l03_beat.html"><a href="l03_beat.html"><span class="no">3</span>稳定的拍子：数、拍、在一个键上弹<span class="rd"></span></a></li>
+<li class="l2" data-page="l04_first_piece.html"><a href="l04_first_piece.html"><span class="no">4</span>三个黑键上的第一首曲子<span class="rd"></span></a></li>
+<li class="l2" data-page="x0_exam.html"><a href="x0_exam.html"><span class="no">0考</span>阶段 0 综合课与考核<span class="rd"></span></a></li>
+</ol>
+<div class="part">阶段 1 · 一只手，五个音</div><ol>
+<li class="l2" data-page="l05_c_position.html"><a href="l05_c_position.html"><span class="no">5</span>右手 C 位置：第一条连奏的旋律<span class="rd"></span></a></li>
+<li class="l2" data-page="l06_four_four.html"><a href="l06_four_four.html"><span class="no">6</span>4/4 拍：长音、休止与延音线<span class="rd"></span></a></li>
+<li class="l2" data-page="l07_three_four.html"><a href="l07_three_four.html"><span class="no">7</span>3/4 拍、附点二分音符与弱起<span class="rd"></span></a></li>
+<li class="l2" data-page="l08_left_hand.html"><a href="l08_left_hand.html"><span class="no">8</span>左手 C 位置与低音谱表<span class="rd"></span></a></li>
+<li class="l2" data-page="l09_middle_c.html"><a href="l09_middle_c.html"><span class="no">9</span>双手接力与中央 C 位置<span class="rd"></span></a></li>
+<li class="l2" data-page="l10_intervals.html"><a href="l10_intervals.html"><span class="no">10</span>按音程读谱、伸指换位与视奏入门<span class="rd"></span></a></li>
+<li class="l2" data-page="x1_exam.html"><a href="x1_exam.html"><span class="no">1考</span>阶段 1 综合课与考核<span class="rd"></span></a></li>
+</ol>
+<div class="part">阶段 2 · 两只手一起</div><ol>
+<li class="l2" data-page="l11_hands_together.html"><a href="l11_hands_together.html"><span class="no">11</span>双手同时（一）：右手旋律，左手长音<span class="rd"></span></a></li>
+<li class="l2" data-page="l12_hands_rhythm.html"><a href="l12_hands_rhythm.html"><span class="no">12</span>双手同时（二）：左手四分音符，两手节奏不同<span class="rd"></span></a></li>
+<li class="l2" data-page="l13_eighths.html"><a href="l13_eighths.html"><span class="no">13</span>八分音符<span class="rd"></span></a></li>
+<li class="l2" data-page="l14_dotted_quarter.html"><a href="l14_dotted_quarter.html"><span class="no">14</span>附点四分音符<span class="rd"></span></a></li>
+<li class="l2" data-page="l15_bass_patterns.html"><a href="l15_bass_patterns.html"><span class="no">15</span>左手双音与低音型；看和弦字母弹根音<span class="rd"></span></a></li>
+<li class="l2" data-page="l16_g_d_positions.html"><a href="l16_g_d_positions.html"><span class="no">16</span>G 位置、D 位置与升号<span class="rd"></span></a></li>
+<li class="l2" data-page="l17_f_position.html"><a href="l17_f_position.html"><span class="no">17</span>F 位置、降号、临时记号与还原号；曲中换位置<span class="rd"></span></a></li>
+<li class="l2" data-page="x2_exam.html"><a href="x2_exam.html"><span class="no">2考</span>阶段 2 综合课与考核<span class="rd"></span></a></li>
+</ol>
+<div class="part">阶段 3 · 和弦：给旋律一个“底”</div><ol>
+<li class="l2" data-page="l18_first_chords.html"><a href="l18_first_chords.html"><span class="no">18</span>第一批和弦：C、F、G<span class="rd"></span></a></li>
+<li class="l2" data-page="l19_minor_triads.html"><a href="l19_minor_triads.html"><span class="no">19</span>小三和弦：Am、Dm、Em<span class="rd"></span></a></li>
+<li class="l2" data-page="l20_four_loops.html"><a href="l20_four_loops.html"><span class="no">20</span>流行歌的四条循环<span class="rd"></span></a></li>
+<li class="l2" data-page="l21_c_scale.html"><a href="l21_c_scale.html"><span class="no">21</span>穿指与跨指：C 大调音阶<span class="rd"></span></a></li>
+<li class="l2" data-page="l22_inversions.html"><a href="l22_inversions.html"><span class="no">22</span>转位与就近连接（右手）<span class="rd"></span></a></li>
+<li class="l2" data-page="l23_pop_texture.html"><a href="l23_pop_texture.html"><span class="no">23</span>流行织体（一）：右手和弦、左手根音；G、F 大调的调内和弦<span class="rd"></span></a></li>
+<li class="l2" data-page="l24_octaves.html"><a href="l24_octaves.html"><span class="no">24</span>流行织体（二）：左手八度与右手重复和弦<span class="rd"></span></a></li>
+<li class="l2" data-page="l25_pedal.html"><a href="l25_pedal.html"><span class="no">25</span>踏板入门与“低音—和弦”左手型<span class="rd"></span></a></li>
+<li class="l2" data-page="l26_lead_sheet.html"><a href="l26_lead_sheet.html"><span class="no">26</span>看“旋律 + 和弦”谱：五线谱与简谱，弹独奏式<span class="rd"></span></a></li>
+<li class="l2" data-page="l27_first_singing.html"><a href="l27_first_singing.html"><span class="no">27</span>第一次自弹自唱<span class="rd"></span></a></li>
+<li class="l2" data-page="x3_exam.html"><a href="x3_exam.html"><span class="no">3考</span>阶段 3 综合课与考核<span class="rd"></span></a></li>
+</ol>
+<div class="part">阶段 4 · 手指与表现力</div><ol>
+<li class="l2" data-page="l28_g_d_scales.html"><a href="l28_g_d_scales.html"><span class="no">28</span>G、D 大调音阶：两个八度与双手反向<span class="rd"></span></a></li>
+<li class="l2" data-page="l29_f_scale.html"><a href="l29_f_scale.html"><span class="no">29</span>F 大调音阶与双手同向<span class="rd"></span></a></li>
+<li class="l2" data-page="l30_broken_chords.html"><a href="l30_broken_chords.html"><span class="no">30</span>分解和弦伴奏型<span class="rd"></span></a></li>
+<li class="l2" data-page="l31_a_minor.html"><a href="l31_a_minor.html"><span class="no">31</span>a 小调<span class="rd"></span></a></li>
+<li class="l2" data-page="l32_e_d_minor.html"><a href="l32_e_d_minor.html"><span class="no">32</span>e、d 小调；小调伴奏与小调弹唱<span class="rd"></span></a></li>
+<li class="l2" data-page="l33_touch.html"><a href="l33_touch.html"><span class="no">33</span>触键与力度<span class="rd"></span></a></li>
+<li class="l2" data-page="l34_articulation.html"><a href="l34_articulation.html"><span class="no">34</span>连奏、断奏与乐句<span class="rd"></span></a></li>
+<li class="l2" data-page="l35_arpeggios.html"><a href="l35_arpeggios.html"><span class="no">35</span>主和弦琶音<span class="rd"></span></a></li>
+<li class="l2" data-page="l36_sixteenths.html"><a href="l36_sixteenths.html"><span class="no">36</span>十六分音符<span class="rd"></span></a></li>
+<li class="l2" data-page="l37_two_voices.html"><a href="l37_two_voices.html"><span class="no">37</span>两个声部与加线<span class="rd"></span></a></li>
+<li class="l2" data-page="l38_ht_scales.html"><a href="l38_ht_scales.html"><span class="no">38</span>双手两个八度的合手音阶<span class="rd"></span></a></li>
+<li class="l2" data-page="x4_exam.html"><a href="x4_exam.html"><span class="no">4考</span>阶段 4 综合课与考核<span class="rd"></span></a></li>
+</ol>
+<div class="part">阶段 5 · 流行钢琴的声音</div><ol>
+<li class="l2" data-page="l39_syncopation.html"><a href="l39_syncopation.html"><span class="no">39</span>切分与推拍<span class="rd"></span></a></li>
+<li class="l2" data-page="l40_pedal_jumps.html"><a href="l40_pedal_jumps.html"><span class="no">40</span>踏板进阶与左手跳跃<span class="rd"></span></a></li>
+<li class="l2" data-page="l41_open_broken.html"><a href="l41_open_broken.html"><span class="no">41</span>开放式分解与手的扩张<span class="rd"></span></a></li>
+<li class="l2" data-page="l42_sus_add9.html"><a href="l42_sus_add9.html"><span class="no">42</span>挂留、加九、斜杠低音线与持续低音<span class="rd"></span></a></li>
+<li class="l2" data-page="l43_bach_prelude.html"><a href="l43_bach_prelude.html"><span class="no">43</span>巴赫《C 大调前奏曲》BWV 846<span class="rd"></span></a></li>
+<li class="l2" data-page="l44_octave_melody.html"><a href="l44_octave_melody.html"><span class="no">44</span>右手八度与副歌加厚<span class="rd"></span></a></li>
+<li class="l2" data-page="l45_fills.html"><a href="l45_fills.html"><span class="no">45</span>填充、和弦外音与装饰音<span class="rd"></span></a></li>
+<li class="l2" data-page="l46_sevenths.html"><a href="l46_sevenths.html"><span class="no">46</span>七和弦：maj7、m7、7<span class="rd"></span></a></li>
+<li class="l2" data-page="l47_ballad_singing.html"><a href="l47_ballad_singing.html"><span class="no">47</span>抒情弹唱<span class="rd"></span></a></li>
+<li class="l2" data-page="l48_ballad_solo.html"><a href="l48_ballad_solo.html"><span class="no">48</span>完整的抒情钢琴独奏<span class="rd"></span></a></li>
+<li class="l2" data-page="x5_exam.html"><a href="x5_exam.html"><span class="no">5考</span>阶段 5 综合课与考核<span class="rd"></span></a></li>
+</ol>
+<div class="part">阶段 6 · 节奏与风格</div><ol>
+<li class="l2" data-page="l49_sixteenth_groups.html"><a href="l49_sixteenth_groups.html"><span class="no">49</span>十六分音符的组合与快速音型<span class="rd"></span></a></li>
+<li class="l2" data-page="l50_eight_beat.html"><a href="l50_eight_beat.html"><span class="no">50</span>8 beat 伴奏型<span class="rd"></span></a></li>
+<li class="l2" data-page="l51_sixteen_beat.html"><a href="l51_sixteen_beat.html"><span class="no">51</span>16 beat、切分柱式与推拍<span class="rd"></span></a></li>
+<li class="l2" data-page="l52_waltz_68.html"><a href="l52_waltz_68.html"><span class="no">52</span>3/4 与 6/8<span class="rd"></span></a></li>
+<li class="l2" data-page="l53_triplets.html"><a href="l53_triplets.html"><span class="no">53</span>三连音与 12/8<span class="rd"></span></a></li>
+<li class="l2" data-page="l54_roadmap.html"><a href="l54_roadmap.html"><span class="no">54</span>读流行钢琴谱：反复、房子、D.S. 与 Coda<span class="rd"></span></a></li>
+<li class="l2" data-page="l55_endings.html"><a href="l55_endings.html"><span class="no">55</span>终止与结尾公式<span class="rd"></span></a></li>
+<li class="l2" data-page="l56_intros.html"><a href="l56_intros.html"><span class="no">56</span>前奏、间奏、段落推进与填充库<span class="rd"></span></a></li>
+<li class="l2" data-page="l57_transpose.html"><a href="l57_transpose.html"><span class="no">57</span>移调<span class="rd"></span></a></li>
+<li class="l2" data-page="l58_singing_plus.html"><a href="l58_singing_plus.html"><span class="no">58</span>弹唱进阶<span class="rd"></span></a></li>
+<li class="l2" data-page="x6_exam.html"><a href="x6_exam.html"><span class="no">6考</span>阶段 6 综合课与考核<span class="rd"></span></a></li>
+</ol>
+<div class="part">阶段 7 · 即兴伴奏、扒歌与编配</div><ol>
+<li class="l2" data-page="l59_a_e_major.html"><a href="l59_a_e_major.html"><span class="no">59</span>新调（一）：A、E 大调<span class="rd"></span></a></li>
+<li class="l2" data-page="l60_flat_keys.html"><a href="l60_flat_keys.html"><span class="no">60</span>新调（二）：♭B、♭E、♭A 大调<span class="rd"></span></a></li>
+<li class="l2" data-page="l61_number_chords.html"><a href="l61_number_chords.html"><span class="no">61</span>数字和弦与九个调<span class="rd"></span></a></li>
+<li class="l2" data-page="l62_chord_charts.html"><a href="l62_chord_charts.html"><span class="no">62</span>看和弦谱即兴伴奏，凭耳朵弹熟悉的旋律<span class="rd"></span></a></li>
+<li class="l2" data-page="l63_capo.html"><a href="l63_capo.html"><span class="no">63</span>吉他谱与变调夹<span class="rd"></span></a></li>
+<li class="l2" data-page="l64_harmonize1.html"><a href="l64_harmonize1.html"><span class="no">64</span>给旋律配和弦（一）：I、IV、V、vi、ii 与终止<span class="rd"></span></a></li>
+<li class="l2" data-page="l65_harmonize2.html"><a href="l65_harmonize2.html"><span class="no">65</span>给旋律配和弦（二）：副属和弦与低音线<span class="rd"></span></a></li>
+<li class="l2" data-page="x7m_midcheck.html"><a href="x7m_midcheck.html"><span class="no">中7</span>阶段 7 中途检查<span class="rd"></span></a></li>
+<li class="l2" data-page="l66_transcribe1.html"><a href="l66_transcribe1.html"><span class="no">66</span>扒歌（一）：找调与扒旋律<span class="rd"></span></a></li>
+<li class="l2" data-page="l67_transcribe2.html"><a href="l67_transcribe2.html"><span class="no">67</span>扒歌（二）：低音线与四和弦循环<span class="rd"></span></a></li>
+<li class="l2" data-page="l68_transcribe3.html"><a href="l68_transcribe3.html"><span class="no">68</span>扒歌（三）：斜杠、副属、借用、升调与整首流程<span class="rd"></span></a></li>
+<li class="l2" data-page="l69_arrange1.html"><a href="l69_arrange1.html"><span class="no">69</span>编配（一）：抒情版<span class="rd"></span></a></li>
+<li class="l2" data-page="l70_arrange2.html"><a href="l70_arrange2.html"><span class="no">70</span>编配（二）：律动版与最后副歌升调<span class="rd"></span></a></li>
+<li class="l2" data-page="x7_graduation.html"><a href="x7_graduation.html"><span class="no">毕</span>毕业考核<span class="rd"></span></a></li>
+</ol>
+<div class="part">阶段 8 · 选修：色彩、律动与即兴</div><ol>
+<li class="l2" data-page="l71_rnb_colors.html"><a href="l71_rnb_colors.html"><span class="no">71</span>九和弦、挂留与 2-5-1：R&amp;B 抒情的色彩<span class="rd"></span></a></li>
+<li class="l2" data-page="l72_reharm.html"><a href="l72_reharm.html"><span class="no">72</span>经过和弦与重配和声<span class="rd"></span></a></li>
+<li class="l2" data-page="l73_blues.html"><a href="l73_blues.html"><span class="no">73</span>摇摆与布鲁斯<span class="rd"></span></a></li>
+<li class="l2" data-page="l74_jazz.html"><a href="l74_jazz.html"><span class="no">74</span>爵士入门与《爱乐之城》<span class="rd"></span></a></li>
+<li class="l2" data-page="l75_improv.html"><a href="l75_improv.html"><span class="no">75</span>即兴旋律<span class="rd"></span></a></li>
+</ol>
+<div class="part">结语与附录</div><ol>
+<li class="l2" data-page="99_epilogue.html"><a href="99_epilogue.html">结语：毕业之后<span class="rd"></span></a></li>
+<li class="l2" data-page="a_chords.html"><a href="a_chords.html"><span class="no">A</span>和弦指位速查<span class="rd"></span></a></li>
+<li class="l2" data-page="b_patterns.html"><a href="b_patterns.html"><span class="no">B</span>伴奏型库<span class="rd"></span></a></li>
+<li class="l2" data-page="c_progressions.html"><a href="c_progressions.html"><span class="no">C</span>和弦进行库<span class="rd"></span></a></li>
+<li class="l2" data-page="d_repertoire.html"><a href="d_repertoire.html"><span class="no">D</span>曲目总表<span class="rd"></span></a></li>
+<li class="l2" data-page="e_records.html"><a href="e_records.html"><span class="no">E</span>练习与过关记录<span class="rd"></span></a></li>
+<li class="l2" data-page="f_glossary.html"><a href="f_glossary.html"><span class="no">F</span>术语表<span class="rd"></span></a></li>
+<li class="l2" data-page="g_devices.html"><a href="g_devices.html"><span class="no">G</span>设备与工具指南<span class="rd"></span></a></li>
+</ol></nav>
+  <main id="main">
+<section class="chapter" id="ch-l02" data-short="找键" data-omit="piece">
+<p class="part-line">阶段 0 · 坐到琴前</p>
+<h2><span class="chno">第 2 课</span>键盘地图与找键</h2>
+<nav class="roadmap" aria-label="全书路线图（你在这里）"><a class="done" href="00_preface.html" title="前言与开课准备">准备</a><a class="here" href="l01_posture.html" title="阶段 0 · 坐到琴前" aria-current="step">0 琴前</a><a class="todo" href="l05_c_position.html" title="阶段 1 · 一只手，五个音">1 单手</a><a class="todo" href="l11_hands_together.html" title="阶段 2 · 两只手一起">2 双手</a><a class="todo" href="l18_first_chords.html" title="阶段 3 · 和弦：给旋律一个“底”">3 和弦</a><a class="todo" href="l28_g_d_scales.html" title="阶段 4 · 手指与表现力">4 手指</a><a class="todo" href="l39_syncopation.html" title="阶段 5 · 流行钢琴的声音">5 流行</a><a class="todo" href="l49_sixteenth_groups.html" title="阶段 6 · 节奏与风格">6 节奏</a><a class="todo" href="l59_a_e_major.html" title="阶段 7 · 即兴伴奏、扒歌与编配">7 伴奏</a><a class="todo" href="l71_rnb_colors.html" title="阶段 8 · 选修：色彩、律动与即兴">8 选修</a><a class="todo" href="99_epilogue.html" title="结语与附录">附录</a></nav><nav class="roadmap stage" aria-label="本阶段的课"><a class="done" href="l01_posture.html" title="第 1 课：你的 FP-18、坐姿与手型">1 坐姿与手型</a><a class="here" href="l02_keyboard.html" title="第 2 课：键盘地图与找键" aria-current="step">2 找键</a><a class="todo" href="l03_beat.html" title="第 3 课：稳定的拍子：数、拍、在一个键上弹">3 拍子</a><a class="todo" href="l04_first_piece.html" title="第 4 课：三个黑键上的第一首曲子">4 第一首曲子</a><a class="todo" href="x0_exam.html" title="阶段 0 考核：阶段 0 综合课与考核">考核</a></nav>
+
+<div class="coord">
+  <div class="coord-title">本课坐标</div>
+  <div class="coord-row"><span class="k">前情回顾</span><div class="v"><a class="xref" href="l01_posture.html">第 1 课</a>里你设好了琴，坐姿和手型通过了 8 项自检；会用手臂重量落键，按住时手腕推得动（甩腕检查）；手指的编号 1–5 已经练到听见就动。你还用过一个“地标”：键盘中间那组两个一组的黑键，左边紧挨着的白键是中央 C；也在三个一组的黑键上练过 2、3、4 指的落键（<a class="xref" href="l01_posture.html#drill-l01-3">分解练习 3</a>）。</div></div>
+  <div class="coord-row"><span class="k">本课新学</span><div class="v">唯一的主要新难点是<b>按音名和八度找键</b>（先练 C2–C6 的白键，之后扩到 C2–C7）。配套的三件小事：黑键“两个一组、三个一组”的地图；七个音名 C D E F G A B 与八度编号（中央 C 是 C4）；第一种弹法<b>非连奏</b>：每个音弹完就放松，让琴键把手指送回来。</div></div>
+  <div class="coord-row"><span class="k">学完你能</span><div class="v">看到“E5”“A2”“G3”这样的名字，3 秒内在 C2–C6 的白键里找到那个键（之后在每次练琴的维护块里练到 C2–C7、每题 2 秒，阶段 0 考核时要求）；说出任何一个白键的名字和编号；闭着眼睛摸出黑键的两个一组和三个一组；两只手轮流，在黑键组上用非连奏弹 2-3 指和 2-3-4 指；唱出你弹的 C；听一个音，说出它在中央 C 的左边还是右边。</div></div>
+  <div class="coord-row"><span class="k">核心过关项</span><div class="v">★ 找键：C2–C6 的白键，30 题，每题 3 秒内，正确率 ≥ 95%；★ 闭眼摸出黑键的两个一组和三个一组，10 次全对，并通过动作三查。</div></div>
+</div>
+
+<p>先听一个声音：<button class="mt-play" data-notes="C1/2 z/2 C2/2 z/2 C3/2 z/2 C4/2 z/2 C5/2 z/2 C6/2 z/2 C7/2 z/2 C8*2" data-tempo="90">从最低的 C 一路弹到最高的 C</button>。这八个音听上去像“同一个音”一层一层地升高，它们都叫 <b>C</b>。钢琴有 88 个键，可是名字只有七个字母，再加一个表示“第几层”的数字，就能给每个键起一个独一无二的名字，比如 C4、E5、A2。学会这套名字，你就能看懂书里每一句“右手拇指放在 G4 上”，以后读五线谱时，谱上的每个音也都对应其中一个名字。</p>
+<p>这一课先练到“看见名字，3 秒内手就到了”（C2–C6 的白键），之后在每次练琴的维护块里再提速到 2 秒、扩到 C2–C7。听上去要记很多，其实规律只有两条：<b>黑键是两个一组、三个一组交替排列的</b>，用它们当地标就能认出七个字母；<b>每过一个 C，数字就加 1</b>，用它来认“第几层”。你还会学第一种真正的弹法：非连奏。第 4 课的第一首曲子就用它来弹。</p>
+
+<h3 id="sec-l02-move">动作讲解：黑键地图、七个音名、八度编号与非连奏</h3>
+<p>这一节分六步：先看清黑键的排列，再用它认出七个字母，然后给每一层编号；接着练找键时身体怎么动、第一种弹法非连奏，最后练闭着眼睛摸黑键。每一步都请在琴上跟着做。</p>
+
+<h4 id="sec-l02-groups">第一步：黑键是两个一组、三个一组</h4>
+<p>看着 FP-18 的键盘，从左往右扫一遍黑键：它们不是均匀排开的，而是<b>两个挨在一起、三个挨在一起</b>，交替出现。两组之间隔着的地方，两个白键之间没有黑键，所以缝隙看上去宽一些（<a class="xref" href="#fig-l02-groups">图 2.1</a>）。整台琴上，两个一组的有 7 组，三个一组的有 7 组，最左边还有一个单独的黑键，一共 36 个黑键；白键有 52 个；合起来正好 88 个。</p>
+<p>请做一遍：右手 2、3 指（或 2、3、4 指），从中央 C 附近开始往右，每遇到一组黑键，就把手指轻轻搭上去，不按下，嘴里说“二”或“三”，一直走到最右边；再用左手从中央 C 往左走到最左边。走完你会发现：二、三、二、三……从不连着出现两个“二”或两个“三”。</p>
+
+<figure class="fig" id="fig-l02-groups">
+  <div class="mt-piano" data-range="A0-B3" data-labels="none" data-marks="C#1 D#1 C#2 D#2 C#3 D#3" data-mark-text="_" data-color="s3" data-marks2="A#0 F#1 G#1 A#1 F#2 G#2 A#2 F#3 G#3 A#3" data-mark-text2="_" data-color2="s4"></div>
+  <div class="mt-piano" data-range="C4-C8" data-labels="none" data-marks="C#4 D#4 C#5 D#5 C#6 D#6 C#7 D#7" data-mark-text="_" data-color="s3" data-marks2="F#4 G#4 A#4 F#5 G#5 A#5 F#6 G#6 A#6 F#7 G#7 A#7" data-mark-text2="_" data-color2="s4"></div>
+  <figcaption><span class="fignum">图 2.1</span>FP-18 的 88 个键分成上下两行画出来：上面一行是左半边，下面一行接着是右半边（下面一行最左边的白键就是中央 C）。读图：青色圆点标的是两个一组的黑键，黄色圆点标的是三个一组的黑键，两种颜色从头到尾一直交替。上面一行最左边那个单独的黑键也标成黄色，因为它是一组三个黑键被琴的边缘“切掉”以后剩下的最后一个。</figcaption>
+</figure>
+
+<h4 id="sec-l02-names">第二步：两个地标 C 和 F，七个音名</h4>
+<p>白键的名字用七个字母：<b>C D E F G A B</b>，然后又从 C 开始，一直循环。中国读者通常按英文字母读，C 读“西”，G 读“鸡”。七个字母和黑键的关系固定不变，记住两个<b>地标</b>就能推出全部（<a class="xref" href="#fig-l02-octave">图 2.2</a>）：</p>
+<ul>
+<li><b>C 在两个一组的黑键的左边。</b>这两个黑键“家里”住着 C、D、E 三个白键：左边是 C，两个黑键中间是 D，右边是 E。</li>
+<li><b>F 在三个一组的黑键的左边。</b>这三个黑键“家里”住着 F、G、A、B 四个白键：左边是 F，第一、二个黑键中间是 G，第二、三个黑键中间是 A，右边是 B。</li>
+</ul>
+<p>E 和 F 之间、B 和 C 之间没有黑键，这就是两组黑键之间那道宽缝。从 C 往右念：C D E F G A B，再往右又是 C；从 C 往左念要倒着念：B A G F E D C。倒着念是很多人的弱点，请现在就念几遍：从 G 往左念 5 个（G F E D C），从 A 往左念 5 个（A G F E D），从 D 往左念 5 个（D C B A G）。</p>
+
+<figure class="fig" id="fig-l02-octave">
+<svg class="dg" viewBox="0 0 860 300" role="img" aria-label="一个八度的键盘：C D E 在两个一组的黑键周围，F G A B 在三个一组的黑键周围">
+<rect class="box" x="110" y="70" width="80" height="180"/><rect class="box" x="190" y="70" width="80" height="180"/><rect class="box" x="270" y="70" width="80" height="180"/><rect class="box" x="350" y="70" width="80" height="180"/><rect class="box" x="430" y="70" width="80" height="180"/><rect class="box" x="510" y="70" width="80" height="180"/><rect class="box" x="590" y="70" width="80" height="180"/><rect class="box" x="670" y="70" width="80" height="180"/>
+<rect class="notehead" x="166" y="70" width="48" height="110"/><rect class="notehead" x="246" y="70" width="48" height="110"/><rect class="notehead" x="406" y="70" width="48" height="110"/><rect class="notehead" x="486" y="70" width="48" height="110"/><rect class="notehead" x="566" y="70" width="48" height="110"/>
+<path class="ln2 k-s3" d="M166,58 L166,50 L294,50 L294,58"/>
+<text class="fs15 t-s3 b" x="230" y="40" text-anchor="middle">两个一组</text>
+<path class="ln2 k-s4" d="M406,58 L406,50 L614,50 L614,58"/>
+<text class="fs15 t-s4 b" x="510" y="40" text-anchor="middle">三个一组</text>
+<text class="fs13 t3" x="350" y="104" text-anchor="middle">无黑键</text>
+<text class="fs13 t3" x="670" y="104" text-anchor="middle">无黑键</text>
+<text class="fs24 b t-s1" x="150" y="234" text-anchor="middle">C</text>
+<text class="fs24 b" x="230" y="234" text-anchor="middle">D</text>
+<text class="fs24 b" x="310" y="234" text-anchor="middle">E</text>
+<text class="fs24 b t-s2" x="390" y="234" text-anchor="middle">F</text>
+<text class="fs24 b" x="470" y="234" text-anchor="middle">G</text>
+<text class="fs24 b" x="550" y="234" text-anchor="middle">A</text>
+<text class="fs24 b" x="630" y="234" text-anchor="middle">B</text>
+<text class="fs24 b t-s1" x="710" y="234" text-anchor="middle">C</text>
+<text class="fs14 t-s1" x="150" y="280" text-anchor="middle">两个黑键的左边</text>
+<text class="fs14 t-s2" x="390" y="280" text-anchor="middle">三个黑键的左边</text>
+<text class="fs14 t2" x="710" y="280" text-anchor="middle">又是 C，往上一层</text>
+</svg>
+<figcaption><span class="fignum">图 2.2</span>一个八度里的七个白键。读图：上方的括号标出两个一组（青色）和三个一组（黄色）的黑键；蓝色的 C 在两个一组的左边，橙色的 F 在三个一组的左边；E 和 F 之间、B 和 C 之间写着“无黑键”，那里就是两组黑键之间的宽缝。最右边又是一个 C，从它开始，同样的排列再来一遍。</figcaption>
+</figure>
+
+<h4 id="sec-l02-octaves">第三步：八度与编号，中央 C 是 C4</h4>
+<p>从一个 C 到右边下一个 C，正好经过一整套 C D E F G A B，这一段叫一个<b>八度</b>（数一数：从 C 数到下一个 C，连两头一共 8 个白键，“八度”的名字就是这么来的）。整台琴就像一栋楼，每个八度是一层，每层的七个白键是七个房间。为了说清楚是哪一层的哪个房间，每个白键的名字后面加一个数字：<b>楼层号</b>。规则只有一条：</p>
+<div class="callout key"><span class="tag">要点</span><p><b>楼层号在每一个 C 那里加 1。</b>从一个 C 开始往右，直到下一个 C 之前的那个 B，都属于同一层。所以 A、B 和它们<b>左边</b>的那个 C 用同一个号码。</p></div>
+<p>按这条规则，整台琴的编号见<a class="xref" href="#fig-l02-floors">图 2.3</a>：最左边的两个白键 A 和 B 自成一层，编号 0，叫 A0、B0；接着从第一个 C 开始是第 1 层（C1 到 B1）；……一直到第 7 层（C7 到 B7）；最右边单独一个 C，属于第 8 层，叫 C8。<b>中央 C 是 C4</b>：它是从左数第 4 个 C，也是第 4 层的第一个房间。这种写法叫<b>科学音高记号</b>，本书全程用它。</p>
+
+<figure class="fig" id="fig-l02-floors">
+<svg class="dg" viewBox="0 0 860 220" role="img" aria-label="88 个键分成九层：0 层只有 A0 和 B0，1 到 7 层各有七个白键，8 层只有 C8；中央 C 是第 4 层的第一个白键">
+<rect class="box2" x="20" y="70" width="31.5" height="60"/>
+<rect class="box" x="51.5" y="70" width="110.4" height="60"/>
+<rect class="box2" x="161.9" y="70" width="110.4" height="60"/>
+<rect class="box" x="272.3" y="70" width="110.4" height="60"/>
+<rect class="w-s2 k-s2" x="382.7" y="70" width="110.4" height="60" stroke-width="1.5"/>
+<rect class="box" x="493.1" y="70" width="110.4" height="60"/>
+<rect class="box2" x="603.5" y="70" width="110.4" height="60"/>
+<rect class="box" x="713.9" y="70" width="110.4" height="60"/>
+<rect class="box2" x="824.3" y="70" width="15.8" height="60"/>
+<text class="fs18 b" x="35.7" y="106" text-anchor="middle">0</text>
+<text class="fs18 b" x="106.7" y="106" text-anchor="middle">1</text>
+<text class="fs18 b" x="217.1" y="106" text-anchor="middle">2</text>
+<text class="fs18 b" x="327.5" y="106" text-anchor="middle">3</text>
+<text class="fs18 b t-s2" x="437.9" y="106" text-anchor="middle">4</text>
+<text class="fs18 b" x="548.3" y="106" text-anchor="middle">5</text>
+<text class="fs18 b" x="658.7" y="106" text-anchor="middle">6</text>
+<text class="fs18 b" x="769.1" y="106" text-anchor="middle">7</text>
+<text class="fs13 b" x="832.2" y="106" text-anchor="middle">8</text>
+<text class="fs13 t2" x="35.7" y="152" text-anchor="middle">A0 B0</text>
+<text class="fs13 t2" x="106.7" y="152" text-anchor="middle">C1–B1</text>
+<text class="fs13 t2" x="217.1" y="152" text-anchor="middle">C2–B2</text>
+<text class="fs13 t2" x="327.5" y="152" text-anchor="middle">C3–B3</text>
+<text class="fs13 t-s2 b" x="437.9" y="152" text-anchor="middle">C4–B4</text>
+<text class="fs13 t2" x="548.3" y="152" text-anchor="middle">C5–B5</text>
+<text class="fs13 t2" x="658.7" y="152" text-anchor="middle">C6–B6</text>
+<text class="fs13 t2" x="769.1" y="152" text-anchor="middle">C7–B7</text>
+<text class="fs13 t2" x="826" y="174" text-anchor="middle">C8</text>
+<line class="ln k-s2" x1="382.7" y1="40" x2="382.7" y2="66" marker-end="url(#arr-s2)"/>
+<text class="fs14 t-s2 b" x="382.7" y="30" text-anchor="middle">中央 C = C4</text>
+<text class="fs14 t2" x="430" y="206" text-anchor="middle">左边低、右边高；每过一个 C，楼层号加 1</text>
+</svg>
+<figcaption><span class="fignum">图 2.3</span>把 88 个键看成一栋九层的楼（示意，按白键的个数画出每层的宽度）。读图：每个方块是一层，方块里的大数字是楼层号，下面写着这一层从哪个键到哪个键；橙色的第 4 层从中央 C 开始。0 层只有 A0、B0 两个白键，8 层只有一个 C8。</figcaption>
+</figure>
+
+<p>最容易错的是 <b>A 和 B</b>。中央 C 左边紧挨着的两个白键是 B 和 A，它们在中央 C 的左边，所以属于第 3 层，叫 <b>B3、A3</b>，而不是 B4、A4。A4 在中央 C 的<b>右边</b>，要往右走过 D、E、F、G 才到。请在琴上找一找：中央 C 左边的 B3，右边的 A4，两个都弹一下。这一条想通了，编号就不会再错。</p>
+
+<p><b>找任何一个键，分两步：先定楼层，再找房间。</b>以 E5 为例：</p>
+<ol>
+<li><b>定楼层</b>：从中央 C（C4）出发，往右找下一个 C（下一组两个黑键的左边），那就是 C5，第 5 层从这里开始。</li>
+<li><b>找房间</b>：E 在两个一组的黑键的右边，所以 C5 右边那组两个黑键的右边，就是 E5。</li>
+</ol>
+<p>再以 A2 为例：从中央 C 往左数 C：C3、C2，两次就到了第 2 层的开头 C2；A 在三个一组的黑键里第二、三个黑键中间：从 C2 往右，先经过一组两个黑键，再遇到一组三个黑键，这组三个黑键的第二、三个之间，就是 A2。往左数楼层时，每经过一个 C 减 1；你会看到，离中央 C 越远，数的次数越多，所以找键要快，眼睛和手要先“跳”到大致的楼层，再用黑键找房间，而不是一个键一个键地数过去。</p>
+
+<figure class="fig" id="fig-l02-middle">
+  <div class="mt-piano" data-range="C3-B5" data-labels="white" data-marks="C4" data-mark-text="中" data-color="s2" data-marks2="E5 B3 A4" data-mark-text2="_" data-color2="s1"></div>
+  <figcaption><span class="fignum">图 2.4</span>中央 C 附近的三层：C3–B3、C4–B4、C5–B5，白键下面都写着名字。读图：橙色“中”是中央 C（C4）；三个蓝点是上文的例子：中央 C 左边的 B3、右边的 A4，以及第 5 层的 E5。点一点它们，再点一点它们旁边的键，边听边念名字。</figcaption>
+</figure>
+
+<h4 id="sec-l02-reach">第四步：找键时身体怎么动</h4>
+<p>找键是“眼睛先到，手后到”：眼睛先看清目标键，手臂再从肩膀带着手平移过去，落键仍然是第 1 课的手臂重量落键。具体有三点：</p>
+<ul>
+<li><b>平移，不要伸手指去够。</b>手离开上一个键后，整只手连同手腕、前臂一起移到目标键的正上方，手指保持弧度，再落下。不要把手留在原地、只伸长一个手指去够远处的键。</li>
+<li><b>够远处的键，从髋部倾斜上身。</b>找 A0 或 C8 这样两头的键时，不要挪琴凳，也不要扭腰，而是让上身从髋部微微往那一侧倾斜，另一侧的脚踩实撑住；弹完回到正中。手肘仍然在身体前方，不夹紧也不张开。</li>
+<li><b>左右手分工。</b>中央 C 左边的键一般用左手，右边的键用右手；中央 C 本身两只手都可以。这样两只手都不用横跨到身体的另一侧。</li>
+</ul>
+
+<h4 id="sec-l02-nonlegato">第五步：非连奏——每个音弹完就放松</h4>
+<p>到现在为止你只弹单个的音。要连着弹几个音，最先学的弹法叫<b>非连奏</b>（non-legato）：每个音都是一次完整的“落—放”，两个音之间有一点点空隙，像说话时字和字之间清清楚楚地分开（<a class="xref" href="#fig-l02-nonlegato">图 2.5</a>）。做法是在第 1 课落键的基础上，加上“放”和“移”：</p>
+<ol>
+<li><b>落</b>：手臂重量落键，到底就放松（第 1 课）。</li>
+<li><b>放</b>：按住的那一点点力也松掉，让琴键自己把手指推回来；手腕跟着轻轻往上起 1–2 厘米。手指不用主动抬，只是不再按着。</li>
+<li><b>移</b>：手在空中平移到下一个键的上方（如果下一个音就是同一个键，就留在原地）。</li>
+<li><b>落</b>：落下一个音，开始下一次循环。</li>
+</ol>
+<p>听一听两种弹法的区别：<button class="mt-play" data-notes="C4*3/4 z/4 D4*3/4 z/4 E4*3/4 z/4 D4*3/4 z/4 C4*2" data-tempo="80">非连奏</button>，每个音之间都有空隙；<button class="mt-play" data-notes="C4 D4 E4 D4 C4*2" data-tempo="80">连奏</button>，音和音之间不留空隙地接起来。连奏要到第 5 课才学，这一阶段只用非连奏。非连奏的空隙不要太大：每个音的声音应该占它那一份时间的一大半，空隙只是一点点，像轻轻的换气，而不是每弹一个音就停下来。</p>
+
+<figure class="fig" id="fig-l02-nonlegato">
+<svg class="dg" viewBox="0 0 860 260" role="img" aria-label="非连奏的动作与声音：每个音落下、放松、手腕轻轻抬起再移到下一个键，声音之间有一点点空隙">
+<rect class="box2" x="110" y="120" width="100" height="14" rx="2"/>
+<rect class="box2" x="330" y="120" width="100" height="14" rx="2"/>
+<rect class="box2" x="550" y="120" width="100" height="14" rx="2"/>
+<path class="ln2 k-s1" d="M60,60 C90,60 120,80 130,118 C136,124 142,124 148,118 C170,70 210,52 250,52 C300,52 330,80 350,118 C356,124 362,124 368,118 C390,70 430,52 470,52 C520,52 550,80 570,118 C576,124 582,124 588,118 C612,72 650,56 700,56"/>
+<circle class="f-s1" cx="139" cy="121" r="5"/>
+<circle class="f-s1" cx="359" cy="121" r="5"/>
+<circle class="f-s1" cx="579" cy="121" r="5"/>
+<text class="fs14 t-s1 b" x="100" y="100" text-anchor="middle">落</text>
+<text class="fs14 t-s2 b" x="182" y="86" text-anchor="middle">放</text>
+<text class="fs14 t2 b" x="250" y="40" text-anchor="middle">移</text>
+<text class="fs14 t-s1 b" x="320" y="100" text-anchor="middle">落</text>
+<text class="fs14 t-s2 b" x="402" y="86" text-anchor="middle">放</text>
+<text class="fs14 t2 b" x="470" y="40" text-anchor="middle">移</text>
+<text class="fs14 t-s1 b" x="540" y="100" text-anchor="middle">落</text>
+<text class="fs13 t3" x="760" y="60">指尖走过的路线</text>
+<line class="axis" x1="40" y1="200" x2="820" y2="200"/>
+<rect class="f-s6" x="139" y="186" width="168" height="14" rx="3" opacity="0.7"/>
+<rect class="f-s6" x="359" y="186" width="168" height="14" rx="3" opacity="0.7"/>
+<rect class="f-s6" x="579" y="186" width="168" height="14" rx="3" opacity="0.7"/>
+<text class="fs13 t-s6" x="223" y="226" text-anchor="middle">第 1 个音在响</text>
+<text class="fs13 t-s6" x="443" y="226" text-anchor="middle">第 2 个音在响</text>
+<text class="fs13 t-s6" x="663" y="226" text-anchor="middle">第 3 个音在响</text>
+<text class="fs13 t-s8" x="333" y="250" text-anchor="middle">小空隙</text>
+<text class="fs13 t-s8" x="553" y="250" text-anchor="middle">小空隙</text>
+<line class="ln k-s8" x1="333" y1="238" x2="333" y2="204"/>
+<line class="ln k-s8" x1="553" y1="238" x2="553" y2="204"/>
+</svg>
+<figcaption><span class="fignum">图 2.5</span>非连奏的动作和声音（侧视示意，三个灰色长条是三个琴键）。读图：上面的蓝线是指尖走过的路线：每到一个键就“落”下去（蓝色圆点），然后“放”，手腕带着手指轻轻起来，在空中“移”到下一个键。下面的绿色长条是每个音响着的时间：声音占了大半，两个音之间只留一点点空隙（红色竖线）。</figcaption>
+</figure>
+
+<h4 id="sec-l02-touch">第六步：闭着眼睛摸出黑键的分组</h4>
+<p>弹琴时眼睛大多要看谱，不能一直盯着键盘，所以手要学会“自己找路”。黑键比白键高、比白键窄，手指一摸就知道；而两组黑键之间那道宽缝，就是手指分辨“两个一组”和“三个一组”的依据（<a class="xref" href="#fig-l02-touch">图 2.6</a>）。做法：</p>
+<ol>
+<li>闭上眼睛。右手 2、3、4 指并拢、稍微放平，用指肚轻轻搭在中央 C 右边附近的黑键表面上，不按下去。</li>
+<li>手指贴着黑键表面，慢慢往右滑。滑过一组黑键时，手指会依次碰到两个或三个“台阶”，然后掉进一道宽缝（宽缝里是两个白键）。</li>
+<li>数清楚这一组有几个台阶：两个就是两个一组，三个就是三个一组。</li>
+<li>确认以后，把 2、3 指（两个一组）或 2、3、4 指（三个一组）放到这组黑键的中间部位，用非连奏把它们依次弹出来，睁开眼睛看一看对不对。</li>
+<li>左手同样做：从中央 C 左边附近开始，往左滑。</li>
+</ol>
+<p>滑的时候要轻：只用手指的重量贴着黑键，不要压着它们滑，也不要用指甲刮。指甲长的，最好剪短，后面弹黑键时也会舒服很多。</p>
+<p><b>测验时的三条规矩。</b>过关测的是“手自己找路”，所以每题都要从同样的条件开始：① 每题开始前双手放回腿上；② 听到提示、闭上眼睛以后，把手落在提示的那一侧、离中央 C 一到两个八度的任意地方（不要每次都落在同一个地方），再贴着黑键滑动找组；③ 闭眼要能核对：用一块薄布盖住手和琴键（布不挡手指滑动，这样最可靠），或者让录像拍到你的脸。先按分解练习 5 的三小步练熟，再做 5 秒限时的测验。</p>
+
+<figure class="fig" id="fig-l02-touch">
+<svg class="dg" viewBox="0 0 860 250" role="img" aria-label="俯视的黑键：组内的缝窄，两组之间的缝宽，手指靠宽缝分出两个一组和三个一组">
+<rect class="box" x="40" y="40" width="56" height="150"/><rect class="box" x="96" y="40" width="56" height="150"/><rect class="box" x="152" y="40" width="56" height="150"/><rect class="box" x="208" y="40" width="56" height="150"/><rect class="box" x="264" y="40" width="56" height="150"/><rect class="box" x="320" y="40" width="56" height="150"/><rect class="box" x="376" y="40" width="56" height="150"/><rect class="box" x="432" y="40" width="56" height="150"/><rect class="box" x="488" y="40" width="56" height="150"/><rect class="box" x="544" y="40" width="56" height="150"/><rect class="box" x="600" y="40" width="56" height="150"/><rect class="box" x="656" y="40" width="56" height="150"/><rect class="box" x="712" y="40" width="56" height="150"/><rect class="box" x="768" y="40" width="56" height="150"/>
+<rect class="notehead" x="79" y="40" width="34" height="94"/><rect class="notehead" x="135" y="40" width="34" height="94"/><rect class="notehead" x="247" y="40" width="34" height="94"/><rect class="notehead" x="303" y="40" width="34" height="94"/><rect class="notehead" x="359" y="40" width="34" height="94"/><rect class="notehead" x="471" y="40" width="34" height="94"/><rect class="notehead" x="527" y="40" width="34" height="94"/><rect class="notehead" x="639" y="40" width="34" height="94"/><rect class="notehead" x="695" y="40" width="34" height="94"/><rect class="notehead" x="751" y="40" width="34" height="94"/>
+<line class="ln k-s8" x1="169" y1="150" x2="247" y2="150"/>
+<text class="fs13 t-s8" x="208" y="168" text-anchor="middle">宽缝</text>
+<line class="ln k-s8" x1="393" y1="150" x2="471" y2="150"/>
+<text class="fs13 t-s8" x="432" y="168" text-anchor="middle">宽缝</text>
+<line class="ln k-s8" x1="561" y1="150" x2="639" y2="150"/>
+<text class="fs13 t-s8" x="600" y="168" text-anchor="middle">宽缝</text>
+<line class="ln k-s3" x1="113" y1="150" x2="135" y2="150"/>
+<text class="fs13 t-s3" x="124" y="168" text-anchor="middle">窄</text>
+<path class="ln2 k-s3" d="M79,30 L79,24 L169,24 L169,30"/>
+<text class="fs14 t-s3 b" x="124" y="18" text-anchor="middle">两个</text>
+<path class="ln2 k-s4" d="M247,30 L247,24 L393,24 L393,30"/>
+<text class="fs14 t-s4 b" x="320" y="18" text-anchor="middle">三个</text>
+<path class="ln2 k-s3" d="M471,30 L471,24 L561,24 L561,30"/>
+<text class="fs14 t-s3 b" x="516" y="18" text-anchor="middle">两个</text>
+<path class="ln2 k-s4" d="M639,30 L639,24 L785,24 L785,30"/>
+<text class="fs14 t-s4 b" x="712" y="18" text-anchor="middle">三个</text>
+<line class="ln k-s2" x1="250" y1="222" x2="420" y2="222" marker-end="url(#arr-s2)"/>
+<text class="fs14 t-s2" x="436" y="227">手指贴着黑键表面往右滑：台阶、台阶、宽缝……</text>
+</svg>
+<figcaption><span class="fignum">图 2.6</span>从上往下看的两个八度的黑键（示意）。读图：同一组里的黑键之间只隔着窄窄的一条（青色短线），两组之间隔着一道宽缝（红色长线），宽缝里是两个白键。闭眼时手指往右滑，数清楚掉进宽缝之前碰到了几个台阶，就知道这是两个一组还是三个一组。</figcaption>
+</figure>
+
+<ul class="pn-selfcheck" id="check-l02-find">
+<li>找键先定楼层（从中央 C 往左、往右数 C），再用黑键地标找房间。</li>
+<li>中央 C 左边紧挨着的是 B3、A3，不是 B4、A4。</li>
+<li>眼睛先看到目标键，手臂再带着整只手平移过去，手指不伸长去够。</li>
+<li>够两头的键时，上身从髋部倾斜，不挪琴凳、不扭腰，弹完回到正中。</li>
+<li>非连奏：每个音落—放—移，手腕随着每个音轻轻起落 1–2 厘米。</li>
+<li>闭眼摸黑键时只用手指的重量贴着滑，不压、不刮。</li>
+</ul>
+
+<div class="callout pit"><span class="tag">易错点</span><ul>
+<li><b>A、B 的楼层号写错</b>：把中央 C 左边的 B3 叫成 B4。记住“A、B 跟着左边的 C”。</li>
+<li><b>两个一组和三个一组看反</b>：找 F 时落到了 C 上（或者反过来）。先看清有几个黑键，再找左边的白键。</li>
+<li><b>倒着念字母卡住</b>：往左找键时，要倒着念 B A G F E D C。每次练琴先念两遍。</li>
+<li><b>非连奏变成“戳”</b>：为了让音分开，手指往下戳、往上弹，声音变得又短又硬。非连奏的空隙来自“放”，不是来自“戳”；声音仍然要占那一份时间的一大半。</li>
+<li><b>找键时手指先去、身体不动</b>：结果手腕往一边折，或者手臂伸得笔直。手要整只平移，远的时候上身跟着倾斜。</li>
+</ul></div>
+
+<p><b>受伤风险与限时。</b>这一课的动作都很轻，主要的风险来自两头：一是够最高、最低的键时扭腰、伸直手臂，二是一口气做太久的找键练习而一直耸着肩。所以找键一次做一组（10–30 题），组与组之间甩手、转转肩；上身倾斜去够两头的键，弹完马上回正；闭眼滑黑键只用手指的重量。练琴仍然每 25 分钟歇 5 分钟。疼痛规则照第 1 课（<a class="xref" href="l01_posture.html#tab-l01-pain">表 1.1</a>）：肌肉发酸、休息后消失 → 减量；关节或手腕疼、发麻、刺痛、没力气 → 立刻停；第二天还疼 → 这项技术停 2–3 天；反复出现 → 看医生。疼得厉害、肿胀，或麻木在停练一两天后仍不消退、夜里疼醒 → 不必等“反复出现”，尽快看医生。</p>
+<p><b>录像角度。</b>这一课带 ★ 的技术项是“闭眼摸出黑键的分组”，用<b>俯拍</b>录（一个人时手机夹在 iPad 右边斜着拍，见第 1 课）：看手指是不是先轻贴黑键表面滑动、摸到分组再落键，落键时手腕是不是仍然松的（盖着布测的那天，俯拍另录一轮不盖布的闭眼练习）。另外请用<b>侧面</b>录一段非连奏（例如巩固 2 的《三个黑键》）：看每个音之后手腕有没有轻轻起落 1–2 厘米、手指是不是被琴键送回来；再用<b>正面</b>录一次找两头的键（例如基础 1 的《所有的 C》）：看两边肩膀是不是一样高、上身倾斜后有没有回正。</p>
+
+<h4 id="sec-l02-camback">录像的另一种机位：从身后高处拍（要拍到屏幕和琴的两头时）</h4>
+<p>这一课有三项要录像、回放时一题一题对：<a href="#demo-l02-ends">两头的键</a>（麦克风听不准那么低、那么高的音，每个人都要录），还有没有麦克风时<a href="#demo-l02-find">找键</a>和<a href="#demo-l02-blind">闭眼摸黑键</a>的“按固定节奏报题”。这种录像要同时拍清三样东西：<b>iPad 屏幕上报出来的字</b>、<b>你按的键</b>（两头的键那一项，就是琴最左边 A0–B1 和最右边 D7–C8 那两段）、<b>你的两只手</b>。上面讲的俯拍——手机夹在谱架上 iPad 的右边——只拍得到两只手和中央 C 附近的键，拍不到 iPad 屏幕，也拍不全琴的两头，所以这几项要换一种机位：</p>
+<ol>
+<li><b>一个人拍</b>：把手机装在能升高的落地支架上（带三脚架的自拍杆也行），放在琴凳后面、稍微偏左或偏右一点，升到比你坐着时的头还高，镜头朝下，越过你的肩膀对着琴。</li>
+<li><b>开拍以前先看一眼画面</b>：屏幕上的字看得清，琴最左、最右的键都在画面里，两只手都拍得到——三样都看清了，再点“开始”。屏幕反光、字看不清，就把支架往旁边挪一点、换个角度。</li>
+<li><b>没有这样的支架</b>，请家人站在你身后，举着手机从你肩膀上方往下拍。</li>
+</ol>
+<p>两种机位各管各的：看手型、手腕、手指怎么动（动作三查、第 1 课的基准录像），用夹在 iPad 旁边的俯拍；要对“屏幕报的是哪个键、你按的是不是那个键”的，用从身后高处拍。闭眼摸黑键从身后拍不到脸，闭眼用薄布盖住手来核对。以后的课和考核里，没有麦克风时用“按固定节奏报题”加录像核对的（第 15 课的看字母弹根音，阶段 0、1、2 考核里的找键和闭眼摸黑键），都用这个机位。按固定节奏报题时，页面每报一题会响一声“嘀”：录像要把声音一起录进去，回放时数“嘀”声，也对得上是第几题。</p>
+
+<h3 id="sec-l02-drills">分解练习</h3>
+<p>五条分解练习，从“看黑键”到“念字母”，再到“找地标”“非连奏”和“闭眼摸黑键”，一条比一条多一点。每条都按第 1 课的规则落键，做完一条甩甩手。</p>
+
+<div class="pn-drill" id="drill-l02-1"><div class="dr-title">分解练习 1 · 看着数黑键：二、三、二、三</div>
+<p class="dr-goal">目标：一眼分清两个一组和三个一组，从琴的一头走到另一头不出错。</p>
+<ol>
+<li>右手从中央 C 往右：每到一组黑键，2、3 指或 2、3、4 指轻轻搭上去（不按），嘴里说“二”或“三”，一直走到最右边。</li>
+<li>左手从中央 C 往左走到最左边，最后那个单独的黑键说“一”。</li>
+<li>反过来：右手从最右边走回中央 C，左手从最左边走回中央 C。</li>
+</ol>
+<p class="dr-next">做到：来回各一遍，每组都说对，而且手是整只平移过去的，再做下一条。</p></div>
+
+<div class="pn-drill" id="drill-l02-2"><div class="dr-title">分解练习 2 · 音名接龙：正着念、倒着念、边念边摸</div>
+<p class="dr-goal">目标：七个字母往右、往左都能连着念，并且和白键对得上。</p>
+<ol>
+<li>只念不弹：从 C 往右念两轮（C D E F G A B C D E F G A B C），再从 C 往左倒着念两轮（C B A G F E D C B A G F E D C）。</li>
+<li>从任意字母开始：从 E 往右念 5 个，从 A 往左念 5 个，从 F 往左念 5 个，从 B 往右念 5 个。</li>
+<li>边念边摸：右手 3 指从中央 C 开始，每摸一个白键（不按）念一个字母，往右走到下一个 C；再往左走回中央 C，倒着念。</li>
+</ol>
+<p class="dr-next">做到：第 2 步四组都不卡壳，第 3 步来回一遍每个字母都和手指下的白键对上，再做下一条。</p></div>
+
+<div class="pn-drill" id="drill-l02-3"><div class="dr-title">分解练习 3 · 地标 C 和 F，再加 E 和 B</div>
+<p class="dr-goal">目标：在任何一层都能马上找到 C、F，以及紧挨着宽缝的 E、B。</p>
+<ol>
+<li>右手 3 指：从中央 C 往右，依次弹出每一层的 C（C5、C6、C7、C8），每弹一个念出它的名字。左手 3 指：从中央 C 往左弹出 C3、C2、C1。</li>
+<li>同样弹出所有的 F：右手 F4、F5、F6、F7，左手 F3、F2、F1。</li>
+<li>弹出所有的 E 和 B：它们都在宽缝的左边（E 在两个一组的右边，B 在三个一组的右边）。</li>
+<li>页面出题：用“这一课怎么练”里的<a href="#demo-l02-ladder">提速梯子</a>第 1 级（只出 C 和 F，C2–C6，不限时）做一组 10 题。页面用麦克风或 MIDI 听你弹的键，不用自己计时。</li>
+</ol>
+<p class="dr-next">做到：第 1 级一组 10 题全对，再做下一条。第 2 级（加 E、B，每题 4 秒）以后，按提速梯子每次练琴升一级。</p></div>
+
+<div class="pn-drill" id="drill-l02-4"><div class="dr-title">分解练习 4 · 非连奏的“落—放—移”</div>
+<p class="dr-goal">目标：把“落—放—移”连成一个流畅的动作，每个音之间有一点点空隙，手腕随着每个音轻轻起落。</p>
+<ol>
+<li>同一个键：右手 3 指在中央 C 上，落—放，再落—放，一共 8 次。“放”的时候手腕轻轻抬起 1–2 厘米，琴键把手指送回来。</li>
+<li>相邻的白键：右手 3 指弹 C4、D4、E4、D4、C4，每个音都是一次完整的“落—放—移”。</li>
+<li>黑键上：右手 2、3、4 指在中央 C 右边那组三个黑键上弹 2—3—4—3—2；左手 2、3、4 指在中央 C 左边那组上弹 2—3—4—3—2（左手 2 指在最右边的黑键上）。</li>
+</ol>
+<p class="dr-next">做到：第 3 步两只手各弹 3 遍，你听得出每两个音之间都有一点点空隙，每个音一样响，弹完甩手时手腕 3 秒内能晃起来，再做下一条。</p></div>
+
+<div class="pn-drill" id="drill-l02-5"><div class="dr-title">分解练习 5 · 闭眼摸黑键：三小步</div>
+<p class="dr-goal">目标：不看键盘，只靠手指摸出两个一组和三个一组，为过关项 2 做准备。每一步两只手都做（左手往左滑）。</p>
+<ol>
+<li><b>睁眼，边滑边报数</b>：2、3、4 指的指肚轻贴黑键表面，从中央 C 往右滑过两个八度；每碰到一个黑键说“一、二”或“一、二、三”，每掉进一道宽缝说“缝”。做到：滑过的 4 组都报对，再做下一步。</li>
+<li><b>闭眼，只摸不按</b>：从中央 C 附近开始，闭眼滑，滑过一组就说出“两个”或“三个”，睁眼核对。做到：连续 5 组都说对，再做下一步。</li>
+<li><b>闭眼，摸到以后按下一个</b>：请家人报“左手两个一组”“右手三个一组”这样的题（没人帮忙，就自己先想好一个题再闭眼）；双手先放回腿上，闭眼后把手落在那一侧离中央 C 一两个八度的地方，滑到那样的一组，按下其中一个黑键，睁眼核对。不限时。做到：10 次全对，再去做过关一节 5 秒限时的页面测验。</li>
+</ol>
+<p class="dr-next">做到：三步都达到标准，分解练习做完了。</p></div>
+
+<h3 id="sec-l02-etudes">练习曲：六张“键盘谱”</h3>
+<p>这一课还不需要节奏，所以六首练习曲都写成<b>键盘谱</b>：直接把要弹的键画在键盘上，圆点里的数字是手指的编号（基础 1–3 里是弹的顺序），蓝色是右手，绿色是左手。88 个键分成三行画：上面一行是 A0–B2（左手），中间一行是 C3–B5（中央 C 在这一行的中间，它左边归左手、它和它右边归右手），下面一行是 C6–C8（右手）。每首都可以点“听”先听一遍，速度是一秒一个音，你弹的时候可以更慢：每个音都要先找到、再落键，不求快。下一课才开始看谱子弹，你会看到一种只记节奏和手指的“一线谱”，这一课的键盘谱就是它旁边那张键盘图。曲目一节这一课省略：没有节奏，还弹不成一首完整的曲子；第 3 课学拍子，第 4 课弹第一首。</p>
+
+<figure class="fig" id="ex-l02-b1">
+  <div class="mt-piano" data-range="A0-B2" data-labels="c" data-marks="C1 C2" data-mark-text="1 2" data-color="s6"></div>
+  <div class="mt-piano" data-range="C3-B5" data-labels="c" data-marks="C3" data-mark-text="3" data-color="s6" data-marks2="C4 C5" data-mark-text2="4 5" data-color2="s1"></div>
+  <div class="mt-piano" data-range="C6-C8" data-labels="c" data-marks="C6 C7 C8" data-mark-text="6 7 8" data-color="s1"></div>
+  <p><button class="mt-play" data-notes="C1/2 z/2 C2/2 z/2 C3/2 z/2 C4/2 z/2 C5/2 z/2 C6/2 z/2 C7/2 z/2 C8*2" data-tempo="60">听：从 C1 到 C8</button></p>
+  <figcaption><span class="fignum">图 2.7</span>基础 1 ·《所有的 C》（本书原创）。练习重点：用地标“两个一组的左边”找出全部 8 个 C，并说出楼层号。读图：圆点里的数字是弹的顺序；绿色的 1–3 用左手 3 指，蓝色的 4–8 用右手 3 指。</figcaption>
+</figure>
+<ol class="howto">
+<li>先只念不弹：手指着图，从 1 到 8 念“C1、C2、C3、C4、C5、C6、C7、C8”。</li>
+<li>左手 3 指从 C1 开始，每个音“落—放—移”，弹到 C3；右手 3 指接着从中央 C 弹到 C8。每弹一个念出名字。</li>
+<li>反过来：右手从 C8 弹回中央 C，左手接着弹回 C1。</li>
+<li>看：每次都是眼睛先找到目标、手再平移过去；够 C1 和 C8 时上身从髋部倾斜，弹完回正。</li>
+<li>来回一遍不出错、每个 C 都念对名字，就可以做下一首。这里不计时，速度交给提速梯子。</li>
+</ol>
+
+<figure class="fig" id="ex-l02-b2">
+  <div class="mt-piano" data-range="A0-B2" data-labels="c" data-marks="F1 F2" data-mark-text="1 2" data-color="s6"></div>
+  <div class="mt-piano" data-range="C3-B5" data-labels="c" data-marks="F3" data-mark-text="3" data-color="s6" data-marks2="F4 F5" data-mark-text2="4 5" data-color2="s1"></div>
+  <div class="mt-piano" data-range="C6-C8" data-labels="c" data-marks="F6 F7" data-mark-text="6 7" data-color="s1"></div>
+  <p><button class="mt-play" data-notes="F1/2 z/2 F2/2 z/2 F3/2 z/2 F4/2 z/2 F5/2 z/2 F6/2 z/2 F7*2" data-tempo="60">听：从 F1 到 F7</button></p>
+  <figcaption><span class="fignum">图 2.8</span>基础 2 ·《所有的 F》（本书原创）。练习重点：换一个地标“三个一组的左边”，找出全部 7 个 F。读图：数字是弹的顺序，绿色用左手 3 指，蓝色用右手 3 指。F 和它左边的 C 在同一层：F4 在中央 C 的右边。</figcaption>
+</figure>
+<ol class="howto">
+<li>先只念不弹：从 1 到 7 念“F1……F7”，每念一个，在心里先找到它左边的那个 C，确认楼层号。</li>
+<li>左手 3 指弹 F1、F2、F3，右手 3 指弹 F4、F5、F6、F7，每个音“落—放—移”。</li>
+<li>反过来弹一遍。</li>
+<li>再做一遍“C—F 跳房子”：C4、F4、C5、F5、C6、F6，右手 3 指，每个都念名字。</li>
+<li>来回一遍不出错，“跳房子”也不出错，就可以做下一首。</li>
+</ol>
+
+<figure class="fig" id="ex-l02-b3">
+  <div class="mt-piano" data-range="A0-B2" data-labels="c" data-marks="G1 G2" data-mark-text="6 4" data-color="s6"></div>
+  <div class="mt-piano" data-range="C3-B5" data-labels="c" data-marks="G3" data-mark-text="2" data-color="s6" data-marks2="G4 G5" data-mark-text2="1 3" data-color2="s1"></div>
+  <div class="mt-piano" data-range="C6-C8" data-labels="c" data-marks="G6 G7" data-mark-text="5 7" data-color="s1"></div>
+  <p><button class="mt-play" data-notes="G4/2 z/2 G3/2 z/2 G5/2 z/2 G2/2 z/2 G6/2 z/2 G1/2 z/2 G7*2" data-tempo="60">听：从中间向两边</button></p>
+  <figcaption><span class="fignum">图 2.9</span>基础 3 ·《指定八度的 G》（本书原创）。练习重点：按名字找指定楼层的键，而且两只手轮流、一次比一次离中间远，像水面上的涟漪。顺序是 G4、G3、G5、G2、G6、G1、G7。读图：数字是顺序，蓝色右手，绿色左手，都用 3 指。</figcaption>
+</figure>
+<ol class="howto">
+<li>先念：G 在三个一组的第一、二个黑键中间。念一遍顺序：G4、G3、G5、G2、G6、G1、G7。</li>
+<li>弹：右手 3 指 G4，左手 3 指 G3，右手 G5，左手 G2……两只手轮流。每弹一个，先念名字再落键。</li>
+<li>把顺序反过来，从 G7、G1 往中间收：G7、G1、G6、G2、G5、G3、G4。</li>
+<li>听：每个 G 的声音都是“同一个音、高了或低了一层”，越往两边差别越大。</li>
+<li>正反各一遍不出错，就可以做巩固练习。</li>
+</ol>
+
+<figure class="fig" id="ex-l02-c1">
+  <div class="mt-piano" data-range="A0-B2" data-labels="c" data-marks="C#1 D#1 C#2 D#2" data-mark-text="3 2 3 2" data-color="s6"></div>
+  <div class="mt-piano" data-range="C3-B5" data-labels="c" data-marks="C#3 D#3" data-mark-text="3 2" data-color="s6" data-marks2="C#4 D#4 C#5 D#5" data-mark-text2="2 3 2 3" data-color2="s1"></div>
+  <div class="mt-piano" data-range="C6-C8" data-labels="c" data-marks="C#6 D#6 C#7 D#7" data-mark-text="2 3 2 3" data-color="s1"></div>
+  <p><button class="mt-play" data-notes="C#4/2 z/2 D#4/2 z/2 D#3/2 z/2 C#3/2 z/2 C#5/2 z/2 D#5/2 z/2 D#2/2 z/2 C#2/2 z/2 C#6/2 z/2 D#6/2 z/2 D#1/2 z/2 C#1/2 z/2 C#7/2 z/2 D#7*2" data-tempo="80">听：两手轮流，从中间向两边</button></p>
+  <figcaption><span class="fignum">图 2.10</span>巩固 1 ·《两个黑键》（本书原创）。练习重点：两只手轮流，在两个一组的黑键上用 2、3 指弹非连奏。读图：圆点里的数字是手指；每组都先弹 2 指、再弹 3 指，右手（蓝）是往右弹，左手（绿）是往左弹。顺序：右手中间那组 → 左手中间那组 → 右手往右一组 → 左手往左一组……像涟漪一样往两边走。</figcaption>
+</figure>
+<ol class="howto">
+<li>先只用右手：中央 C 右边那组两个黑键，2—3；手平移到右边下一组，2—3；一直到最右边那组。左手同样从中央 C 左边那组开始，2—3（2 指在右边的黑键上），往左走到最左边那组两个黑键。</li>
+<li>两手轮流：右手中间一组，左手中间一组，右手往外一组，左手往外一组……按“听”的顺序弹完 7 组。</li>
+<li>每个音都是“落—放—移”；一只手弹的时候，另一只手已经移到它的下一组上方等着。</li>
+<li>听：14 个音一样响，每两个音之间都有一点点空隙。</li>
+<li>连续两遍不停、不弹错，再做下一首。</li>
+</ol>
+
+<figure class="fig" id="ex-l02-c2">
+  <div class="mt-piano" data-range="A0-B2" data-labels="c" data-marks="F#1 G#1 A#1 F#2 G#2 A#2" data-mark-text="4 3 2 4 3 2" data-color="s6"></div>
+  <div class="mt-piano" data-range="C3-B5" data-labels="c" data-marks="F#3 G#3 A#3" data-mark-text="4 3 2" data-color="s6" data-marks2="F#4 G#4 A#4 F#5 G#5 A#5" data-mark-text2="2 3 4 2 3 4" data-color2="s1"></div>
+  <div class="mt-piano" data-range="C6-C8" data-labels="c" data-marks="F#6 G#6 A#6 F#7 G#7 A#7" data-mark-text="2 3 4 2 3 4" data-color="s1"></div>
+  <p><button class="mt-play" data-notes="F#4/2 z/2 G#4/2 z/2 A#4/2 z/2 A#3/2 z/2 G#3/2 z/2 F#3/2 z/2 F#5/2 z/2 G#5/2 z/2 A#5/2 z/2 A#2/2 z/2 G#2/2 z/2 F#2/2 z/2 F#6/2 z/2 G#6/2 z/2 A#6/2 z/2 A#1/2 z/2 G#1/2 z/2 F#1/2 z/2 F#7/2 z/2 G#7/2 z/2 A#7*2" data-tempo="90">听：两手轮流，从中间向两边</button></p>
+  <figcaption><span class="fignum">图 2.11</span>巩固 2 ·《三个黑键》（本书原创）。练习重点：两只手轮流，在三个一组的黑键上用 2、3、4 指弹非连奏；第 4 课的第一首曲子就用这个手型。读图：每组都按 2—3—4 弹；右手（蓝）从左往右，左手（绿）从右往左。顺序和巩固 1 一样，从中间往两边。</figcaption>
+</figure>
+<ol class="howto">
+<li>先只用右手：中央 C 右边那组三个黑键 2—3—4，平移到右边下一组 2—3—4，一直到最右边。左手从中央 C 左边那组开始，2—3—4（2 指在最右边的黑键上，所以是往左弹），往左走到最左边那组完整的三个黑键。</li>
+<li>两手轮流，按“听”的顺序弹完 7 组。</li>
+<li>换组的时候，手腕先轻轻起来，整只手平移，三个手指在空中就摆好，再落下。</li>
+<li>录一段侧面录像：每个音之后手腕都轻轻起落吗？手指有没有主动往上翘？</li>
+<li>连续两遍不停、不弹错，而且 21 个音一样响，再做提高练习。</li>
+</ol>
+
+<figure class="fig" id="ex-l02-a1">
+  <div class="mt-piano" data-range="C3-C5" data-labels="white" data-marks="C3 D3 E3 F3 G3 A3 B3" data-mark-text="3 2 3 2 3 2 3" data-color="s6" data-marks2="C4 D4 E4 F4 G4 A4 B4 C5" data-mark-text2="2 3 2 3 2 3 2 3" data-color2="s1"></div>
+  <p><button class="mt-play" data-notes="C3/2 z/2 D3/2 z/2 E3/2 z/2 F3/2 z/2 G3/2 z/2 A3/2 z/2 B3/2 z/2 C4/2 z/2 D4/2 z/2 E4/2 z/2 F4/2 z/2 G4/2 z/2 A4/2 z/2 B4/2 z/2 C5*2" data-tempo="80">听：上楼梯</button>
+  <button class="mt-play" data-notes="C5/2 z/2 B4/2 z/2 A4/2 z/2 G4/2 z/2 F4/2 z/2 E4/2 z/2 D4/2 z/2 C4/2 z/2 B3/2 z/2 A3/2 z/2 G3/2 z/2 F3/2 z/2 E3/2 z/2 D3/2 z/2 C3*2" data-tempo="80">听：下楼梯</button></p>
+  <figcaption><span class="fignum">图 2.12</span>提高 1（选做）·《上楼梯》（本书原创）。练习重点：一个白键一个白键地走过两层楼，边走边念名字，在每个 C 那里念出新的楼层号。读图：圆点里的数字是手指；左手（绿）用 3、2 指交替从 C3 走到 B3，右手（蓝）用 2、3 指交替从中央 C 走到 C5，像两条腿一级一级上楼梯。</figcaption>
+</figure>
+<ol class="howto">
+<li>先只念不弹：“C3、D3、E3、F3、G3、A3、B3、C4、D4……C5”。注意 B3 之后是 C4：楼层号在 C 那里变。</li>
+<li>左手：3 指弹 C3，2 指弹 D3；2 指弹完 D3 以后，整只手往右平移，让 3 指来到 E3 上方，再落下；接着 2 指弹 F3，再平移让 3 指来到 G3……每个音“落—放—移”，手一边弹一边往右平移，像在走路。</li>
+<li>右手接着从中央 C 开始：2 指 C4，3 指 D4，2 指 E4……走到 C5。</li>
+<li>下楼梯：右手从 C5 往下走回中央 C，指法和上楼时一样（C5 用 3 指，B4 用 2 指……）；左手接着从 B3 走回 C3，这次改成 2 指先弹 B3、3 指弹 A3，然后 2、3 交替，这样手指不用交叉。边走边倒着念名字。</li>
+<li>上下各一遍，每个名字都念对、每个音都没有弹错，就算完成。这首是选做，做不到也可以先学第 3 课。</li>
+</ol>
+
+<h3 id="sec-l02-strands">三线任务：唱 C、黑键上自由弹、听左右</h3>
+<p><b>唱：唱出你弹的 C，与琴声对齐。</b>上一课你哼过一个音，这一课把它和名字连起来：男声唱 C3（中央 C 往左一层的 C），女声唱 C4（中央 C）。做法：</p>
+<ol>
+<li>用 3 指在你的那个 C 上落键，听它响 2 秒。</li>
+<li>跟着唱“哆——”（do，也可以唱“啊”），唱 3 秒。先轻声唱，像跟着琴声“搭”上去。</li>
+<li>打开下面的音准检测，点“开始”，再点“♪ 听目标音”，听完就唱：屏幕上的数字是你比目标高了（+）还是低了（−）多少音分。偏高就把声音放“松”一点、往下沉一点；偏低就想象声音往上提一点。</li>
+<li>屏幕上一出现“下一个”，就停下来换口气，再点“♪ 听目标音”、再唱，一共唱 5 次。音准检测按“任何一个八度的 C”来判：页面放的是 C3，女声唱自己舒服的 C4 就行。</li>
+</ol>
+<p>目标：5 次里至少 3 次在目标的上下 100 音分（一个半音）以内。这是过关项 6，不是核心项：做不到可以先往下学，第 5 课起每课都有模唱，会一步一步来。</p>
+<figure class="fig" id="demo-l02-pitch">
+  <div class="pn-pitch" data-target="C3 C3 C3 C3 C3" data-goal="3" data-octave="any" data-tol="100" data-pass="pass-l02-6"></div>
+  <figcaption><span class="fignum">图 2.13</span>音准检测 · 唱 C（过关项 6）：5 个目标都是 C，唱在任何一个八度的 C 上都算；5 次里至少 3 次在 ±100 音分以内算合格一遍。读法：数字是你比目标高（+）或低（−）多少音分，绿色说明在范围以内；一个半音是 100 音分。需要麦克风；先点“♪ 听目标音”再唱，书自己放的提示音不会被当成你的声音。</figcaption>
+</figure>
+
+<p><b>即兴：黑键上的自由弹奏 2 分钟。</b>只用黑键，两只手轮流，在任意的黑键组上用 2、3 指或 2、3、4 指，用非连奏随便弹：可以从低往高走，也可以在一组上来回弹，快慢都行，停下来想一想也行。你会发现，只用黑键，怎么弹都不会“难听”（第 4 课会讲为什么）。规则只有两条：只碰黑键；每个音都是放松的“落—放”。弹满 2 分钟就算完成，这是第 3 课跟着鼓即兴、第 4 课跟着乐队即兴之前的热身。</p>
+
+<p><b>耳朵：这个音在中央 C 的左边还是右边？</b>上一课你判断两个音谁高，这一课把“高、低”和键盘的“右、左”连起来：每题先响中央 C，再响一个音，你判断第二个音在中央 C 的左边（更低）还是右边（更高）。和上一课一样，两个音最近相差 3 个半音；不同的是，这一课每题都拿中央 C 来比，答案要说成键盘上的“左”和“右”。先用琴自己试几次：左手在中央 C 左边随便弹一个，右手在右边随便弹一个，边弹边说“左”“右”。然后做下面的练习，过关要求是 10 题至少答对 9 题。</p>
+<figure class="fig" id="demo-l02-side">
+  <div class="pn-ear" data-kind="highlow" data-ref="C4" data-min="3" data-max="24" data-n="10" data-acc="0.9" data-pass="pass-l02-3"></div>
+  <figcaption><span class="fignum">图 2.14</span>听辨练习 · 在中央 C 的左边还是右边（过关项 3）。每题先响中央 C，再响题目音（离中央 C 3 个半音到两个八度）；10 题，正确率 ≥ 90%。不需要麦克风，戴耳机听更清楚。</figcaption>
+</figure>
+
+<h3 id="sec-l02-theory">当下的知识：音名、八度与中央 C</h3>
+<p><b>为什么只有七个名字？</b>从一个 C 弹到下一个 C，第二个 C 听起来和第一个“是同一个音，只是高了一层”。这是因为它振动的频率正好是第一个的两倍：中央 C 每秒振动约 261.6 次，C5 约 523.3 次，C3 约 130.8 次。耳朵把频率相差一倍的两个音听成“同一个音的不同高度”，所以音乐家只给一个八度里的音起名字，然后一层一层地重复使用。这一点在《零基础乐理》的<a href="../music_theory_from_zero/01_sound.html">第 1 章“声音的四种性质”</a>和<a href="../music_theory_from_zero/02_pitch.html">第 2 章“音名、唱名与键盘”</a>里讲得很细。</p>
+<p><b>黑键叫什么？</b>这一课的黑键只按“两个一组、三个一组”来认，暂时不叫名字。它们其实也有名字，写法是在字母前面加 ♯（升）或 ♭（降），例如三个一组里最左边那个黑键叫 ♯F（也叫 ♭G）。这要等到第 16、17 课学升号和降号时才讲，在那之前，书里说到黑键都用“哪一组、第几个”；只有一个例外：第 4 课会先借用三个一组里最左边那个黑键的名字 ♯F，因为它是那一课曲子的“家”。</p>
+<p><b>别的书里的写法。</b>有些中国教材用小字组、大字组的写法，把中央 C 写成 c¹，把 C3 写成 c，把 C2 写成 C。本书全程用科学音高记号 C4、C3、C2，如果你在别的书或谱上看到 c¹，就知道它是中央 C。两套写法的完整对照在乐理书第 2 章。</p>
+<p><b>为什么叫“中央 C”？</b>一是它差不多在钢琴键盘的中间；二是以后读五线谱时，它正好落在两行谱表的中间（第 5 课和第 8 课讲）。你会发现，很多事情都从它开始数。</p>
+
+<h3 id="sec-l02-plan">这一课怎么练</h3>
+<p><b>一次练琴怎么分配。</b>阶段 0 的比例是：热身与技术 15%、新曲与练习曲 35%、读谱与视奏 15%、耳朵 10%、唱 5%、和弦·即兴·编配 5%、复习 15%。这一课的“读谱”就是找键：认名字、找位置。<a class="xref" href="#tab-l02-session">表 2.1</a>是一次 30 分钟的样例。</p>
+<figure class="tab" id="tab-l02-session"><div class="tblwrap"><table class="tbl">
+<thead><tr><th>时间</th><th>做什么</th><th>对应的比例</th></tr></thead>
+<tbody>
+<tr><td class="num">0–4 分钟</td><td>维护块：热身 3 分钟，身体检查 1 分钟</td><td>热身与技术</td></tr>
+<tr><td class="num">4–10 分钟</td><td>到期的复习，最多 3 项（看下面的“今天到期的复习”；没有到期的就跳过这一行）；今天要冷启动的过关项也放在这里。它们都要是当天的第一遍，所以排在所有练习前面</td><td>复习</td></tr>
+<tr><td class="num">10–13 分钟</td><td>维护块：找键 1 组 10 题；分解练习里还没过的一条</td><td>读谱、热身与技术</td></tr>
+<tr><td class="num">13–20 分钟</td><td>练习曲：基础 1–3 里的一两首，巩固 1–2 里的一首；当天要攒最近连续 3 遍、申请过关的项目，放在这一段。复习多的那天，这一段少练一点</td><td>新曲与练习曲</td></tr>
+<tr><td class="num">20–23 分钟</td><td>耳朵：左边还是右边 10 题；唱：唱 C 5 次</td><td>耳朵、唱</td></tr>
+<tr><td class="num">23–25 分钟</td><td>黑键上自由弹 2 分钟</td><td>即兴</td></tr>
+<tr class="hl"><td class="num">25–30 分钟</td><td>起身休息 5 分钟</td><td>—</td></tr>
+</tbody></table></div>
+<figcaption><span class="fignum">表 2.1</span>第 2 课一次 30 分钟练琴的样例。读表：到期的复习和冷启动排在热身之后、所有练习之前，因为它们都要是当天的第一遍（找键的冷启动尤其要排在维护块的找键之前）；找键每次只做一组，不要一口气做很多组；标底色的一行是休息。</figcaption></figure>
+
+<p><b>找键的“提速梯子”。</b>找键要做到 3 秒一题、再到 2 秒一题，不是一开始就做到的。按下面的梯子一级一级来，每一级都用页面出题（<a class="xref" href="#demo-l02-ladder">图 2.15</a>）：在一次练琴里连续两组（每组 10 题）正确率 ≥ 90%，下次就升一级；每次练琴最多升一级。</p>
+<ol>
+<li>第 1 级：只出 C 和 F，C2–C6，不限时；</li>
+<li>第 2 级：C、F、E、B（宽缝旁边的键也加进来），C2–C6，每题 4 秒；</li>
+<li>第 3 级：全部七个字母，C2–C6，每题 3 秒；</li>
+<li>第 4 级：就是过关项 1，C2–C6，每题 3 秒，一组 30 题正确率 ≥ 95%（过关一节的找键测验）；</li>
+<li>第 5 级：C2–C7，每题 2 秒。过关以后在维护块里练这一级，阶段 0 考核要考它（30 题正确率 ≥ 95%）。连 MIDI 时这一级出整台琴的题。</li>
+</ol>
+<p>维护块里的“找键练习 1 组（10 题）”，就做你当前那一级的 10 题。梯子只是练习，页面不记录；过关只看第 4 级。</p>
+
+<figure class="fig" id="demo-l02-ladder">
+  <div class="l02-ladder"></div>
+  <figcaption><span class="fignum">图 2.15</span>找键的提速梯子：先点你现在所在的那一级，再点“开始”（第 4 级就是过关一节的找键测验）。每一级都由页面报题、计时、判对错，用麦克风或 MIDI 听你弹的键；点屏幕键盘作答只算练习。一组 10 题，正确率 ≥ 90% 算这一组过。梯子不记进过关记录。</figcaption>
+</figure>
+
+<p><b>大约要练几次。</b>找键要从提速梯子的第 1 级爬到第 4 级，每次练琴最多升一级；到了第 4 级，还要某一天最近连续 3 组合格、之后某一天冷启动合格。所以最快也要 5 次练琴，多数人要 5–8 次（一到两周）。闭眼摸黑键可以和它同时练，一般更快。其余四项不挡路，可以一边学第 3 课一边补齐。</p>
+
+<div class="pn-maint" data-stage="0"><div class="mt-title">本阶段每次练琴的维护块</div><ul>
+<li>热身 3 分钟：肩颈和手臂放松，甩手，再做几次单指落键；</li>
+<li>身体检查 1 分钟：肩、手腕、手指有没有发酸或疼，按第 1 课的疼痛规则处理；</li>
+<li>第 2 课起：找键练习 1 组（10 题），按提速梯子一级一级来；</li>
+<li>第 3 课起：节奏卡 4 张；听后拍回 4 条；边拍边唱数拍 1 分钟；即兴 2 分钟（第 3 课只跟鼓，第 4 课起跟黑键背景乐队）；</li>
+<li>到期的复习，每次最多 3 项（复测和核心项优先，过期最久的先做），放在热身之后、新内容之前。</li>
+<li>合计大约 9–11 分钟。</li>
+</ul>
+<p class="mt-lesson">这一课做前三项：热身 3 分钟、身体检查 1 分钟、找键 1 组（用上面提速梯子里你当前那一级做 10 题，大约 1–2 分钟）；“第 3 课起”的几项现在先跳过。再加到期的复习：第 1 课的过关项正式过关以后会陆续到期，每次最多 3 项，放在热身之后最先做，排在找键之前。每项大约要多久：坐姿与手型 4–5 分钟，甩腕检查、落键均匀各约 3 分钟，指法编号、听辨各约 1 分钟。<b>这一课另加</b>两件事：① 找键之前先念一遍字母，正着念、倒着念各两轮（分解练习 2 的第 1 步，约 30 秒）；② 每次练琴最后做 2 分钟黑键上的自由弹奏（三线任务的即兴）。不算复习，这一课的维护块大约 7–9 分钟；加上复习，一般 10–19 分钟，复习多的那天新内容少练一点。</p></div>
+
+<div class="pn-due"></div>
+
+<p><b>过关以后进入复习。</b>规则和第 1 课过关一节“要点”里写的一样（全书通用）：两个核心项（找键、闭眼摸黑键）过关后第 1、3、7、14、30 天各复习一次，之后“已稳固”；其余四项过关 7 天后复习一次；每次练琴最多做 3 项，放在热身之后、新内容之前。找键还会天天出现在维护块里：过关以后改做提速梯子的第 5 级，为阶段 0 考核练到 C2–C7、每题 2 秒；考核完 30 天还要复测一次。</p>
+
+<h3 id="sec-l02-pass">过关</h3>
+<div class="checkpoint" id="cp-l02-1" data-title="键盘地图"><div class="cp-head"><span class="cp-no">检查点 2.1</span><span class="cp-title">键盘地图</span></div>
+  <p class="cp-intro">五道题，检查你是不是真的掌握了这张地图，其中一道要听。</p>
+  <div class="quiz" data-answer="B">
+    <div class="q">下面键盘上橙色圆点标的是哪个键？
+      <div class="mt-piano" data-range="E3-G4" data-labels="c" data-marks="A3" data-mark-text="_" data-color="s2"></div></div>
+    <ul class="opts"><li>A4</li><li>A3</li><li>B3</li></ul>
+    <div class="explain">解析：选 B。它在三个一组的黑键里第二、三个黑键之间，所以是 A；它在中央 C（写着 C4 的键）的左边，属于从 C3 开始的那一层，所以是 A3。选 A 的，是把“在中央 C 附近”当成了第 4 层，忘了楼层号在 C 那里才变；选 C 的，是把三个黑键的位置数错了：B 在三个一组的右边。</div>
+  </div>
+  <div class="quiz" data-answer="A">
+    <div class="q">F 在哪里？</div>
+    <ul class="opts"><li>三个一组的黑键的左边</li><li>两个一组的黑键的左边</li><li>三个一组的黑键的右边</li></ul>
+    <div class="explain">解析：选 A。两个一组的左边是 C（选项 B），三个一组的右边是 B（选项 C）。</div>
+  </div>
+  <div class="quiz" data-answer="C">
+    <div class="q">从中央 C（C4）往右，下一个 C 和再下一个 C 分别叫什么？</div>
+    <ul class="opts"><li>C4 和 C5</li><li>D4 和 E4</li><li>C5 和 C6</li></ul>
+    <div class="explain">解析：选 C。每过一个 C 楼层号加 1。A 把中央 C 自己又算了一次；B 是往右的下两个白键，不是下两个 C。</div>
+  </div>
+  <div class="quiz" data-answer="A">
+    <div class="q">听一听：<button class="mt-play" data-notes="C4*2 F3*2">先响中央 C，再响一个音</button>。第二个音在中央 C 的哪一边？</div>
+    <ul class="opts"><li>左边（比中央 C 低）</li><li>右边（比中央 C 高）</li></ul>
+    <div class="explain">解析：选 A。第二个音是 F3，在中央 C 左边。</div>
+  </div>
+  <div class="quiz" data-answer="B">
+    <div class="q">非连奏里的“放”，指的是什么？</div>
+    <ul class="opts"><li>落键以后手指主动往上抬起来</li><li>按住的那一点力也松掉，让琴键把手指送回来，手腕跟着轻轻起来</li><li>手指一直按着，直到下一个音落下</li></ul>
+    <div class="explain">解析：选 B。A 是“抬”，手指会翘起来，声音也容易变硬；C 是连奏的做法（第 5 课学），两个音之间没有空隙。</div>
+  </div>
+</div>
+
+<p>下面这些工具对应过关表里要用页面或录音测的几项。找键、闭眼摸黑键和非连奏要用麦克风（或 MIDI）听你弹的键；“唱 C”和“左右听辨”在三线任务一节（<a class="xref" href="#demo-l02-pitch">图 2.13</a>、<a class="xref" href="#demo-l02-side">图 2.14</a>）。测之前请确认：iPad 放在谱架上平时的位置，房间安静；iPad 开勿扰模式（通知声会被当成多弹的音），不连蓝牙耳机或蓝牙音箱；FP-18 不插耳机（插着耳机时琴的喇叭不响，麦克风听不到琴，见开课准备的<a href="02_setup.html#sec-setup-fp18">开机检查</a>；连了 MIDI 的除外）。</p>
+
+<figure class="fig" id="demo-l02-find">
+  <div class="pn-test" data-kind="findkey" data-range="C2-C6" data-keys="white" data-limit="3" data-n="30" data-acc="0.95" data-paced="1" data-pass="pass-l02-1"></div>
+  <figcaption><span class="fignum">图 2.16</span>找键测验（过关项 1，也是提速梯子的第 4 级）：页面报出 C2–C6 里一个白键的名字和楼层号，例如 E5，你在琴上把它弹出来；30 题，每题 3 秒内，正确率 ≥ 95%（最多错 1 题），超过 3 秒的题算错。麦克风或 MIDI 判断你弹的键；点屏幕键盘作答只算练习。没有麦克风：点“没有麦克风：按固定节奏报题”，先照<a href="#sec-l02-camback">从身后高处拍</a>的机位架好手机（拍到手、琴键和 iPad 屏幕），页面每 3 秒报一个名字，报完列出全部 30 个，你回放录像逐题核对。测的那一遍不出声（只有麦克风时，人声会被当成弹的音）。</figcaption>
+</figure>
+
+<figure class="fig" id="demo-l02-blind">
+  <div class="l02-quiz" data-which="blind"></div>
+  <figcaption><span class="fignum">图 2.17</span>闭眼摸黑键分组（过关项 2）。提示音：响两声 = 两个一组，响三声 = 三个一组；声音低 = 用左手、在中央 C 左边找，声音高 = 用右手、在中央 C 右边找。每题开始前双手放回腿上；听到提示后闭眼，把手落在那一侧离中央 C 一两个八度的地方，摸到那样的一组黑键，只按下其中一个；10 题全对，每题 5 秒内。页面用麦克风或 MIDI 判断你按的键属不属于那一组；这个测验不显示屏幕键盘。闭眼要能核对：用薄布盖住手和琴键，或者让录像拍到脸。测的那一遍不出声（只有麦克风时，人声会被当成弹的音）。</figcaption>
+</figure>
+
+<figure class="fig" id="demo-l02-nonlegato">
+<div class="mt-grid2">
+<div><p><b>右手</b> · 中央 C 右边那组三个黑键</p><div class="pn-rec" data-mode="drop" data-n="9" data-thresh="db&lt;=4 gap&gt;=0.85" data-midi-thresh="vel&lt;=10" data-pass="pass-l02-4" data-part="R"></div></div>
+<div><p><b>左手</b> · 中央 C 左边那组三个黑键</p><div class="pn-rec" data-mode="drop" data-n="9" data-thresh="db&lt;=4 gap&gt;=0.85" data-midi-thresh="vel&lt;=10" data-pass="pass-l02-4" data-part="L"></div></div>
+</div>
+  <figcaption><span class="fignum">图 2.18</span>非连奏测试（过关项 4）：点“开始”，在三个一组的黑键上用 2—3—4—3—2—3—4—3—2 弹 9 个音，再点“停止”。测两个数：9 个音的音量，要求 9 个音都在平均音量 ±4 dB 以内；断开率（两个音之间声音真的停了一下的比例），9 个音有 8 个间隔，要求至少 7 个断开（≥ 85%）。测的这一遍不出声。右手、左手各测一段，两段都合格才算合格一遍。只有麦克风时，左手这三个黑键分析器分不出连着还是断开：回放听两个音之间有没有空隙，或者看录像手指有没有离键。测完点“回放这一遍”，再听一听有没有哪个音被“戳”得又短又硬。</figcaption>
+</figure>
+
+<figure class="fig" id="demo-l02-ends">
+  <div class="l02-ends"></div>
+  <figcaption><span class="fignum">图 2.19</span>两头的键（过关项 5）：点“开始”以后，页面从 A0–B1 和 D7–C8 的白键里随机报 10 个，每 3 秒报一个，报完列出全部 10 个。开始之前照<a href="#sec-l02-camback">从身后高处拍</a>的机位架好手机，画面里要拍到你的手、两头的琴键和 iPad 屏幕；回放时逐个核对：每个名字出现以后 3 秒内，弹的是不是那个键。为什么不用麦克风判：这么低、这么高的音，麦克风听不准是哪个键。</figcaption>
+</figure>
+
+<figure class="tab" id="tab-l02-pass"><div class="tblwrap"><table class="tbl pn-pass">
+<thead><tr><th>过关项</th><th>标准</th><th>怎么测</th></tr></thead>
+<tbody>
+<tr id="pass-l02-1" data-core="1" data-kind="read">
+  <td>找键</td>
+  <td>页面报出 C2–C6 里一个白键的名字和楼层号（如 E5、A2），每题 3 秒内在琴上弹出来；一组 30 题，正确率 ≥ 95%，即最多错 1 题。同一天里最近连续 3 组合格，可以申请过关；之后某一天热身后的第一组合格，正式过关</td>
+  <td>页面测验 <a href="#demo-l02-find">找键</a>：麦克风或 MIDI 判断你弹的键，数答对的题数，门槛 30 题里 ≥ 29 题、每题 ≤ 3 秒；点屏幕键盘作答只算练习。没有麦克风：用测验里的“按固定节奏报题”加录像（机位照<a href="#sec-l02-camback">从身后高处拍</a>那样架）逐题核对，全对或只错 1 题点“✓ 自评合格”，录像保存。开课准备的<a href="02_setup.html#sec-setup-mic">麦克风自检</a>里 C2 或 C7 认不准的，也用这个办法自评，或者连 MIDI</td></tr>
+<tr id="pass-l02-2" data-core="1" data-kind="tech" data-check3="俯拍：闭眼时手指先用指肚轻贴黑键表面左右滑，数清台阶和宽缝再落键；落键仍是放松的手臂重量，手腕不僵">
+  <td>闭眼摸黑键分组</td>
+  <td>每题开始前双手放回腿上；听到提示后闭眼，把手落在提示那一侧、离中央 C 一到两个八度的地方，贴着黑键滑到两个一组或三个一组，按下其中一个；10 题全对，每题 5 秒内。闭眼用薄布盖住手和琴键，或者录像拍到脸。并通过动作三查<span class="check3">动作三查 · 录像看：俯拍：闭眼时手指先用指肚轻贴黑键表面左右滑，数清台阶和宽缝再落键；落键仍是放松的手臂重量，手腕不僵</span></td>
+  <td>页面测验 <a href="#demo-l02-blind">闭眼摸黑键</a>：麦克风或 MIDI 判断按的键属不属于那一组，门槛 10 题全对、每题 ≤ 5 秒。没有麦克风：用测验里的“按固定节奏报题”，录像拍到脸（或盖着布的手）、琴键和屏幕（一个人拍，机位照<a href="#sec-l02-camback">从身后高处拍</a>那样架，闭眼用盖布核对），回放逐题核对，用自评按钮记录，录像保存</td></tr>
+<tr id="pass-l02-3" data-kind="ear">
+  <td>左右听辨</td>
+  <td>先响中央 C、再响一个音（离中央 C 至少 3 个半音），判断第二个音在中央 C 的左边还是右边；10 题正确率 ≥ 90%</td>
+  <td>页面听辨 <a href="#demo-l02-side">左边还是右边</a>：数答对的题数，门槛 10 题里 ≥ 9 题。不需要麦克风</td></tr>
+<tr id="pass-l02-4" data-kind="tech" data-parts="R L" data-check3="侧面：每个音之后手腕轻轻起落 1–2 厘米，手指被琴键送回来、不主动高抬">
+  <td>非连奏</td>
+  <td>在三个一组的黑键上用 2—3—4—3—2—3—4—3—2 弹 9 个音，右手、左手各一段，两段分别过关：9 个音都在平均音量 ±4 dB 以内，8 个间隔里至少 7 个断开（断开率 ≥ 85%：两个音之间听得到一点点空隙）；回放时没有一个音被“戳”得又短又硬<span class="check3">动作三查 · 录像看：侧面：每个音之后手腕轻轻起落 1–2 厘米，手指被琴键送回来、不主动高抬</span></td>
+  <td>录音分析器 <a href="#demo-l02-nonlegato">非连奏 · 右手、左手</a>：测音量（门槛 9 个音都在 ±4 dB 以内）和断开率（门槛 85%，即 8 个间隔里至少 7 个断开），再用“回放这一遍”听有没有戳；只有麦克风时，左手那一段分析器分不出连着还是断开，回放听两个音之间有没有空隙，或者看录像手指有没有离键。没有麦克风：用手机录下这两段，回放对照同样三条，用自评按钮记录，录音保存</td></tr>
+<tr id="pass-l02-5" data-kind="read">
+  <td>两头的键</td>
+  <td>从 A0–B1、D7–C8 的白键里随机报 10 个，每个 3 秒内在琴上找到并弹出来，10 个全对</td>
+  <td>页面报题 <a href="#demo-l02-ends">两头的键</a>（每 3 秒报一个）+ 录像（机位照<a href="#sec-l02-camback">从身后高处拍</a>那样架，拍到手、两头的琴键和屏幕），回放逐个核对，门槛 10/10；用自评按钮记录，录像保存。麦克风听不准这两头，所以只能录像核对</td></tr>
+<tr id="pass-l02-6" data-kind="sing">
+  <td>唱 C</td>
+  <td>听琴上的 C 再唱，唱 5 次，至少 3 次在上下 100 音分（一个半音）以内；男声唱 C3、女声唱 C4，唱在任何一个八度的 C 上都算</td>
+  <td>音准检测 <a href="#demo-l02-pitch">唱 C</a>：数 5 次里在 ±100 音分以内的次数，门槛 3 次。需要麦克风；没有麦克风：对着琴音唱，用手机录下来回放比较，用自评按钮记录，录音保存</td></tr>
+</tbody></table></div>
+<figcaption><span class="fignum">表 2.2</span>第 2 课过关表。★ 为核心项（找键、闭眼摸黑键分组），必须正式过关才能进入第 3 课；其余四项可以先往下学，在进阶段 0 综合课、做综合练习以前补齐。</figcaption></figure>
+
+<div class="callout key"><span class="tag">要点</span><p>找键测验正确率 95% 的意思是 30 题最多错 1 题；“超过 3 秒”也算错。过关规则和第 1 课一样，写成找键的说法就是：<b>同一天里最近连续 3 组（每组 30 题）合格 → 可以申请过关；之后某一天热身后的第一组合格 → 正式过关</b>。攒够 3 组以后，当天别再测找键：再测一组没过，要重新攒。冷启动之前的热身按第 1 课过关一节“要点”里的规定：热身 3 分钟 + 身体检查 1 分钟 + 1 分钟轻松的单指落键，不做找键、不摸黑键。闭眼摸黑键和非连奏也一样：当天的第一遍就是冷启动，练习记录会自动认出来。</p></div>
+
+<h3 id="sec-l02-remedy">没过关怎么办</h3>
+
+<details class="pn-remedy" id="rem-l02-1" data-for="pass-l02-1"><summary>找键：总有几题超过 3 秒或找错</summary><div class="body">
+<p><b>现象</b>：中央 C 附近的题很快，离得远的题（如 C2、B6）常超时；或者 A、B 的楼层号常错一层。</p>
+<p><b>常见原因</b>：从中央 C 一个一个地数 C，越远越慢；A、B 的楼层号没有想通；倒着念字母不熟，往左找时卡住。</p>
+<ol>
+<li>退回提速梯子的第 1 级（只出 C 和 F，不限时）：连续两组 10 题全对，再做下一条。</li>
+<li>第 2 级（加 E 和 B，它们都在宽缝的左边，每题 4 秒）：连续两组正确率 ≥ 90%，再做下一条。</li>
+<li>第 3 级（全部字母，每题 3 秒）：每天 3 组，每组 10 题；连续两组 ≥ 90%，再回到 30 题的过关测验，按过关的三步测：每次练琴测 3 组以上；能合格的那天，测到最近连续 3 组都合格为止，这就是可以申请过关。</li>
+</ol>
+<p>远处的楼层要“跳”过去：C2 和 C6 离中央 C 都是两个八度，大约一个小臂远（30 多厘米）；眼睛先直接跳到大致的楼层，再用黑键找房间，而不是一个 C 一个 C 地数过去。</p>
+<p><b>连续 3 次练琴还不过</b>：回到<a class="xref" href="#sec-l02-octaves">第三步：八度与编号，中央 C 是 C4</a>，用分解练习 3 复测“第 1 级一组 10 题全对”这个标准；同时每次找键之前，先把字母正着念、倒着念各两轮。</p>
+</div></details>
+
+<details class="pn-remedy" id="rem-l02-2" data-for="pass-l02-2"><summary>闭眼摸黑键：两个一组和三个一组分不清，或者超过 5 秒</summary><div class="body">
+<p><b>现象</b>：闭上眼睛后，手指在黑键上来回摸，数不清有几个；或者把两组连在一起数成了五个；或者手落下去以后找不到黑键在哪里。</p>
+<p><b>常见原因</b>：手指压着黑键滑，感觉不到台阶和宽缝；滑得太快；一次用的手指太少，摸不出整组的宽度；手落下去的地方离黑键太远（落在白键的前半段）。</p>
+<ol>
+<li>退回分解练习 5 的第 1 步：睁眼，边滑边报“一、二（、三）”“缝”，滑过 4 组都报对。</li>
+<li>第 2 步：闭眼只摸不按，连续 5 组说对。手落下去时，先往琴的里面（黑键的方向）轻轻推一点，指尖碰到黑键再开始滑。</li>
+<li>第 3 步：闭眼按下一个，不限时，10 次全对；然后再做 5 秒限时的页面测验。做到：每次练琴测 3 组以上；能合格的那天，测到最近连续 3 组都合格为止，这就是可以申请过关。</li>
+</ol>
+<p><b>连续 3 次练琴还不过</b>：回到<a class="xref" href="#sec-l02-groups">第一步：黑键是两个一组、三个一组</a>，复测分解练习 1（看着数黑键，来回各一遍全对）；同时检查指甲是不是太长，手指是不是压着键在滑。</p>
+</div></details>
+
+<details class="pn-remedy" id="rem-l02-3" data-for="pass-l02-3"><summary>左右听辨：离中央 C 近的题常答错</summary><div class="body">
+<p><b>现象</b>：离中央 C 很远的题都对，只差三四个半音的题有时答反。</p>
+<p><b>常见原因</b>：两个音离得近时，需要更仔细地比较；有时把“音色更亮”当成了“更高”。</p>
+<ol>
+<li>用琴自己出题：先弹中央 C，再弹它右边第 3 个白键；再弹中央 C，再弹它左边第 3 个白键。每次都说“右”或“左”，并把两个音都哼一遍，感觉嗓子往上还是往下。</li>
+<li>换成离中央 C 两个白键的音，同样做。</li>
+<li>回到页面练习，先求连续 5 题全对，再做完整的 10 题。做到：每次练琴做 3 组以上；能合格的那天，测到最近连续 3 组都合格为止，这就是可以申请过关。</li>
+</ol>
+<p><b>连续 3 次练琴还不过</b>：回到第 1 课的高低听辨（<a class="xref" href="l01_posture.html#demo-l01-ear">图 1.19</a>），复测“两个音谁高”10 题全对；这一项不是核心项，可以先学第 3 课，在进阶段 0 综合课、做综合练习以前补齐。</p>
+</div></details>
+
+<details class="pn-remedy" id="rem-l02-4" data-for="pass-l02-4"><summary>非连奏：音和音连在一起，或者被“戳”得又短又硬</summary><div class="body">
+<p><b>现象</b>：断开率不到 85%（8 个间隔里断开的不到 7 个），回放时听不出空隙，音和音粘在一起；或者每个音都短促、发硬，音量忽大忽小；有时只有一只手过不了。</p>
+<p><b>常见原因</b>：上一个手指还没“放”，下一个手指就落下了（变成了连奏）；或者为了分开音，用手指往下戳、往上弹。</p>
+<ol>
+<li>只用一个手指在同一个键上做“落—放”：3 指在中央 C 上，落—放 8 次，每次“放”的时候手腕轻轻抬起 1–2 厘米。做到 8 次都听得到琴键回来时声音停下，再做下一条。</li>
+<li>两个黑键：2、3 指在两个一组的黑键上，2—3—2—3，每个音之间心里说“放”。做到 3 遍都有空隙、音量一样，再做下一条。</li>
+<li>回到三个黑键的 2—3—4—3—2—3—4—3—2，慢一点弹，先求空隙清楚，再求音量一样；只练没过的那只手。做到：这只手慢弹时空隙清楚、音量一样，再回到正式测验，按过关的三步测。</li>
+</ol>
+<p><b>连续 3 次练琴还不过</b>：回到<a class="xref" href="l01_posture.html#sec-l01-drop">第四步：手臂重量落键（这一课的核心）</a>，复测第 1 课的落键均匀（过关项 4）：非连奏的每一个音，都是一次完整的手臂重量落键。</p>
+</div></details>
+
+<details class="pn-remedy" id="rem-l02-5" data-for="pass-l02-5"><summary>两头的键：找得到，可是超过 3 秒，或者楼层号差一层</summary><div class="body">
+<p><b>现象</b>：A0、C8 这样最边上的键很快，B1、D7 这样往里一点的键反而慢；或者把 F1 弹成了 F2。</p>
+<p><b>常见原因</b>：两头离中央 C 太远，从中央 C 数过去当然慢；两头的“边界”没有记住；够远处时伸直手臂，手到了、眼睛还没看清。</p>
+<ol>
+<li>记住两头的边界：最左边的两个白键是 A0、B0，第 3 个白键就是 C1；最右边的键是 C8，它左边是 B7，再往左一组三个黑键的左边是 F7。在琴上指一遍、念一遍。</li>
+<li>慢慢走一遍：左手 3 指从 C2 往左，每个白键念出名字，走到 A0；右手 3 指从 C7 往右，走到 C8。够远处时上身从髋部倾斜，手臂不伸直，弹完回正。</li>
+<li>再用页面报题，先不录像、不计较时间，求 10 个全对；然后再按 3 秒的节奏录像测。做到：每次练琴录 3 组以上；能合格的那天，录到最近连续 3 组都合格为止，这就是可以申请过关。</li>
+</ol>
+<p><b>连续 3 次练琴还不过</b>：这一项不是核心项，可以先学第 3 课；每次练琴在找键之后加 1 分钟“走两头”（第 2 条），在进阶段 0 综合课、做综合练习以前补齐。</p>
+</div></details>
+
+<details class="pn-remedy" id="rem-l02-6" data-for="pass-l02-6"><summary>唱 C：5 次里不到 3 次在 ±100 音分以内</summary><div class="body">
+<p><b>现象</b>：屏幕上的数字总是比目标高（+）或低（−）一两百音分；或者一开口就跳来跳去，停不下来。</p>
+<p><b>常见原因</b>：没听清目标音就开口；嗓子太紧，声音“够”上去了；选的那个 C 不在你舒服的音域里。</p>
+<ol>
+<li>先听再哼：点“♪ 听目标音”，听完先闭着嘴哼“嗯——”，感觉和琴声“搭”在一起了，再张嘴唱“哆”。</li>
+<li>看方向：数字是 +，就把声音放松、往下沉一点；是 −，就想象声音往上提一点。每次只改一点点。</li>
+<li>换八度：C3 唱着太低或 C4 唱着太高，就换高一个或低一个八度的 C，书按任何一个八度的 C 判。做到：在舒服的那个八度上唱得稳了，再回到正式测验，按过关的三步测。</li>
+</ol>
+<p><b>连续 3 次练琴还不过</b>：这不算“五音不全”，只是嗓子还没有和耳朵对上。这一项不是核心项，可以先学第 3 课；每次练琴哼一两分钟，第 5 课起每课都有模唱练习，在进阶段 0 综合课、做综合练习以前补齐即可。</p>
+</div></details>
+
+<figure class="fig" id="fig-l02-preview">
+  <div class="mt-score" data-width="460" data-preview="第 3 课才学的一线谱与音符时值，这里只是让你先看一眼" data-noplay data-prekeys="R:3:♯G4"><script type="text/vnd.abc">
+X:1
+M:4/4
+L:1/4
+K:C
+V:1 clef=perc stafflines=1 stem=up
+%%stretchlast true
+!3!B B B B | B2 B2 | B B B2 | B4 |]
+</script></div>
+  <div class="mt-piano" data-range="C4-C5" data-labels="c" data-marks="G#4" data-mark-text="3" data-color="s1"></div>
+  <figcaption><span class="fignum">图 2.20</span>预告：第 3 课的“一线谱”长这样。一条线上排着音符，第一个音符上面的数字是手指，弹哪个键看下面的键盘图（这里是右手 3 指，弹三个一组中间那个黑键）；音符的样子（实心、空心、有没有竖线）表示它响多长。下一课从这里讲起，现在先看一眼。</figcaption>
+</figure>
+
+<div class="callout summary"><span class="tag">本课小结</span><ul>
+<li>黑键两个一组、三个一组交替排列；两组之间的宽缝里是两个白键（E 和 F、B 和 C）。</li>
+<li>七个音名 C D E F G A B 循环使用：C 在两个一组的左边，F 在三个一组的左边；往左要倒着念。</li>
+<li>楼层号在每一个 C 那里加 1：中央 C 是 C4，它左边紧挨着的是 B3、A3；最左边是 A0、B0，最右边是 C8。</li>
+<li>找键分两步：先定楼层，再找房间；眼睛先到，手臂带着整只手平移过去；够两头时上身从髋部倾斜。先练到 C2–C6、每题 3 秒；之后在维护块里按提速梯子练到 C2–C7、每题 2 秒，阶段 0 考核要考。</li>
+<li>闭眼摸黑键：手先放回腿上，闭眼落下，指肚贴着黑键滑，数台阶、找宽缝。</li>
+<li>非连奏：每个音“落—放—移”，手腕轻轻起落，音和音之间只有一点点空隙。</li>
+</ul>
+<p class="next"><b>下一站：</b><a class="xref" href="l03_beat.html">第 3 课</a>。你会跟着节拍器拍、数、弹出稳定的四分音符，认识四分、二分、全音符，学会看只记节奏的一线谱，在一个黑键上弹节奏，并第一次跟着鼓即兴；第 4 课再用三个黑键弹第一首曲子。</p></div>
+
+</section>
+<nav class="pager" aria-label="翻页"><a class="prev" href="l01_posture.html"><span class="lab">‹ 上一页 · 第 1 课</span><span class="ttl">你的 FP-18、坐姿与手型</span></a><a class="next" href="l03_beat.html"><span class="lab">下一页 · 第 3 课 ›</span><span class="ttl">稳定的拍子：数、拍、在一个键上弹</span></a></nav>
+<p class="footnote-book">《零基础钢琴弹奏》 · 第 2 课 · 键盘地图与找键</p>
+  </main>
+</div>
+<script src="assets/abcjs-basic-min.js"></script>
+<script src="assets/mt-core.js"></script>
+<script src="assets/mt-widgets.js"></script>
+<script src="assets/mt-explorers.js"></script>
+<script src="assets/pn-passindex.js"></script>
+<script src="assets/pn-vocab.js"></script>
+<script src="assets/pn-lyrics.js"></script>
+<script src="assets/pn-core.js"></script>
+<script src="assets/pn-audio.js"></script>
+<script src="assets/pn-mic.js"></script>
+<script src="assets/pn-midi.js"></script>
+<script src="assets/pn-input.js"></script>
+<script src="assets/pn-assess.js"></script>
+<script src="assets/pn-band.js"></script>
+<script src="assets/pn-practice.js"></script>
+<script src="assets/pn-records.js"></script>
+<script src="assets/book.js"></script>
+<script>
+(function () {
+  function btn(label, fn) { var b = document.createElement('button'); b.className = 'pn-btn'; b.textContent = label; b.onclick = fn; return b; }
+  function initBlind(box) {
+    PN.Quiz(box, {
+      title: '闭眼摸黑键分组：听提示音，闭着眼睛找到那一组',
+      intro: '每题开始前双手放回腿上。响两声 = 两个一组，响三声 = 三个一组；声音低 = 左手、在中央 C 左边找，声音高 = 右手、在中央 C 右边找。听到提示就闭眼，把手落在那一侧离中央 C 一两个八度的地方，摸到那一组黑键后只按下其中一个。每题 5 秒以内，10 题全对算合格。',
+      inputMode: 'keys', limit: 5, n: 10, acc: 1, passId: 'pass-l02-2', paced: true,
+      next: function () {
+        var right = Math.random() < 0.5, three = Math.random() < 0.5, cueM = right ? 84 : 36;
+        function cue() { var ev = []; for (var k = 0; k < (three ? 3 : 2); k++) ev.push({ t: k * 0.28, dur: 0.18, midi: cueM, vel: 0.6 }); MT.play(ev, {}); }
+        setTimeout(cue, 200);
+        var label = (right ? '右手' : '左手') + ' · ' + (three ? '三个一组' : '两个一组');
+        return {
+          prompt: function (s) { var d = document.createElement('div'); d.className = 'pn-big'; d.textContent = label; s.appendChild(d); s.appendChild(btn('♪ 再听提示', cue)); },
+          correct: function (midi) {
+            var pc = ((midi % 12) + 12) % 12;
+            var inGroup = three ? (pc === 6 || pc === 8 || pc === 10) : (pc === 1 || pc === 3);
+            return inGroup && (right ? midi > 60 : midi < 60);
+          },
+          explain: function () { return '应该按' + label + '里的一个黑键'; }
+        };
+      }
+    });
+  }
+  function initEnds(box) {
+    var pool = ['A0', 'B0', 'C1', 'D1', 'E1', 'F1', 'G1', 'A1', 'B1', 'D7', 'E7', 'F7', 'G7', 'A7', 'B7', 'C8'];
+    box.classList.add('pn-w'); box.innerHTML = '';
+    var head = document.createElement('div'); head.className = 'pn-head'; head.textContent = '▶ 两头的键：每 3 秒报一个，共 10 个（录像核对）'; box.appendChild(head);
+    var note = document.createElement('div'); note.className = 'pn-note'; note.textContent = '先照动作讲解最后一节“从身后高处拍”的机位架好手机并开始录像（画面里要有手、两头的琴键和这块屏幕），再点“开始”。3 秒后开始报题。'; box.appendChild(note);
+    var row = document.createElement('div'); row.className = 'pn-row'; box.appendChild(row);
+    var big = document.createElement('div'); big.className = 'pn-big'; big.textContent = '—';
+    var prog = document.createElement('span'); prog.className = 'pn-note';
+    var res = document.createElement('div'); res.className = 'pn-res'; res.style.display = 'none';
+    var timer = 0, list = [], runId = 0;
+    var go = btn('▶ 开始', function () {
+      if (timer || go.textContent.indexOf('停止') >= 0) { runId++; clearInterval(timer); timer = 0; go.textContent = '▶ 开始'; prog.textContent = '已停止。'; big.textContent = '—'; return; }
+      var bag = pool.slice(); for (var a = bag.length - 1; a > 0; a--) { var r = Math.floor(Math.random() * (a + 1)); var t = bag[a]; bag[a] = bag[r]; bag[r] = t; }
+      list = bag.slice(0, 10); res.style.display = 'none'; go.textContent = '■ 停止'; big.textContent = '准备';
+      var k = 0, my = ++runId;
+      function show() {
+        if (k >= list.length) {
+          clearInterval(timer); timer = 0; go.textContent = '▶ 再来一次'; big.textContent = '完成'; prog.textContent = '';
+          res.style.display = ''; res.innerHTML = '<div class="pn-head">刚才报的 10 个键（对照录像逐个核对）</div><ol class="pn-pacedlist">' + list.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol><div class="pn-note">回放录像：每个名字出现以后 3 秒内，弹的是不是那个键。10 个全对，在过关表“两头的键”一行点“✓ 自评合格”；有一个不对，点“✗ 自评没合格”。录像留着。</div>';
+          return;
+        }
+        big.textContent = list[k]; k++; prog.textContent = '第 ' + k + ' / 10 个';
+      }
+      setTimeout(function () { if (my !== runId) return; show(); timer = setInterval(show, 3000); }, 3000);
+    });
+    row.appendChild(go); row.appendChild(big); row.appendChild(prog); box.appendChild(res);
+  }
+  function initLadder(box) {
+    var LV = [
+      { k: '第 1 级', a: { 'data-range': 'C2-C6', 'data-letters': 'C F', 'data-limit': '0' }, t: '只出 C 和 F，C2–C6，不限时。' },
+      { k: '第 2 级', a: { 'data-range': 'C2-C6', 'data-letters': 'C F E B', 'data-limit': '4' }, t: 'C、F、E、B，C2–C6，每题 4 秒。' },
+      { k: '第 3 级', a: { 'data-range': 'C2-C6', 'data-limit': '3' }, t: '全部七个字母，C2–C6，每题 3 秒。' },
+      { k: '第 5 级', a: { 'data-range': 'A0-C8', 'data-limit': '2' }, t: '每题 2 秒；没连 MIDI 时出 C2–C7 的题，连了 MIDI 出整台琴的题。过关项 1 正式过关以后再做这一级。' }
+    ];
+    box.classList.add('pn-w'); box.innerHTML = '';
+    var head = document.createElement('div'); head.className = 'pn-head'; head.textContent = '▶ 找键的提速梯子：先选你所在的那一级'; box.appendChild(head);
+    var row = document.createElement('div'); row.className = 'pn-row'; box.appendChild(row);
+    var host = document.createElement('div'); box.appendChild(host);
+    var btns = [];
+    function pick(i) {
+      btns.forEach(function (b, j) { b.classList.toggle('on', i === j); });
+      host.innerHTML = '';
+      var d = document.createElement('div'); d.className = 'pn-test';
+      d.setAttribute('data-kind', 'findkey'); d.setAttribute('data-keys', 'white'); d.setAttribute('data-n', '10'); d.setAttribute('data-acc', '0.9');
+      Object.keys(LV[i].a).forEach(function (k) { d.setAttribute(k, LV[i].a[k]); });
+      d.setAttribute('data-intro', LV[i].k + '：' + LV[i].t + '10 题正确率 ≥ 90% 算这一组过；在一次练琴里连续两组过，下次就升一级。');
+      host.appendChild(d);
+      if (PN.initAll) PN.initAll(host);
+    }
+    LV.forEach(function (lv, i) { var b = btn(lv.k, function () { pick(i); }); btns.push(b); row.appendChild(b); });
+    pick(0);
+  }
+  function init() {
+    var boxes = document.querySelectorAll('.l02-quiz, .l02-ends, .l02-ladder');
+    if (!boxes.length) return;
+    if (!window.PN || !PN.Quiz || !window.MT || !MT.play) {
+      for (var i = 0; i < boxes.length; i++) boxes[i].textContent = '（这个练习需要页面脚本；请用较新的浏览器打开本书。）';
+      return;
+    }
+    Array.prototype.forEach.call(boxes, function (box) {
+      if (box.classList.contains('l02-ends')) initEnds(box);
+      else if (box.classList.contains('l02-ladder')) initLadder(box);
+      else if (box.getAttribute('data-which') === 'blind') initBlind(box);
+    });
+  }
+  if (window.MT && MT.register) MT.register('#ch-l02', function () { init(); });
+  else document.addEventListener('DOMContentLoaded', init);
+})();
+</script>
+</body>
+</html>

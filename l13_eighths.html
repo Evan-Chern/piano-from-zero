@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 13 课 八分音符 · 零基础钢琴弹奏</title>
+<script>window.__errors=[];window.addEventListener('error',function(e){window.__errors.push(String((e&&e.message)||e)+(e&&e.lineno?(' @line '+e.lineno):'')+(e&&e.filename?(' '+String(e.filename).split('/').pop()):''));});</script>
+<link rel="stylesheet" href="assets/book.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2a4a7f">
+
+</head>
+<body data-chlabel="第 13 课" data-chtitle="八分音符" data-page="l13_eighths.html">
+<div id="progress"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44484e"/></marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9a9ea4"/></marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5f9600"/></marker>
+    <marker id="arr-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker>
+    <marker id="arr-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker>
+    <marker id="arr-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00b894"/></marker>
+    <marker id="arr-s5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ee7fac"/></marker>
+    <marker id="arr-s6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#008a17"/></marker>
+    <marker id="arr-s7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a4ce2"/></marker>
+    <marker id="arr-s8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ec4647"/></marker>
+  </defs>
+</svg>
+<header class="topbar">
+  <button class="tbtn toc-btn" id="tocBtn" type="button">☰ 目录</button>
+  <span class="brand"><a href="index.html">零基础钢琴弹奏</a></span>
+  <span class="crumb" id="crumb"></span>
+  <span class="vol" title="音量">音量 <input id="volRange" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="音量"></span>
+  <button class="tbtn" id="stopAll" type="button" title="停止当前所有声音">■ 停止</button>
+  <span class="navbtns"><a class="tbtn" rel="prev" href="l12_hands_rhythm.html" title="第 12 课 双手同时（二）：左手四分音符，两手节奏不同">‹ 上一页</a><a class="tbtn" rel="next" href="l14_dotted_quarter.html" title="第 14 课 附点四分音符">下一页 ›</a></span>
+</header>
+<div class="layout" id="top">
+  <nav class="toc" id="toc" aria-label="目录"><a class="home" href="index.html">⌂ 封面与总目录</a>
+<div class="part">前言与开课准备</div><ol>
+<li class="l2" data-page="00_preface.html"><a href="00_preface.html">前言：怎样用这本书，怎样练琴<span class="rd"></span></a></li>
+<li class="l2" data-page="01_intro.html"><a href="01_intro.html">导论：一张图看完全程<span class="rd"></span></a></li>
+<li class="l2" data-page="02_setup.html"><a href="02_setup.html">开课准备：把琴、iPad 和书准备好<span class="rd"></span></a></li>
+</ol>
+<div class="part">阶段 0 · 坐到琴前</div><ol>
+<li class="l2" data-page="l01_posture.html"><a href="l01_posture.html"><span class="no">1</span>你的 FP-18、坐姿与手型<span class="rd"></span></a></li>
+<li class="l2" data-page="l02_keyboard.html"><a href="l02_keyboard.html"><span class="no">2</span>键盘地图与找键<span class="rd"></span></a></li>
+<li class="l2" data-page="l03_beat.html"><a href="l03_beat.html"><span class="no">3</span>稳定的拍子：数、拍、在一个键上弹<span class="rd"></span></a></li>
+<li class="l2" data-page="l04_first_piece.html"><a href="l04_first_piece.html"><span class="no">4</span>三个黑键上的第一首曲子<span class="rd"></span></a></li>
+<li class="l2" data-page="x0_exam.html"><a href="x0_exam.html"><span class="no">0考</span>阶段 0 综合课与考核<span class="rd"></span></a></li>
+</ol>
+<div class="part">阶段 1 · 一只手，五个音</div><ol>
+<li class="l2" data-page="l05_c_position.html"><a href="l05_c_position.html"><span class="no">5</span>右手 C 位置：第一条连奏的旋律<span class="rd"></span></a></li>
+<li class="l2" data-page="l06_four_four.html"><a href="l06_four_four.html"><span class="no">6</span>4/4 拍：长音、休止与延音线<span class="rd"></span></a></li>
+<li class="l2" data-page="l07_three_four.html"><a href="l07_three_four.html"><span class="no">7</span>3/4 拍、附点二分音符与弱起<span class="rd"></span></a></li>
+<li class="l2" data-page="l08_left_hand.html"><a href="l08_left_hand.html"><span class="no">8</span>左手 C 位置与低音谱表<span class="rd"></span></a></li>
+<li class="l2" data-page="l09_middle_c.html"><a href="l09_middle_c.html"><span class="no">9</span>双手接力与中央 C 位置<span class="rd"></span></a></li>
+<li class="l2" data-page="l10_intervals.html"><a href="l10_intervals.html"><span class="no">10</span>按音程读谱、伸指换位与视奏入门<span class="rd"></span></a></li>
+<li class="l2" data-page="x1_exam.html"><a href="x1_exam.html"><span class="no">1考</span>阶段 1 综合课与考核<span class="rd"></span></a></li>
+</ol>
+<div class="part">阶段 2 · 两只手一起</div><ol>
+<li class="l2" data-page="l11_hands_together.html"><a href="l11_hands_together.html"><span class="no">11</span>双手同时（一）：右手旋律，左手长音<span class="rd"></span></a></li>
+<li class="l2" data-page="l12_hands_rhythm.html"><a href="l12_hands_rhythm.html"><span class="no">12</span>双手同时（二）：左手四分音符，两手节奏不同<span class="rd"></span></a></li>
+<li class="l2 cur open" data-page="l13_eighths.html"><a href="l13_eighths.html"><span class="no">13</span>八分音符<span class="rd"></span></a><ol><li class="l3"><a href="#sec-l13-read">先认记号：八分音符、符杠与八分休止符</a></li><li class="l3"><a href="#sec-l13-move">动作讲解：一拍两下——均匀、轻快、贴着键面</a></li><li class="l3"><a href="#sec-l13-drills">分解练习</a></li><li class="l3"><a href="#sec-l13-etudes">练习曲</a></li><li class="l3"><a href="#sec-l13-piece">曲目：《扬基歌》（必做）</a></li><li class="l3"><a href="#sec-l13-strands">三线任务：唱八分音符、八分音符问答、节奏听写</a></li><li class="l3"><a href="#sec-l13-theory">当下的知识：八分音符及其数法</a></li><li class="l3"><a href="#sec-l13-plan">这一课怎么练</a></li><li class="l3"><a href="#sec-l13-pass">过关</a></li><li class="l3"><a href="#sec-l13-remedy">没过关怎么办</a></li></ol></li>
+<li class="l2" data-page="l14_dotted_quarter.html"><a href="l14_dotted_quarter.html"><span class="no">14</span>附点四分音符<span class="rd"></span></a></li>
+<li class="l2" data-page="l15_bass_patterns.html"><a href="l15_bass_patterns.html"><span class="no">15</span>左手双音与低音型；看和弦字母弹根音<span class="rd"></span></a></li>
+<li class="l2" data-page="l16_g_d_positions.html"><a href="l16_g_d_positions.html"><span class="no">16</span>G 位置、D 位置与升号<span class="rd"></span></a></li>
+<li class="l2" data-page="l17_f_position.html"><a href="l17_f_position.html"><span class="no">17</span>F 位置、降号、临时记号与还原号；曲中换位置<span class="rd"></span></a></li>
+<li class="l2" data-page="x2_exam.html"><a href="x2_exam.html"><span class="no">2考</span>阶段 2 综合课与考核<span class="rd"></span></a></li>
+</ol>
+<div class="part">阶段 3 · 和弦：给旋律一个“底”</div><ol>
+<li class="l2" data-page="l18_first_chords.html"><a href="l18_first_chords.html"><span class="no">18</span>第一批和弦：C、F、G<span class="rd"></span></a></li>
+<li class="l2" data-page="l19_minor_triads.html"><a href="l19_minor_triads.html"><span class="no">19</span>小三和弦：Am、Dm、Em<span class="rd"></span></a></li>
+<li class="l2" data-page="l20_four_loops.html"><a href="l20_four_loops.html"><span class="no">20</span>流行歌的四条循环<span class="rd"></span></a></li>
+<li class="l2" data-page="l21_c_scale.html"><a href="l21_c_scale.html"><span class="no">21</span>穿指与跨指：C 大调音阶<span class="rd"></span></a></li>
+<li class="l2" data-page="l22_inversions.html"><a href="l22_inversions.html"><span class="no">22</span>转位与就近连接（右手）<span class="rd"></span></a></li>
+<li class="l2" data-page="l23_pop_texture.html"><a href="l23_pop_texture.html"><span class="no">23</span>流行织体（一）：右手和弦、左手根音；G、F 大调的调内和弦<span class="rd"></span></a></li>
+<li class="l2" data-page="l24_octaves.html"><a href="l24_octaves.html"><span class="no">24</span>流行织体（二）：左手八度与右手重复和弦<span class="rd"></span></a></li>
+<li class="l2" data-page="l25_pedal.html"><a href="l25_pedal.html"><span class="no">25</span>踏板入门与“低音—和弦”左手型<span class="rd"></span></a></li>
+<li class="l2" data-page="l26_lead_sheet.html"><a href="l26_lead_sheet.html"><span class="no">26</span>看“旋律 + 和弦”谱：五线谱与简谱，弹独奏式<span class="rd"></span></a></li>
+<li class="l2" data-page="l27_first_singing.html"><a href="l27_first_singing.html"><span class="no">27</span>第一次自弹自唱<span class="rd"></span></a></li>
+<li class="l2" data-page="x3_exam.html"><a href="x3_exam.html"><span class="no">3考</span>阶段 3 综合课与考核<span class="rd"></span></a></li>
+</ol>
+<div class="part">阶段 4 · 手指与表现力</div><ol>
+<li class="l2" data-page="l28_g_d_scales.html"><a href="l28_g_d_scales.html"><span class="no">28</span>G、D 大调音阶：两个八度与双手反向<span class="rd"></span></a></li>
+<li class="l2" data-page="l29_f_scale.html"><a href="l29_f_scale.html"><span class="no">29</span>F 大调音阶与双手同向<span class="rd"></span></a></li>
+<li class="l2" data-page="l30_broken_chords.html"><a href="l30_broken_chords.html"><span class="no">30</span>分解和弦伴奏型<span class="rd"></span></a></li>
+<li class="l2" data-page="l31_a_minor.html"><a href="l31_a_minor.html"><span class="no">31</span>a 小调<span class="rd"></span></a></li>
+<li class="l2" data-page="l32_e_d_minor.html"><a href="l32_e_d_minor.html"><span class="no">32</span>e、d 小调；小调伴奏与小调弹唱<span class="rd"></span></a></li>
+<li class="l2" data-page="l33_touch.html"><a href="l33_touch.html"><span class="no">33</span>触键与力度<span class="rd"></span></a></li>
+<li class="l2" data-page="l34_articulation.html"><a href="l34_articulation.html"><span class="no">34</span>连奏、断奏与乐句<span class="rd"></span></a></li>
+<li class="l2" data-page="l35_arpeggios.html"><a href="l35_arpeggios.html"><span class="no">35</span>主和弦琶音<span class="rd"></span></a></li>
+<li class="l2" data-page="l36_sixteenths.html"><a href="l36_sixteenths.html"><span class="no">36</span>十六分音符<span class="rd"></span></a></li>
+<li class="l2" data-page="l37_two_voices.html"><a href="l37_two_voices.html"><span class="no">37</span>两个声部与加线<span class="rd"></span></a></li>
+<li class="l2" data-page="l38_ht_scales.html"><a href="l38_ht_scales.html"><span class="no">38</span>双手两个八度的合手音阶<span class="rd"></span></a></li>
+<li class="l2" data-page="x4_exam.html"><a href="x4_exam.html"><span class="no">4考</span>阶段 4 综合课与考核<span class="rd"></span></a></li>
+</ol>
+<div class="part">阶段 5 · 流行钢琴的声音</div><ol>
+<li class="l2" data-page="l39_syncopation.html"><a href="l39_syncopation.html"><span class="no">39</span>切分与推拍<span class="rd"></span></a></li>
+<li class="l2" data-page="l40_pedal_jumps.html"><a href="l40_pedal_jumps.html"><span class="no">40</span>踏板进阶与左手跳跃<span class="rd"></span></a></li>
+<li class="l2" data-page="l41_open_broken.html"><a href="l41_open_broken.html"><span class="no">41</span>开放式分解与手的扩张<span class="rd"></span></a></li>
+<li class="l2" data-page="l42_sus_add9.html"><a href="l42_sus_add9.html"><span class="no">42</span>挂留、加九、斜杠低音线与持续低音<span class="rd"></span></a></li>
+<li class="l2" data-page="l43_bach_prelude.html"><a href="l43_bach_prelude.html"><span class="no">43</span>巴赫《C 大调前奏曲》BWV 846<span class="rd"></span></a></li>
+<li class="l2" data-page="l44_octave_melody.html"><a href="l44_octave_melody.html"><span class="no">44</span>右手八度与副歌加厚<span class="rd"></span></a></li>
+<li class="l2" data-page="l45_fills.html"><a href="l45_fills.html"><span class="no">45</span>填充、和弦外音与装饰音<span class="rd"></span></a></li>
+<li class="l2" data-page="l46_sevenths.html"><a href="l46_sevenths.html"><span class="no">46</span>七和弦：maj7、m7、7<span class="rd"></span></a></li>
+<li class="l2" data-page="l47_ballad_singing.html"><a href="l47_ballad_singing.html"><span class="no">47</span>抒情弹唱<span class="rd"></span></a></li>
+<li class="l2" data-page="l48_ballad_solo.html"><a href="l48_ballad_solo.html"><span class="no">48</span>完整的抒情钢琴独奏<span class="rd"></span></a></li>
+<li class="l2" data-page="x5_exam.html"><a href="x5_exam.html"><span class="no">5考</span>阶段 5 综合课与考核<span class="rd"></span></a></li>
+</ol>
+<div class="part">阶段 6 · 节奏与风格</div><ol>
+<li class="l2" data-page="l49_sixteenth_groups.html"><a href="l49_sixteenth_groups.html"><span class="no">49</span>十六分音符的组合与快速音型<span class="rd"></span></a></li>
+<li class="l2" data-page="l50_eight_beat.html"><a href="l50_eight_beat.html"><span class="no">50</span>8 beat 伴奏型<span class="rd"></span></a></li>
+<li class="l2" data-page="l51_sixteen_beat.html"><a href="l51_sixteen_beat.html"><span class="no">51</span>16 beat、切分柱式与推拍<span class="rd"></span></a></li>
+<li class="l2" data-page="l52_waltz_68.html"><a href="l52_waltz_68.html"><span class="no">52</span>3/4 与 6/8<span class="rd"></span></a></li>
+<li class="l2" data-page="l53_triplets.html"><a href="l53_triplets.html"><span class="no">53</span>三连音与 12/8<span class="rd"></span></a></li>
+<li class="l2" data-page="l54_roadmap.html"><a href="l54_roadmap.html"><span class="no">54</span>读流行钢琴谱：反复、房子、D.S. 与 Coda<span class="rd"></span></a></li>
+<li class="l2" data-page="l55_endings.html"><a href="l55_endings.html"><span class="no">55</span>终止与结尾公式<span class="rd"></span></a></li>
+<li class="l2" data-page="l56_intros.html"><a href="l56_intros.html"><span class="no">56</span>前奏、间奏、段落推进与填充库<span class="rd"></span></a></li>
+<li class="l2" data-page="l57_transpose.html"><a href="l57_transpose.html"><span class="no">57</span>移调<span class="rd"></span></a></li>
+<li class="l2" data-page="l58_singing_plus.html"><a href="l58_singing_plus.html"><span class="no">58</span>弹唱进阶<span class="rd"></span></a></li>
+<li class="l2" data-page="x6_exam.html"><a href="x6_exam.html"><span class="no">6考</span>阶段 6 综合课与考核<span class="rd"></span></a></li>
+</ol>
+<div class="part">阶段 7 · 即兴伴奏、扒歌与编配</div><ol>
+<li class="l2" data-page="l59_a_e_major.html"><a href="l59_a_e_major.html"><span class="no">59</span>新调（一）：A、E 大调<span class="rd"></span></a></li>
+<li class="l2" data-page="l60_flat_keys.html"><a href="l60_flat_keys.html"><span class="no">60</span>新调（二）：♭B、♭E、♭A 大调<span class="rd"></span></a></li>
+<li class="l2" data-page="l61_number_chords.html"><a href="l61_number_chords.html"><span class="no">61</span>数字和弦与九个调<span class="rd"></span></a></li>
+<li class="l2" data-page="l62_chord_charts.html"><a href="l62_chord_charts.html"><span class="no">62</span>看和弦谱即兴伴奏，凭耳朵弹熟悉的旋律<span class="rd"></span></a></li>
+<li class="l2" data-page="l63_capo.html"><a href="l63_capo.html"><span class="no">63</span>吉他谱与变调夹<span class="rd"></span></a></li>
+<li class="l2" data-page="l64_harmonize1.html"><a href="l64_harmonize1.html"><span class="no">64</span>给旋律配和弦（一）：I、IV、V、vi、ii 与终止<span class="rd"></span></a></li>
+<li class="l2" data-page="l65_harmonize2.html"><a href="l65_harmonize2.html"><span class="no">65</span>给旋律配和弦（二）：副属和弦与低音线<span class="rd"></span></a></li>
+<li class="l2" data-page="x7m_midcheck.html"><a href="x7m_midcheck.html"><span class="no">中7</span>阶段 7 中途检查<span class="rd"></span></a></li>
+<li class="l2" data-page="l66_transcribe1.html"><a href="l66_transcribe1.html"><span class="no">66</span>扒歌（一）：找调与扒旋律<span class="rd"></span></a></li>
+<li class="l2" data-page="l67_transcribe2.html"><a href="l67_transcribe2.html"><span class="no">67</span>扒歌（二）：低音线与四和弦循环<span class="rd"></span></a></li>
+<li class="l2" data-page="l68_transcribe3.html"><a href="l68_transcribe3.html"><span class="no">68</span>扒歌（三）：斜杠、副属、借用、升调与整首流程<span class="rd"></span></a></li>
+<li class="l2" data-page="l69_arrange1.html"><a href="l69_arrange1.html"><span class="no">69</span>编配（一）：抒情版<span class="rd"></span></a></li>
+<li class="l2" data-page="l70_arrange2.html"><a href="l70_arrange2.html"><span class="no">70</span>编配（二）：律动版与最后副歌升调<span class="rd"></span></a></li>
+<li class="l2" data-page="x7_graduation.html"><a href="x7_graduation.html"><span class="no">毕</span>毕业考核<span class="rd"></span></a></li>
+</ol>
+<div class="part">阶段 8 · 选修：色彩、律动与即兴</div><ol>
+<li class="l2" data-page="l71_rnb_colors.html"><a href="l71_rnb_colors.html"><span class="no">71</span>九和弦、挂留与 2-5-1：R&amp;B 抒情的色彩<span class="rd"></span></a></li>
+<li class="l2" data-page="l72_reharm.html"><a href="l72_reharm.html"><span class="no">72</span>经过和弦与重配和声<span class="rd"></span></a></li>
+<li class="l2" data-page="l73_blues.html"><a href="l73_blues.html"><span class="no">73</span>摇摆与布鲁斯<span class="rd"></span></a></li>
+<li class="l2" data-page="l74_jazz.html"><a href="l74_jazz.html"><span class="no">74</span>爵士入门与《爱乐之城》<span class="rd"></span></a></li>
+<li class="l2" data-page="l75_improv.html"><a href="l75_improv.html"><span class="no">75</span>即兴旋律<span class="rd"></span></a></li>
+</ol>
+<div class="part">结语与附录</div><ol>
+<li class="l2" data-page="99_epilogue.html"><a href="99_epilogue.html">结语：毕业之后<span class="rd"></span></a></li>
+<li class="l2" data-page="a_chords.html"><a href="a_chords.html"><span class="no">A</span>和弦指位速查<span class="rd"></span></a></li>
+<li class="l2" data-page="b_patterns.html"><a href="b_patterns.html"><span class="no">B</span>伴奏型库<span class="rd"></span></a></li>
+<li class="l2" data-page="c_progressions.html"><a href="c_progressions.html"><span class="no">C</span>和弦进行库<span class="rd"></span></a></li>
+<li class="l2" data-page="d_repertoire.html"><a href="d_repertoire.html"><span class="no">D</span>曲目总表<span class="rd"></span></a></li>
+<li class="l2" data-page="e_records.html"><a href="e_records.html"><span class="no">E</span>练习与过关记录<span class="rd"></span></a></li>
+<li class="l2" data-page="f_glossary.html"><a href="f_glossary.html"><span class="no">F</span>术语表<span class="rd"></span></a></li>
+<li class="l2" data-page="g_devices.html"><a href="g_devices.html"><span class="no">G</span>设备与工具指南<span class="rd"></span></a></li>
+</ol></nav>
+  <main id="main">
+<section class="chapter" id="ch-l13" data-short="八分音符">
+<p class="part-line">阶段 2 · 两只手一起</p>
+<h2><span class="chno">第 13 课</span>八分音符</h2>
+<nav class="roadmap" aria-label="全书路线图（你在这里）"><a class="done" href="00_preface.html" title="前言与开课准备">准备</a><a class="done" href="l01_posture.html" title="阶段 0 · 坐到琴前">0 琴前</a><a class="done" href="l05_c_position.html" title="阶段 1 · 一只手，五个音">1 单手</a><a class="here" href="l11_hands_together.html" title="阶段 2 · 两只手一起" aria-current="step">2 双手</a><a class="todo" href="l18_first_chords.html" title="阶段 3 · 和弦：给旋律一个“底”">3 和弦</a><a class="todo" href="l28_g_d_scales.html" title="阶段 4 · 手指与表现力">4 手指</a><a class="todo" href="l39_syncopation.html" title="阶段 5 · 流行钢琴的声音">5 流行</a><a class="todo" href="l49_sixteenth_groups.html" title="阶段 6 · 节奏与风格">6 节奏</a><a class="todo" href="l59_a_e_major.html" title="阶段 7 · 即兴伴奏、扒歌与编配">7 伴奏</a><a class="todo" href="l71_rnb_colors.html" title="阶段 8 · 选修：色彩、律动与即兴">8 选修</a><a class="todo" href="99_epilogue.html" title="结语与附录">附录</a></nav><nav class="roadmap stage" aria-label="本阶段的课"><a class="done" href="l11_hands_together.html" title="第 11 课：双手同时（一）：右手旋律，左手长音">11 双手同时（一）</a><a class="done" href="l12_hands_rhythm.html" title="第 12 课：双手同时（二）：左手四分音符，两手节奏不同">12 双手同时（二）</a><a class="here" href="l13_eighths.html" title="第 13 课：八分音符" aria-current="step">13 八分音符</a><a class="todo" href="l14_dotted_quarter.html" title="第 14 课：附点四分音符">14 附点四分</a><a class="todo" href="l15_bass_patterns.html" title="第 15 课：左手双音与低音型；看和弦字母弹根音">15 低音型与根音</a><a class="todo" href="l16_g_d_positions.html" title="第 16 课：G 位置、D 位置与升号">16 G、D 位置</a><a class="todo" href="l17_f_position.html" title="第 17 课：F 位置、降号、临时记号与还原号；曲中换位置">17 F 位置与临时记号</a><a class="todo" href="x2_exam.html" title="阶段 2 考核：阶段 2 综合课与考核">考核</a></nav>
+
+<div class="coord">
+  <div class="coord-title">本课坐标</div>
+  <div class="coord-row"><span class="k">前情回顾</span><div class="v"><a class="xref" href="l03_beat.html">第 3 课</a>、<a class="xref" href="l06_four_four.html">第 6 课</a>：跟节拍器出声数拍，四分、二分、全音符和休止，节奏测验。<a class="xref" href="l05_c_position.html">第 5 课</a>：连奏的“落—滚—起”“落—走—起”，同一个键连弹时的放—落。<a class="xref" href="l09_middle_c.html">第 9 课</a>：中央 C 位置（左手 5 指在 F3，两个拇指共用中央 C），双手接力。<a class="xref" href="l10_intervals.html">第 10 课</a>：右手 5 指伸到 A4。<a class="xref" href="l11_hands_together.html">第 11 课</a>、<a class="xref" href="l12_hands_rhythm.html">第 12 课</a>：两只手同时弹，一起落下听起来只有一声；两只手节奏不同时竖着读、先拍腿；合手五步法；一只手出声、一只手空弹。</div></div>
+  <div class="coord-row"><span class="k">本课新学</span><div class="v">唯一的主要新难点是<b>八分音符</b>：把一拍平均分成两半，数“1 和 2 和”；右手第一次一拍弹两个音，两个音一样长，不弹成“长短长短”，手指轻快、贴着键面。配套的小知识：八分音符的写法（符尾和符杠）；八分休止符；右手弹八分音符的时候，左手照样一拍一下地弹四分音符。</div></div>
+  <div class="coord-row"><span class="k">学完你能</span><div class="v">用“1 和 2 和”数出并拍出含八分音符、八分休止符的节奏；在一个键上和五个手指上弹出均匀的八分音符；右手弹八分音符、左手弹四分音符或长音；弹完《扬基歌》（两只手接力）、《两只老虎》双手版和本课的几首原创曲；唱出带八分音符的旋律；跟着 8 beat 的鼓用八分音符即兴；听一段含八分音符的节奏，从四种写法里认出它。</div></div>
+  <div class="coord-row"><span class="k">核心过关项</span><div class="v">★ 节奏测验（八分音符，♩=80）：《八分节奏卡》平均偏差 ≤ 45 毫秒，八分音符五指操间隔波动 ≤ 15%；★《雨点》双手（右手八分、左手四分）♩=80，T、R 两部分各自冷启动一遍合格。《扬基歌》（两手接力）是必做曲目，过关项不是核心项。</div></div>
+</div>
+
+<p>先听一句你多半会唱的旋律：<button class="mt-play" data-notes="C4 D4 E4 C4 C4 D4 E4 C4 E4 F4 G4*2 E4 F4 G4*2 G4/2 A4/2 G4/2 F4/2 E4 C4" data-tempo="96">《两只老虎》的开头五小节</button>。第 1、2 小节“do re mi do，do re mi do”每个音一拍；第 3、4 小节“mi fa sol——”最后的 sol 拖两拍——这些你都会弹了。可是听第 5 小节：开头的“sol la sol fa”一下子快了一倍，一拍里塞进了两个音，四个音只占两拍。这就是这一课要学的<b>八分音符</b>：一拍里平均地放两个音。</p>
+
+<p>到上一课为止，你弹的最短的音都是一拍，拍子“走”一步，手最多弹一下。现在拍子走一步，手要弹两下，而且这两下要一样长——第二下正好落在两拍的正中间。这件事说起来简单，做起来有两个难处：一是“正中间”在哪里，耳朵和身体要重新找；二是手要比以前快一倍，又不能因此变紧、变砸。所以这一课先从数和拍开始，再在一个键上弹，再用五个手指弹，最后才让左手加进来。左手这一课不加新东西：它照样弹上一课的四分音符和长音，在下面稳稳地托着。</p>
+
+<h3 id="sec-l13-read">先认记号：八分音符、符杠与八分休止符</h3>
+
+<h4 id="sec-l13-what">八分音符：一拍的一半</h4>
+
+<p>八分音符的样子是在四分音符的符干末端加一条小“尾巴”，这条尾巴叫<b>符尾</b>（flag）。它的长短是四分音符的一半：在以四分音符为一拍的拍子（2/4、3/4、4/4）里，一个八分音符是<b>半拍</b>，两个八分音符加起来正好一拍。两个或几个八分音符挨在一起时，不再各画一条尾巴，而是用一条粗横线把它们的符干连起来，这条横线叫<b>符杠</b>（beam）。符尾和符杠意思一样，只是写法不同（<a class="xref" href="#fig-l13-eighth">图 13.1</a>）。</p>
+
+<figure class="fig" id="fig-l13-eighth">
+  <div class="mt-score" data-width="600" data-noplay><script type="text/vnd.abc">
+X:1
+M:4/4
+L:1/8
+K:C
+"^符尾"!3!E z z2 "^符杠"EE z2 | "^1 拍"E2 "^1 拍"EE "^2 拍"EE EE |]
+</script></div>
+  <figcaption><span class="fignum">图 13.1</span>八分音符的两种写法和它的长短。第 1 小节：单独一个八分音符，符干上带一条符尾；两个挨着的八分音符，用一条符杠连在一起（中间的休止符先不用管，下面会讲）。第 2 小节：一个四分音符（1 拍）和两个用符杠连着的八分音符（也是 1 拍）一样长；后两拍是四个八分音符，两条符杠，一条管一拍。一小节 4/4 拍里，可以放下 8 个八分音符。</figcaption>
+</figure>
+
+<p>这本书的谱里，八分音符总是两个两个地连在一起，<b>一条符杠管一拍</b>：看到一条符杠下面挂着两个音，就知道“这一拍弹两下”。以后你会在别的谱子上看到四个八分音符连在同一条符杠下，那是把两拍连在一起写，读的时候照样在中间分开数。</p>
+
+<h4 id="sec-l13-count">数“1 和 2 和”</h4>
+
+<p>八分音符要数得出来，才弹得准。数法是在每一拍的数字后面加一个“和”：4/4 拍数“<b>1 和 2 和 3 和 4 和</b>”，数字落在拍子上（节拍器响的时候），“和”落在两拍的正中间。数的速度要均匀：“1”和“和”之间、“和”和“2”之间一样长。一个八分音符占一个字（数字或“和”），一个四分音符占两个字（一个数字加后面的“和”），一个二分音符占四个字。</p>
+
+<figure class="fig" id="fig-l13-count">
+<svg class="dg" viewBox="0 0 860 250" role="img" aria-label="数“1 和 2 和”：数字在拍子上，“和”在两拍正中间；四分音符占两个字，八分音符占一个字">
+  <line class="axis" x1="70" y1="70" x2="810" y2="70"/>
+  <circle class="f-s2" cx="110" cy="70" r="11"/><circle class="w-s2 k-s2" cx="200" cy="70" r="7" style="stroke-width:1.5"/>
+  <circle class="f-s2" cx="290" cy="70" r="11"/><circle class="w-s2 k-s2" cx="380" cy="70" r="7" style="stroke-width:1.5"/>
+  <circle class="f-s2" cx="470" cy="70" r="11"/><circle class="w-s2 k-s2" cx="560" cy="70" r="7" style="stroke-width:1.5"/>
+  <circle class="f-s2" cx="650" cy="70" r="11"/><circle class="w-s2 k-s2" cx="740" cy="70" r="7" style="stroke-width:1.5"/>
+  <text class="fs16 b" x="110" y="40" text-anchor="middle">1</text><text class="fs15 t2" x="200" y="40" text-anchor="middle">和</text>
+  <text class="fs16 b" x="290" y="40" text-anchor="middle">2</text><text class="fs15 t2" x="380" y="40" text-anchor="middle">和</text>
+  <text class="fs16 b" x="470" y="40" text-anchor="middle">3</text><text class="fs15 t2" x="560" y="40" text-anchor="middle">和</text>
+  <text class="fs16 b" x="650" y="40" text-anchor="middle">4</text><text class="fs15 t2" x="740" y="40" text-anchor="middle">和</text>
+  <text class="fs14 b" x="20" y="124">四分</text>
+  <rect class="w-s1 k-s1" x="100" y="104" width="172" height="28" rx="4"/>
+  <rect class="w-s1 k-s1" x="280" y="104" width="172" height="28" rx="4"/>
+  <text class="fs13 b" x="186" y="123" text-anchor="middle">1 和</text>
+  <text class="fs13 b" x="366" y="123" text-anchor="middle">2 和</text>
+  <text class="fs14 b" x="20" y="174">八分</text>
+  <rect class="w-s6 k-s6" x="460" y="154" width="82" height="28" rx="4"/><rect class="w-s6 k-s6" x="550" y="154" width="82" height="28" rx="4"/>
+  <rect class="w-s6 k-s6" x="640" y="154" width="82" height="28" rx="4"/><rect class="w-s6 k-s6" x="730" y="154" width="72" height="28" rx="4"/>
+  <text class="fs13 b" x="501" y="173" text-anchor="middle">3</text><text class="fs13 b" x="591" y="173" text-anchor="middle">和</text>
+  <text class="fs13 b" x="681" y="173" text-anchor="middle">4</text><text class="fs13 b" x="766" y="173" text-anchor="middle">和</text>
+  <text class="fs13 t2" x="110" y="222">一小节 4/4：前两拍是两个四分音符（每个两个字），后两拍是四个八分音符（每个一个字）</text>
+</svg>
+  <figcaption><span class="fignum">图 13.2</span>数“1 和 2 和”（上面一行是数的字：实心大圆点是拍子，节拍器在这里响；空心小圆点是“和”，在两拍正中间）。下面两行：一个四分音符从数字开始，一直占到“和”的末尾，是两个字；一个八分音符只占一个字。四个八分音符就是“3 和 4 和”，每个字弹一下。</figcaption>
+</figure>
+
+<p>开着下面的节拍器练数：它把每一拍再分成两下，拍子上的那下响一些，“和”上的那下轻一些。先只听、跟着数；数顺了，再一边数一边拍手：数字上拍一下，“和”上也拍一下，八下一样响、一样匀。</p>
+
+<figure class="fig" id="demo-l13-metro">
+  <div class="pn-metro" data-bpm="60" data-meter="4/4" data-sub="2" data-accent="1"></div>
+  <figcaption><span class="fignum">图 13.3</span>八分音符细分的节拍器（♩=60，每拍两下：拍子上的一下响，“和”上的一下轻；第 1 拍有重音）。跟着数“1 和 2 和 3 和 4 和”。熟了以后用“+4”加到 ♩=80。</figcaption>
+</figure>
+
+<h4 id="sec-l13-rest">八分休止符：停半拍</h4>
+
+<p>八分音符有对应的休止符，叫<b>八分休止符</b>，样子像一个斜着的数字“7”，长度是半拍。它最常见的用法是“在拍子上停、在‘和’上弹”：数到这一拍的数字时手停在键面上不弹，“和”的时候弹。这时候弹出的音在两拍中间，听起来像是“抢”进来的一下，但它只有半拍，到下一拍就结束了，所以不是第 39 课才学的切分。</p>
+
+<figure class="fig" id="fig-l13-rest">
+  <div class="mt-score" data-width="720"><script type="text/vnd.abc">
+X:1
+M:4/4
+L:1/8
+Q:1/4=72
+K:C
+"^1"!3!E"^和"E "^2"E2 "^(3)"z"^和"E "^4"E2 | "^(1)"z"^和"E "^2"E"^和"E "^3 4"E4 |]
+</script></div>
+  <figcaption><span class="fignum">图 13.4</span>八分休止符（样子像斜着的“7”）。第 1 小节：前两拍是“两个八分音符 + 一个四分音符”；第 3 拍先是一个八分休止符——数“3”时不弹——在“和”上弹一个八分音符；第 4 拍一个四分音符。第 2 小节从八分休止符开始：“1”不弹，“和”弹，接着“2 和”两个八分音符，最后一个二分音符按满“3、4”。点“播放”听一听。</figcaption>
+</figure>
+
+<p>还有一条规矩先记住：这一课的八分音符，<b>一个音如果从“和”上开始，它最长只到下一拍</b>，不会拖过下一拍；拖过去的写法叫切分，第 39 课才学。</p>
+
+<div class="callout pit"><span class="tag">易错点</span><p>① <b>把符尾看漏</b>：八分音符和四分音符的符头一样，只多一条小尾巴或符杠，一不留神就当成了一拍。② <b>“和”数得太快或太慢</b>：“1 和”里的“和”要正好在中间，不能贴着“1”说，也不能拖到“2”跟前。③ <b>八分休止符当成没有</b>：看到“（1）和”的休止就直接在拍子上弹了，后面的音全都早了半拍。④ <b>把八分休止符和四分休止符看混</b>：八分休止符像“7”，四分休止符像一道竖着的闪电，它们差了一倍。</p></div>
+
+<details class="qa"><summary>动手练：这一小节怎么数？（三小题）</summary><div class="body">
+<div class="mt-score" data-width="620" data-noplay><script type="text/vnd.abc">
+X:1
+M:4/4
+L:1/8
+K:C
+"^①"!3!E2 EE E2 E2 | "^②"EE EE E4 | "^③"E2 zE E2 E2 |]
+</script></div>
+<p>答：① 第 1 拍一个四分音符（弹在“1”，按到“和”末），第 2 拍两个八分音符（“2”“和”各弹一下），第 3、4 拍各一个四分音符。数出来是：弹“1”，弹“2”，弹“和”，弹“3”，弹“4”。② 第 1、2 拍四个八分音符（“1 和 2 和”每个字弹一下），第 3、4 拍一个二分音符（弹在“3”，按满 4 个字）。③ 第 1 拍四分音符；第 2 拍先是八分休止符——“2”不弹——在“和”上弹一下；第 3、4 拍各一个四分音符。</p>
+</div></details>
+
+<h3 id="sec-l13-move">动作讲解：一拍两下——均匀、轻快、贴着键面</h3>
+
+<p>八分音符没有新的手指动作：同一个键连弹是第 5 课<a class="xref" href="l05_c_position.html#sec-l05-repeat">同一个键连弹两下</a>的放—落，不同的音连奏是“落—滚—起”“落—走—起”。新的是<b>速度变成了两倍</b>。两件事会跟着速度一起出问题：一是节奏，两个八分音符弹得一长一短；二是手，动作一快就容易变大、变紧。下面按“先嘴、再手，先一个键、再五个手指，先右手、再加左手”的顺序讲。</p>
+
+<h4 id="sec-l13-say">先拍、先念：嘴里的“和”要匀</h4>
+
+<p>手上的八分音符匀不匀，先看嘴上的“和”匀不匀。开着八分音符细分的节拍器（<a href="#demo-l13-metro">上面那个</a>），先出声念“1 和 2 和 3 和 4 和”，让每个字都和节拍器的一下重合；再一边念一边拍手，一个字拍一下。念和拍都能稳稳地跟住以后，把节拍器换回每拍一下（不细分），你自己念出中间的“和”，拍手照样一个字一下。这一步练的是：没有节拍器帮你点出“和”的时候，你自己也能把拍子正中间找出来。</p>
+
+<p>然后拍有长有短的节奏：四分音符拍一下、手掌停一个字，八分音符一个字拍一下。最常见的错误是四分音符后面的八分音符抢早了：四分音符的“和”没等完，就拍了下一个音。念出来就不会错——四分音符的那个“和”，要真的念出来（小声一点也行）。</p>
+
+<h4 id="sec-l13-onekey">一个键上的八分音符：动作要小</h4>
+
+<p>上琴先只用一个键：右手 3 指放在 E4，其余手指轻轻贴着自己的键面。四分音符的时候，同一个键连弹有一整拍的时间放—落；八分音符只有半拍，所以动作要变小：</p>
+
+<ul>
+  <li><b>手指不离开键面。</b>每一下弹完，手指放松，让琴键带着它升回来，指尖一直贴着键面，下一下直接从键面落下。不要每一下都把手指抬起来再砸——抬得越高，越来不及，也越响、越硬。</li>
+  <li><b>重量变轻。</b>四分音符时每一下都带着手臂的重量；八分音符时手臂的重量要轻得多，每一下都只用一点点，八下差不多一样响。拍子上的那一下可以比“和”稍微响一点点，让人听得出拍子在哪里，但<b>不能在它上面多停</b>：八下一样长，比八下一样响更要紧。</li>
+  <li><b>手腕不跟着点头。</b>每弹一下手腕就往下点一次，是八分音符最常见的毛病：手腕一点头，动作就大了一倍，速度一快手就紧。手腕保持软软的、不动，动的是手指。</li>
+</ul>
+
+<p>琴键要先升回来才能再弹一次，所以放的那一下不能省：手指如果一直压着，第二下就弹不出声，或者声音很小。弹完一组，看一看、听一听：每一下都有声音，响度差不多，八下一样长。</p>
+
+<h4 id="sec-l13-legato">五个手指的八分音符：轻快的连奏</h4>
+
+<p>不同的音之间，八分音符照样连奏，交接的道理和第 5 课<a class="xref" href="l05_c_position.html#sec-l05-handover">连奏的关键：交接</a>一样：下一个手指按下的同时，上一个手指放松。区别只是更快、更轻：每个手指落下的距离很短（指尖本来就贴着键面），重量从一个手指“走”到下一个手指，一拍走两步。弹 C D E F G F E D（1 2 3 4 5 4 3 2 指）这样的五指音型时，留意三件事：4、5 指不塌（快了以后最容易塌）；不弹的手指不翘；手腕不随每个音点头，只跟着手指轻轻地横着走。</p>
+
+<p>伸指到 A4 的时候（第 10 课<a class="xref" href="l10_intervals.html#sec-l10-ext">伸指：一个手指伸出去够一下</a>），像《两只老虎》的“G A G”，5 指在 G4 和 A4 之间平着滑过去再滑回来，三个音都是 5 指。八分音符时滑得要更快、更小：5 指几乎不离开键面，像在两个键之间“蹭”一下；手跟着往右微微挪一点，弹完马上回来。</p>
+
+<h4 id="sec-l13-even">均匀：不要弹成“长短长短”</h4>
+
+<p>两个八分音符要一样长。初学时最常见的走样，是把它们弹成“长—短、长—短”，像骑马的“嗒—哒、嗒—哒”：第一个音拖长了，“和”上的音挤到了后面。原因通常有两个：一是第一个音带的重量太多，手在它上面多停了一会儿；二是心里没有“和”，只是想着“快一点”，随手补一个音。</p>
+
+<div class="callout listen"><span class="tag">听一听</span><p>先听均匀的八分音符：<button class="mt-play" data-notes="E4/2 E4/2 E4/2 E4/2 E4/2 E4/2 E4/2 E4/2 E4*2" data-tempo="80">均匀</button>；再听弹成“长短长短”的：<button class="mt-play" data-notes="E4*2/3 E4*1/3 E4*2/3 E4*1/3 E4*2/3 E4*1/3 E4*2/3 E4*1/3 E4*2" data-tempo="80">长短长短</button>。第二种听起来像在骑马，很有弹性——爵士乐和一部分流行乐故意这么弹，叫“摇摆”，第 73 课才学；这一课的八分音符要像第一种那样平。</p></div>
+
+<p>防守的办法：练的时候开着八分音符细分的节拍器，让“和”上的那一下给你对齐；出声念“和”；录下来听，第一种和第二种你已经能分清了。用录音分析器测的时候，它会算出相邻两个音之间的时间间隔忽长忽短的程度（间隔波动）：弹成明显的“长短长短”，间隔波动会超过 15%，测得出来。</p>
+
+<h4 id="sec-l13-withlh">右手八分、左手四分</h4>
+
+<p>最后让左手加进来。左手弹的是上一课的四分音符，一拍一下；右手弹八分音符，一拍两下。竖着读（第 12 课<a class="xref" href="l12_hands_rhythm.html#sec-l12-beats">一拍一拍地问：两只手各在做什么</a>）一拍一拍地看：每一拍的<b>开头</b>两只手一起落下，“和”上只有右手。所以左手像一个钟摆，右手在两下钟摆中间多说一个字。合的时候照合手五步法：先拍腿（左手一拍一下，右手一拍两下），再分手、再一手弹一手空弹、再减半速度合手。最容易出的错是左手被右手带着，在“和”上也弹了一下——左手跟着右手弹起了八分音符；或者右手在“和”上等左手，八分音符被拖长了。</p>
+
+<h4 id="sec-l13-safe">受伤风险、限时与录像角度</h4>
+
+<p>八分音符本身不难，难的是“越弹越快、越弹越紧”：为了跟上速度，手指抬高了、手腕僵住了、肩膀也提起来了。所以：<b>同一个键上连弹八分音符的练习，每组不超过 1–2 分钟</b>，组与组之间甩手；提速时守住“每档连续 3 遍合格才升、每次练琴最多升 2–3 档”，不要为了“快”跳档。弹完马上甩手，手腕要 3 秒内晃得起来。疼痛规则照第 1 课（<a class="xref" href="l01_posture.html#tab-l01-pain">表 1.1</a>）：肌肉发酸、休息后消失 → 减量；关节或手腕疼、发麻、刺痛、没力气 → 立刻停；第二天还疼 → 这项技术停 2–3 天；反复出现 → 看医生。疼得厉害、肿胀，或麻木在停练一两天后仍不消退、夜里疼醒 → 不必等“反复出现”，尽快看医生。</p>
+
+<p>这一课没有带 ★ 的技术项，但建议给八分音符五指操录一段<b>右侧面</b>录像（手机的位置同第 5 课<a class="xref" href="l05_c_position.html#sec-l05-video">录像角度：右侧面 + 正前方平视</a>）：回放时看手腕是不是随着每个八分音符上下点头，手指是不是抬得比弹四分音符时更高。两样都没有，速度才提得上去。</p>
+
+<ul class="pn-selfcheck" id="check-l13-move">
+  <li>念“1 和 2 和”时每个字一样长，“和”正好在两拍中间；关掉细分以后自己也念得出“和”。</li>
+  <li>一个键上的八分音符：手指不离开键面，每一下都有声音，响度差不多（拍子上那一下可以稍响一点点），八下一样长。</li>
+  <li>两个八分音符一样长，听起来不是“长短长短”。</li>
+  <li>五指音型的八分音符：交接没有空隙，4、5 指不塌，不弹的手指不翘。</li>
+  <li>手腕不随着每个音点头；弹完 3 秒内甩得松。</li>
+  <li>右手八分、左手四分：每拍开头两只手一起落下，“和”上只有右手，左手没有跟着多弹。</li>
+  <li>右手一快，左手和肩膀不跟着紧：左手的四分音符照样放松地落，两边肩膀一样低，能边弹边出声数拍（没有憋气）。</li>
+</ul>
+
+<h3 id="sec-l13-drills">分解练习</h3>
+
+<p>四条分解练习：先用嘴和手掌把八分音符“数”出来，再在一个键上弹，再用五个手指弹，最后让左手的四分音符加进来。每条都开节拍器；前一条做到了，再做下一条。</p>
+
+<div class="pn-drill" id="drill-l13-1"><div class="dr-title">分解练习 1 · 念和拍：“1 和 2 和”</div>
+  <p class="dr-goal">目标：数得出、拍得出均匀的八分音符，没有细分也能找到“和”。</p>
+  <ol>
+    <li>节拍器 ♩=60，每拍细分两下。出声念“1 和 2 和 3 和 4 和”，念 4 小节；再一边念一边拍手，一个字拍一下，拍 4 小节。</li>
+    <li>关掉细分（节拍器每拍一下），照样念、照样一个字拍一下，“和”由你自己放在两拍中间。拍 4 小节。</li>
+    <li>拍有长有短的节奏：用基础 1《八分节奏卡》的八小节，四分音符拍一下、手掌停一个字（嘴里照样念“和”），八分音符一个字拍一下，八分休止符的那个字手掌摊开不拍。</li>
+    <li>升到 ♩=80，再做一遍第 2、3 步。</li>
+  </ol>
+  <p class="dr-next">做到：♩=80、不开细分，八分节奏卡连续 2 遍拍对（录音回放：每个“和”都在两拍正中间，没有“长短长短”），再做下一条。</p></div>
+
+<div class="pn-drill" id="drill-l13-2"><div class="dr-title">分解练习 2 · 一个键上的八分音符</div>
+  <p class="dr-goal">目标：右手 3 指在一个键上弹出均匀、轻快的八分音符。</p>
+  <ol>
+    <li>右手 3 指放在 E4，节拍器 ♩=60、细分两下。每拍弹两下，连续弹 8 小节（64 下），手指不离开键面，每一下都轻；拍子上那一下可以稍响一点点，但不在它上面多停。</li>
+    <li>再弹“一小节四分、一小节八分”交替的 8 小节：四分音符一拍一下，八分音符一拍两下，换的时候拍子不变。</li>
+    <li>关掉细分，弹第 1 步的 8 小节；录一遍回放，对照<a class="xref" href="#sec-l13-even">均匀：不要弹成“长短长短”</a>的两个按钮听：像“均匀”，还是像“长短长短”？</li>
+    <li>每组不超过 1–2 分钟，组与组之间甩手。</li>
+  </ol>
+  <p class="dr-next">做到：♩=72、不开细分，8 小节八分音符录音里听不出长短，每一下都有声音；侧面看手腕没有点头，再做下一条。</p></div>
+
+<div class="pn-drill" id="drill-l13-3"><div class="dr-title">分解练习 3 · 五个手指的八分音符</div>
+  <p class="dr-goal">目标：五指音型弹成均匀的八分音符连奏。</p>
+  <ol>
+    <li>右手 C 位置。节拍器 ♩=60、细分两下。弹“C D E F G F E D”（1 2 3 4 5 4 3 2 指），一拍两个音，连续 4 遍，最后停在 C 上按两拍。</li>
+    <li>换一个音型：“E F G F E D C D”（3 4 5 4 3 2 1 2 指），连续 4 遍。</li>
+    <li>两个音型连起来，就是基础 2《小溪》前两小节的右手；关掉细分，♩=60 弹 3 遍，再升到 ♩=72、♩=80。</li>
+    <li><b>左手也弹一次八分音符</b>（为《扬基歌》做准备）：左手放到第 9 课的中央 C 位置（5 指 F3、4 指 G3、3 指 A3、2 指 B3），先用 3 指在 A3 上一拍两下弹 4 小节，再弹“B G A B”（2–4–3–2 指）4 遍，最后停在 B3 上按两拍。♩=60 开细分，每档 +4 到 ♩=80。</li>
+  </ol>
+  <p class="dr-next">做到：♩=80、不开细分，右手两个音型连续 3 遍：交接听不到空隙，八分音符听不出长短，4、5 指的关节立住；左手的“B G A B”录音里也听不出长短。再做下一条。</p></div>
+
+<div class="pn-drill" id="drill-l13-4"><div class="dr-title">分解练习 4 · 右手八分，左手四分</div>
+  <p class="dr-goal">目标：左手一拍一下，右手一拍两下，每拍开头一起落下，“和”上只有右手。</p>
+  <ol>
+    <li><b>拍腿。</b>♩=60，左手拍左腿一拍一下，右手拍右腿一拍两下；先开左手两小节，再加右手，拍 4 小节。</li>
+    <li><b>一个键上。</b>左手 5 指在 C3，右手 3 指在 E4，照第 1 步弹 4 小节；每拍开头一起落下，听起来只有一声，“和”上只有高音。</li>
+    <li><b>五个手指。</b>左手 C3 一拍一下，右手弹分解练习 3 的“C D E F G F E D”，4 遍。再用“一只手出声、一只手空弹”各弹一遍：左手空弹时听右手匀不匀，右手空弹时听左手有没有在“和”上多弹。</li>
+    <li>升到 ♩=72、♩=80。</li>
+  </ol>
+  <p class="dr-next">做到：♩=80 下第 3 步连续 3 遍：左手每拍一下、没有多弹，右手八分音符均匀，每拍开头听不出双响。然后进入练习曲。</p></div>
+
+<h3 id="sec-l13-etudes">练习曲</h3>
+
+<p>六首练习曲：基础 1 是八分音符的节奏卡，只在一个键上弹，也是 ★ 节奏测验的内容；基础 2《小溪》右手一拍两个音地走五指音型，左手按长音，它的前四小节是 ★ 节奏测验的第二部分；基础 3《雨点》右手八分、左手四分，是这一课的核心手法，也是 ★ 过关曲。巩固 1 是《两只老虎》双手版，用上第 10 课的伸指；巩固 2《旋转木马》是三拍子，八分音符、附点二分音符和左手一拍一下都在里面；提高 1《8 beat 小曲》配 8 beat 的陪练乐队。本课曲目《扬基歌》在下一节。</p>
+
+<p>本课的过关速度仍是 ♩=80，节奏门槛是阶段 2 的 45 毫秒。八分音符是新东西，但速度不加：♩=80 的八分音符每秒差不多弹 2.7 个音，比上一课快了一倍，已经是新的难度。提速仍然从慢速开始：单手的曲子从 ♩=60 起每档 +4；两只手同时弹的曲子按合手五步法，♩=40 起每档 +8。</p>
+
+<figure class="fig" id="ex-l13-b1">
+  <div class="mt-score" data-etude="l13-b1" data-hands="R" data-tempo-ctl data-width="640"><script type="text/vnd.abc">
+X:1
+M:4/4
+L:1/8
+Q:1/4=80
+K:C
+!3!E2 E2 E2 E2 | EE E2 E2 E2 | E2 E2 EE E2 | EE EE E4 |
+EE EE EE EE | E4 EE E2 | zE E2 zE E2 | EE E2 E4 |]
+</script></div>
+  <figcaption><span class="fignum">图 13.5</span>基础 1 · 《八分节奏卡》（本书原创）。练习重点：八分音符和四分音符、二分音符、八分休止符的组合，全部用 3 指在 E4 上弹。一小节一张卡：① 四个四分音符（先找到拍子）；② 第 1 拍两个八分音符；③ 第 3 拍两个八分音符；④ 前两拍四个八分音符，后两拍一个二分音符；⑤ 八个八分音符；⑥ 二分音符后接八分、八分、四分；⑦ 第 1、3 拍是八分休止符，在“和”上弹；⑧ 结尾。这一首也是本课 ★ 节奏测验的 A 部分。</figcaption>
+</figure>
+
+<ol class="howto">
+  <li><b>先念、先拍。</b>按<a href="#drill-l13-1">分解练习 1</a>：节拍器 ♩=60 细分两下，一张一张念“1 和 2 和”、拍出来；第 7 张卡“（1）和 2（和）（3）和 4（和）”——括号里的字不拍。</li>
+  <li><b>再弹。</b>3 指在 E4，其余手指贴着键面。一张一张弹，再连起来；每组不超过 1–2 分钟。</li>
+  <li><b>提速。</b>♩=60 起，每档 +4，到 ♩=80；到了 ♩=72 以后关掉细分，只留每拍一下。</li>
+  <li><b>听和看。</b>第 2、3 张卡的两个八分音符之后，四分音符不抢；第 5 张卡八个八分音符不越弹越快；第 7 张卡的“和”不早于两拍中间；二分音符数满。</li>
+  <li><b>申请过关。</b>♩=80 能连续 3 遍没有停数、没有多弹或漏弹以后，改用过关一节的<a href="#demo-l13-testA">节奏测验 A</a>来弹（B 部分见基础 2）：A、B 两部分各自攒“同一天最近连续 3 遍（分析器记下的）合格”，攒够了，练习记录就显示这一部分“可以申请过关”；之后某一天热身 5 分钟后的第一遍，就是这一部分的冷启动。各部分各自攒、各自冷启动，可以不在同一天；都正式过关，这一项才过关；冷启动时哪一部分没过，只有那一部分重新攒。</li>
+</ol>
+
+<figure class="fig" id="ex-l13-b2">
+  <div class="mt-score" data-etude="l13-b2" data-tempo-ctl data-width="640"><script type="text/vnd.abc">
+X:1
+M:4/4
+L:1/8
+Q:1/4=80
+K:C
+%%score {RH | LH}
+%%sysstaffsep 70
+V:RH clef=treble
+V:LH clef=bass stem=up
+[V:RH] !1!(CD EF GF ED | EF GF ED CD | ED CD EF GF | ED EF G4) |
+[V:LH] !5!(C,8 | !1!G,8 | !5!C,8 | !1!G,8 |
+[V:RH] !5!(GF ED CD EF | GF ED EF GF | ED CD EF ED | CD ED C4) |]
+[V:LH] !5!C,8 | !1!G,8 | !5!C,8) | C,8 |]
+</script></div>
+  <figcaption><span class="fignum">图 13.6</span>基础 2 · 《小溪》（本书原创）。练习重点：五个手指一拍两个音地连奏，像小溪的水一直往前流。右手几乎全是八分音符，两句各四小节，第一句停在 G 上（还没说完），第二句回到 C；左手每小节一个全音符，和第 11 课一样只在小节开头和右手一起落下。前四小节的右手也是 ★ 节奏测验的 B 部分（八分音符的均匀度）。</figcaption>
+</figure>
+
+<ol class="howto">
+  <li><b>先唱。</b>跟着播放唱一遍唱名，一拍两个字：“do re mi fa sol fa mi re | mi fa sol fa mi re do re……”。</li>
+  <li><b>先练右手。</b>右手单独，♩=60 开细分起，每档 +4 到 ♩=80（到 ♩=72 以后关掉细分）。按<a href="#drill-l13-3">分解练习 3</a>的要求：交接无缝，手腕不点头，4、5 指不塌。</li>
+  <li><b>加左手。</b>合手四步法：左手单独数满全音符；右手弹、嘴里在每小节的“1”说出左手的音；合手 ♩=40 起，每档 +8，到 ♩=80。</li>
+  <li><b>听和看。</b>八分音符听不出长短；每小节的“1”两只手一起落下；第 4、8 小节最后的二分音符按满，左手的全音符也按满。</li>
+  <li><b>练成的标准</b>：♩=80 连续 3 遍没有停顿、没有错音，八分音符均匀，就完成了。前四小节的右手是 ★ 节奏测验的 B 部分：能稳定弹对、心里数得住以后，改用过关一节的<a href="#demo-l13-testB">节奏测验 B</a>来弹，和 A 部分一样按过关的三步测（见基础 1）。</li>
+</ol>
+
+<figure class="fig" id="ex-l13-b3">
+  <div class="mt-score" data-etude="l13-b3" data-tempo-ctl data-width="640"><script type="text/vnd.abc">
+X:1
+M:4/4
+L:1/8
+Q:1/4=80
+K:C
+%%score {RH | LH}
+%%sysstaffsep 70
+V:RH clef=treble
+V:LH clef=bass stem=up
+[V:RH] !3!(E2 EE D2 C2 | D2 DD E4) | (E2 EE F2 G2 | FE DC D4) |
+[V:LH] !5!C,2 C,2 C,2 C,2 | !1!G,2 G,2 !5!C,4 | C,2 C,2 C,2 C,2 | !1!G,2 G,2 G,4 |
+[V:RH] !3!(E2 EE D2 C2 | D2 DD E4) | !5!(G2 GG FE DE | C8) |]
+[V:LH] !5!C,2 C,2 C,2 C,2 | !1!G,2 G,2 !5!C,4 | C,2 C,2 !1!G,2 G,2 | !5!C,2 !1!G,2 !5!C,4 |]
+</script></div>
+  <figcaption><span class="fignum">图 13.7</span>基础 3 · 《雨点》（本书原创，★ 过关曲）。练习重点：右手八分、左手四分。右手的“滴答”是一拍里的两个八分音符（多半在同一个键上），左手一拍一下地托着；每拍开头两只手一起落下，“和”上只有右手。第 4 小节右手四个八分音符走下来时，左手照样一拍一下；后两拍两只手一起按二分音符；第 7 小节右手一连六个八分音符。两句话，第一句停在 re 上，第二句回到 do。</figcaption>
+</figure>
+
+<ol class="howto">
+  <li><b>先唱、再拍腿。</b>唱右手的唱名（“mi mi-mi re do | re re-re mi——”，连字号连着的是一拍里的两个八分音符）。再按合手五步法的第一步拍腿：左手一拍一下，右手照谱。</li>
+  <li><b>分手。</b>右手 ♩=60 起每档 +4 到 ♩=80；同一个键上的两个八分音符（E E、D D、G G）放—落要快、要小。左手 ♩=80，第 2、4、6 小节第 3 拍的二分音符按满。</li>
+  <li><b>空弹、合手。</b>右手出声、左手空弹一遍，再左手出声、右手空弹一遍；然后合手 ♩=40 起，每档 +8，到 ♩=80。</li>
+  <li><b>听和看。</b>左手没有在“和”上跟着右手多弹；右手的八分音符均匀，四分音符不抢；每拍开头听不出双响。</li>
+  <li><b>申请过关。</b>能稳定弹对、心里数得住以后，改用过关一节的<a href="#demo-l13-rain">《雨点》测试</a>来弹，每一次都测两遍（T：两只手都出声；R：右手出声、左手空弹）：T、R 两部分各自攒“同一天最近连续 3 遍（分析器记下的）合格”，攒够了，练习记录就显示这一部分“可以申请过关”；之后某一天热身 5 分钟后，先测 T、紧接着测 R，这就是两部分各自的冷启动。各部分各自攒、各自冷启动，可以不在同一天；都正式过关，这一项才过关；冷启动时哪一部分没过，只有那一部分重新攒。T 遍测完回放，核对左手有没有在“和”上多弹、有没有错音；R 遍的冷启动那一遍俯拍录像（一个人时手机夹在 iPad 右边斜着拍，见第 1 课），回放看左手每一拍都在空弹；有一条没做到，点“改判为没合格”。过关以后进入复习（核心项第 1、3、7、14、30 天各一次），复习的速度按分析器的速度表逐步加快：♩=80、88、88、96、96；哪一次没过，下一次复习还用这个速度。两次复习之间，用提速梯子把这首练到下一次的复习速度，连续 3 遍合格；复习当天不先练。这一首是本课的 ★ 过关曲，也在阶段 2 考核“随机抽 3 首双手曲”的名单里。</li>
+</ol>
+
+<figure class="fig" id="ex-l13-c1">
+  <div class="mt-score" data-etude="l13-c1" data-tempo-ctl data-width="640"><script type="text/vnd.abc">
+X:1
+M:4/4
+L:1/8
+Q:1/4=80
+K:C
+%%score {RH | LH}
+%%sysstaffsep 70
+V:RH clef=treble
+V:LH clef=bass stem=up
+[V:RH] !1!(C2 D2 E2 C2) | (C2 D2 E2 C2) | !3!(E2 F2 G4) | (E2 F2 G4) |
+[V:LH] !5!C,2 C,2 C,2 C,2 | C,2 C,2 C,2 C,2 | C,2 C,2 C,2 C,2 | C,2 C,2 C,2 C,2 |
+[V:RH] !5!(G!5!A !5!G!4!F !3!E2) !1!C2 | !5!(G!5!A !5!G!4!F !3!E2) !1!C2 | !1!C2 z2 C4 | C2 z2 C4 |]
+[V:LH] C,2 C,2 C,2 C,2 | C,2 C,2 C,2 C,2 | !5!C,2 !1!G,2 !5!C,4 | C,2 !1!G,2 !5!C,4 |]
+</script></div>
+  <figcaption><span class="fignum">图 13.8</span>巩固 1 · 《两只老虎》双手版（法国民歌《雅克兄弟》的曲调，本书改编）。本书的旋律据英文维基百科《Frère Jacques》所载的曲调（那里记在 F 大调，本书移到 C 大调）；据该词条，这首曲调最早的印本是 1811 年的，约 1780 年的手稿里已经有。练习重点：旋律里的八分音符，加上第 10 课的伸指。第 5、6 小节的“G A G F”是四个八分音符：G、A、G 都用 5 指——5 指从 G4 平着滑到 A4、再滑回 G4（伸指），F 用 4 指。左手一直在 C3 上一拍一下，像小鼓；最后两小节旋律里那个低低的 G（G3）由左手 1 指弹出来：右手在第 2 拍休止，左手的 G3 就是旋律。</figcaption>
+</figure>
+
+<ol class="howto">
+  <li><b>先唱。</b>“do re mi do | do re mi do | mi fa sol—— | mi fa sol—— | sol-la sol-fa mi do | sol-la sol-fa mi do | do sol（低）do—— | do sol（低）do——”。连字号连着的两个字在一拍里。</li>
+  <li><b>先练第 5 小节的右手。</b>“G A G F”：5 指滑到 A 再滑回 G，滑的时候指尖不离开键面，手跟着往右挪一点；♩=60 弹对 5 遍，再接上“E C”。</li>
+  <li><b>先练最后两小节。</b>右手 C、（停）、C；左手 C3、G3、C3（5–1–5 指）。第 2 拍只有左手的 G3，它要和右手的 C 一样清楚——这是旋律里的音，不是伴奏。</li>
+  <li><b>合手。</b>左手一直是 C3 的四分音符，先让它“自己走”，再加右手；♩=40 起，每档 +8，到 ♩=80。</li>
+  <li><b>练成的标准</b>：♩=80 连续 3 遍没有停顿、没有错音，八分音符均匀，最后两小节旋律的 do、sol、do 听得清楚，就完成了。</li>
+</ol>
+
+<figure class="fig" id="ex-l13-c2">
+  <div class="mt-score" data-etude="l13-c2" data-tempo-ctl data-width="640"><script type="text/vnd.abc">
+X:1
+M:3/4
+L:1/8
+Q:1/4=80
+K:C
+%%score {RH | LH}
+%%sysstaffsep 70
+V:RH clef=treble
+V:LH clef=bass stem=up
+[V:RH] !1!(C2 E2 G2 | !5!A!5!G FE D2) | !3!(E2 G2 E2 | D6) |
+[V:LH] !5!C,6 | !1!G,6 | !5!C,6 | !1!G,2 G,2 G,2 |
+[V:RH] !1!(C2 E2 G2 | !5!A!5!G FE D2) | !3!(ED CD E2 | C6) |
+[V:LH] !5!C,6 | !1!G,6 | !5!C,6 | C,2 C,2 C,2 |
+[V:RH] !5!(G2 GG E2 | F2 FF D2) | z!3!(E EE C2 | D6) |
+[V:LH] !5!C,6 | !1!G,6 | !5!C,6 | !1!G,2 G,2 G,2 |
+[V:RH] !1!(C2 E2 G2 | !5!A!5!G FE D2) | !3!(ED CD E2 | C6) |]
+[V:LH] !5!C,6 | !1!G,6 | !5!C,6- | C,6 |]
+</script></div>
+  <figcaption><span class="fignum">图 13.9</span>巩固 2 · 《旋转木马》（本书原创）。练习重点：三拍子里的八分音符，加上前两课的两种左手。左手大多按附点二分音符（第 11 课），只在第 4、8、12 小节右手按着长音时一拍一下（第 12 课）；右手的八分音符有走下来的“A G F E”（A4 用 5 指伸过去），也有同一个键上的“G G”“F F”“E E”。第 11 小节右手先休止半拍（八分休止符），在“1 和”的“和”上进来，左手照样在“1”上落下。四句话，每句四小节。</figcaption>
+</figure>
+
+<ol class="howto">
+  <li><b>先念。</b>3/4 拍数“1 和 2 和 3 和”。第 2 小节“A G F E”是第 1、2 拍的四个八分音符，第 3 拍的 D 是四分音符。第 11 小节念“（1）和 2 和 3”，括号里的“1”右手不弹，手停在键面上。</li>
+  <li><b>分手。</b>右手 ♩=60 起每档 +4 到 ♩=80，“一重两轻”照样有：每小节第 1 拍响一点。左手 ♩=80，附点二分音符按满 3 拍，第 4、8、12 小节一拍一下。</li>
+  <li><b>合手。</b>先拍腿，再合手 ♩=40 起，每档 +8，到 ♩=80。第 4、8、12 小节右手按着长音，左手走——用上一课的“右手出声、左手空弹”检查右手的长音有没有被带着重弹。</li>
+  <li><b>听和看。</b>第 2、6、14 小节的 A4 伸过去马上回来；八分音符均匀；附点二分音符数满。</li>
+  <li><b>练成的标准</b>：♩=80 连续 3 遍没有停顿、没有错音，八分音符均匀，长音没有被重弹，就完成了。</li>
+</ol>
+
+<figure class="fig" id="ex-l13-a1">
+  <div class="mt-score" data-etude="l13-a1" data-tempo-ctl data-width="640"><script type="text/vnd.abc">
+X:1
+M:4/4
+L:1/8
+Q:1/4=80
+K:C
+%%score {RH | LH}
+%%sysstaffsep 70
+V:RH clef=treble
+V:LH clef=bass stem=up
+[V:RH] !3!(E2 EE G2 E2 | D2 DD G2 D2 | C2 CC F2 C2 | E2 D2 C4) |
+[V:LH] !5!C,2 C,2 C,2 C,2 | !1!G,2 G,2 G,2 G,2 | !2!F,2 F,2 F,2 F,2 | !5!C,2 C,2 C,4 |
+[V:RH] !3!(E2 EE G2 GF | E2 FE D4) | !1!(C2 CC FE DC | D8) |
+[V:LH] !5!C,2 C,2 C,2 C,2 | !1!G,2 G,2 G,2 G,2 | !2!F,2 F,2 F,2 F,2 | !1!G,2 G,2 G,4 |
+[V:RH] z!3!(E EE G2 E2 | zD DD G2 D2 | C2 CC F2 C2 | E2 D2 C4) |
+[V:LH] !5!C,2 C,2 C,2 C,2 | !1!G,2 G,2 G,2 G,2 | !2!F,2 F,2 F,2 F,2 | !5!C,2 C,2 C,4 |
+[V:RH] !3!(E2 EE G2 E2 | D2 DD G2 D2 | !4!FE DC D2 G2 | C8) |]
+[V:LH] !5!C,2 C,2 C,2 C,2 | !1!G,2 G,2 G,2 G,2 | !2!F,4 !1!G,4 | !5!C,8 |]
+</script></div>
+  <figcaption><span class="fignum">图 13.10</span>提高 1 · 《8 beat 小曲》（本书原创，选做）。练习重点：跟着 8 beat 的鼓弹八分音符。右手是一个反复出现的小乐句（“四分、两个八分、四分、四分”），每次换一个音；第 9、10 小节，乐句的第一个音改成在“和”上进来：右手先休止半拍（八分休止符），左手照样在“1”上落下；左手一拍一下地弹低音 C3、G3、F3，乐队跟着左手换和弦。8 beat 的鼓每拍有两下踩镲“嚓嚓”，正好是八分音符——你右手的每一对八分音符，都要和两下踩镲对齐。</figcaption>
+</figure>
+
+<figure class="fig" id="demo-l13-band">
+  <div class="pn-band" data-style="pop8" data-key="C" data-prog="C G F C C G F G C G F C C G F*2 G*2 C" data-bpm="72" data-bars="16" data-loop="0" data-countin="1" data-mute="bass"></div>
+  <figcaption><span class="fignum">图 13.11</span>《8 beat 小曲》的陪练乐队（8 beat 流行鼓和钢琴和弦，贝斯已经关掉，低音由你的左手弹；一小节一个和弦，第 15 小节两个）。先只听一遍：每拍里“嚓嚓”两下踩镲，就是“1 和”。点“开始”后先响一小节预备拍，两只手在第 1 小节一起进入。先用 ♩=72，熟了加到 ♩=80。</figcaption>
+</figure>
+
+<ol class="howto">
+  <li><b>先单独练熟</b>，按合手五步法到 ♩=72；右手的小乐句先在一个键上拍熟它的节奏。</li>
+  <li><b>听踩镲。</b>乐队响着，不弹，嘴里跟着踩镲念“1 和 2 和”。</li>
+  <li><b>跟乐队。</b>预备拍响完，两只手一起进入。右手的八分音符和踩镲重合；左手的四分音符对齐每拍第一下的踩镲、第 2、4 拍的军鼓和第 1、3 拍的大鼓（第 3 拍后面半拍那一下大鼓不用管）。熟了加到 ♩=76、♩=80。</li>
+  <li><b>听和看。</b>八分音符不被鼓“催”快，也不拖；第 5、6、7 小节右手的乐句变了样，提前看；第 9、10 小节右手在“1”上不弹，左手照样落下，右手在“和”上进来。</li>
+  <li><b>练成的标准</b>（选做，不计入过关表）：跟乐队 ♩=80 连续 3 遍弹完 16 小节，不停、不错音，八分音符和踩镲对齐，就完成了。</li>
+</ol>
+
+<h3 id="sec-l13-piece">曲目：《扬基歌》（必做）</h3>
+
+<p>《扬基歌》（Yankee Doodle）是一首美国传统歌曲，也是一首童谣。它的曲调比歌词还老，确切来历已经说不清。目前所知最早的歌词（附有乐谱）写于 1755 年或 1758 年，日期有争议；后来在美国独立战争里成了家喻户晓的歌（据英文维基百科《Yankee Doodle》）。本书的旋律据 abcnotation.com 收录的传统曲谱（英文）所载的曲调，移到 C 大调。曲调和传统歌词都属于公有领域。它几乎从头到尾都是八分音符，蹦蹦跳跳，正好用来练这一课。</p>
+
+<p>这首曲子在 C 大调里有一个特点：旋律从中央 C 往下要用到 G3、A3、B3（唱 sol、la、si），往上只到 F4。右手的 C 位置放不下中央 C 下面的音，所以这里用<a class="xref" href="l09_middle_c.html">第 9 课</a>的<b>中央 C 位置</b>，两只手接力：右手 1 指在中央 C，弹 C4 以上的音；左手 5 指在 F3、1 指也靠着中央 C，弹中央 C 下面的 G3、A3、B3。两只手不同时弹，旋律在两行谱之间“跳”来“跳”去，就像第 9 课的接力曲；不同的是，这一次接力发生在八分音符上，交接只有半拍的时间。还有一个好处：任何时候都只有一只手在弹，录音分析器能听清每一个音，连错音也能测出来。它是本课的必做曲目，过关项不是核心项；它是接力曲，不进阶段 2 考核的抽签名单（考核只抽两只手同时弹的过关曲），考核前靠按时复习保持。</p>
+
+<figure class="fig" id="ex-l13-p1">
+  <div class="mt-score" data-etude="l13-p1" data-tempo-ctl data-width="640"><script type="text/vnd.abc">
+X:1
+M:2/4
+L:1/8
+Q:1/4=80
+K:C
+%%score {RH | LH}
+%%sysstaffsep 70
+V:RH clef=treble
+V:LH clef=bass stem=up
+[V:RH] !1!(CC DE | CE D) z | !1!(CC DE | C2) z2 |
+[V:LH] z4 | z2 z !4!G, | z4 | z2 !2!B,2 |
+[V:RH] !1!(CC DE | !4!FE DC) | z4 | !1!C2 C2 :|
+[V:LH] z4 | z4 | !2!(B,!4!G, !3!A,!2!B,) | z4 :|
+</script></div>
+  <figcaption><span class="fignum">图 13.12</span>《扬基歌》（美国传统歌曲，本书改编，必做）。2/4 拍，一共 8 小节，弹两遍（共 16 小节）：结尾的反复记号只有 :|、前面没有 |:，意思是回到开头再弹一遍（第 9 课）。两只手都放在中央 C 位置：右手 1 指在 C4，左手 5 指在 F3、4 指 G3、3 指 A3、2 指 B3。右手弹 C4–F4；左手弹第 2 小节最后的 G3（4 指，半拍）、第 4 小节的 B3（2 指，一拍）和第 7 小节的“B G A B”（2–4–3–2 指，四个八分音符）。改编说明：只取了主歌，没有副歌；原曲常写在 G 大调或 F 大调，这里移到 C 大调；节奏统一成八分音符和四分音符。这首是接力曲，不进阶段 2 考核的抽签名单。</figcaption>
+</figure>
+
+<div class="callout listen"><span class="tag">听一听</span><p>只听接力的地方：<button class="mt-play" data-notes="C4/2 E4/2 D4/2 G3/2 C4/2 C4/2 D4/2 E4/2 C4 B3" data-tempo="80">第 2–4 小节</button>（“D G”是右手交给左手，“G C”是左手交回右手，都只隔半拍）；<button class="mt-play" data-notes="F4/2 E4/2 D4/2 C4/2 B3/2 G3/2 A3/2 B3/2 C4 C4" data-tempo="80">第 6–8 小节</button>（右手走到 C，左手接着 B、G、A、B，最后右手 C、C 结束）。</p></div>
+
+<p>弹之前先看清三处交接，全曲只有这三种：</p>
+
+<ul>
+  <li><b>第 2 小节：右手交给左手，再交回来。</b>右手弹 C、E、D 三个八分音符，第四个八分音符 G3 是左手 4 指；紧接着第 3 小节的第一个 C 又是右手 1 指。G3 只有半拍：左手要在右手弹 D 的时候就已经悬在 G3 上方，右手的 D 一放，左手的 G3 就落；G3 一放，右手的 C 就落。</li>
+  <li><b>第 4 小节：一拍一拍地交。</b>右手 C（四分音符）、左手 B3（四分音符，2 指）。比第 2 小节宽松一些，一人一拍。</li>
+  <li><b>第 6–8 小节：左手唱一整小节（两拍）。</b>右手 F E D C 走到中央 C，左手接着弹 B、G、A、B 四个八分音符（2–4–3–2 指），然后第 8 小节右手的 C、C 收尾。左手的 B3 和右手的 C4 只差半音、又都挨着中央 C，两个拇指别打架：右手弹 C 的时候，左手 1 指让开，轻轻放在 C4 旁边的键面上方。</li>
+</ul>
+
+<ol class="howto">
+  <li><b>先唱再弹。</b>跟着谱例播放唱唱名：“do do re mi | do mi re sol（低）| do do re mi | do—— si（低）——| do do re mi | fa mi re do | si sol la si（都是低音）| do—— do——”。唱的时候用手在腿上拍出每个音：右手的音拍右腿，左手的音拍左腿——接力的地方就清楚了。</li>
+  <li><b>只念不弹。</b>节拍器 ♩=60、细分两下，念音名，左手的音念的时候拍一下左腿：“C C D E | C E D <b>G</b>（左） | ……”。</li>
+  <li><b>先单独弹左手。</b>左手放在中央 C 位置，只弹左手的三处：第 2 小节的 G3（4 指，半拍）、第 4 小节的 B3（2 指，一拍）、第 7 小节的“B G A B”（2–4–3–2 指，四个八分音符）；右手的音空着，嘴里数“1 和 2 和”。♩=60 开细分，连续 3 遍。做到：每个左手音都落在该落的那个字上，第 7 小节的四个八分音符录音里听不出长短。</li>
+  <li><b>只练三处交接。</b>节拍器 ♩=48、细分两下，三处交接各单独练 5 次，每处前后各带一两个音：第 2–3 小节“E D（右）→ G3（左）→ C（右）”；第 4 小节“C（右）→ B3（左）”；第 6–8 小节“D C（右）→ B G A B（左）→ C（右）”。右手弹交接前的最后一个音时，左手已经悬在要弹的键上方；反过来也一样。做到：三处各连续 5 次，交接的那个音都和细分的那一下重合，中间没有空、也没有两个音叠在一起；然后在 ♩=60 再各做 3 次，再往下练。</li>
+  <li><b>分句练。</b>两小节一句，四句。先练第 1–2 小节（含第一次交接），♩=60 连续 3 遍对；再练第 3–4 小节、第 5–6 小节、第 7–8 小节（含左手的四个八分音符），再两句两句地连，最后弹两遍（反复）。</li>
+  <li><b>逐级提速。</b>全曲 ♩=60 连续 3 遍合格后，每档 +4：64、68、72、76、80；每次练琴最多升 2–3 档，下一次从上次合格的速度减 8 起步。到 ♩=72 以后关掉细分。</li>
+  <li><b>处理错误。</b>同一个地方连续错 2 次，把那 2 小节拿出来，♩=48 弹对 5 遍。最常见的错：第 2 小节的 G3 晚了（左手没提前就位）；第 7 小节左手的 B G A B 不匀；反复回去的时候拍子断了一下（第 8 小节的最后一个 C 后面，紧接着就是第 1 小节，中间不停）。</li>
+  <li><b>过关。</b>能稳定弹对、心里数得住以后，改用下面的录音分析器来弹：同一天最近连续 3 遍（分析器记下的）合格，练习记录就显示“可以申请过关”；之后某一天热身 5 分钟后的第一遍就是冷启动，合格就正式过关。这一项不是核心项：过关 7 天后复习一次，复习仍按 ♩=80 测。</li>
+</ol>
+
+<figure class="fig" id="demo-l13-yankee">
+  <div class="pn-rec" data-mode="timing" data-bpm="80" data-meter="2/4" data-bars="16" data-countin="1"
+       data-pattern="2 2 2 2 | 2 2 2 2 | 2 2 2 2 | 4 4 | 2 2 2 2 | 2 2 2 2 | 2 2 2 2 | 4 4 | 2 2 2 2 | 2 2 2 2 | 2 2 2 2 | 4 4 | 2 2 2 2 | 2 2 2 2 | 2 2 2 2 | 4 4"
+       data-expect="C4 C4 D4 E4 C4 E4 D4 G3 C4 C4 D4 E4 C4 B3 C4 C4 D4 E4 F4 E4 D4 C4 B3 G3 A3 B3 C4 C4 C4 C4 D4 E4 C4 E4 D4 G3 C4 C4 D4 E4 C4 B3 C4 C4 D4 E4 F4 E4 D4 C4 B3 G3 A3 B3 C4 C4"
+       data-thresh="dev&lt;=45 maxdev&lt;=0.125b hit&gt;=1" data-tempos="60 68 72" data-pass="pass-l13-2"></div>
+  <figcaption><span class="fignum">图 13.13</span>《扬基歌》过关测试（录音分析器，2/4 拍，♩=80，弹两遍共 16 小节）。先响一小节预备拍（两下），然后从第一个音弹起，反复的地方不停。两只手不同时弹，所以分析器能听清每一个音，一共 56 个，连错音也会判。合格的标准：平均节奏偏差 ≤ 45 毫秒，单个音不超过 1/8 拍（约 94 毫秒），没有漏掉、多出或弹错的音（交接处晚了、早了，会显示成很大的偏差）。可以先用上方的练习速度测，只算练习。测量的那一遍只在心里数拍，不出声。</figcaption>
+</figure>
+
+<h3 id="sec-l13-strands">三线任务：唱八分音符、八分音符问答、节奏听写</h3>
+
+<p>三条线照旧：第一次学的时候各花 5 分钟左右，学会以后放进维护块，每次练琴各做 2 分钟左右。这一课三条线都换成了八分音符。</p>
+
+<h4 id="sec-l13-sing-task">唱：唱八分音符的旋律（约 5 分钟）</h4>
+
+<p>用《两只老虎》。八分音符的旋律唱起来有两个难处：一是快，音还没唱稳就要换下一个；二是一拍里两个字要一样长。分两步：</p>
+
+<ol>
+  <li><b>先慢唱、唱准。</b>不开节拍器，用下面的音准检测，一个音一个音地唱第五小节的“sol la sol fa mi do”，每个音唱稳了检测器才跳到下一个。这一步只管音高。</li>
+  <li><b>再按拍子唱。</b>开节拍器 ♩=72，一边唱全曲、一边在腿上拍拍子：一拍拍一下，“sol-la”“sol-fa”这两拍各唱两个字、拍一下。录下来回放：八分音符的两个字一样长吗？第 3、4 小节的 sol、最后两小节的 do 唱满两拍了吗？</li>
+</ol>
+
+<figure class="fig" id="demo-l13-pitch">
+  <div class="pn-pitch" data-target="G4 A4 G4 F4 E4 C4" data-tol="100" data-octave="any" data-goal="5"></div>
+  <figcaption><span class="fignum">图 13.14</span>慢唱《两只老虎》第五小节的“sol la sol fa mi do”（6 个音，检测器按最近的八度比）。标准：6 个音里至少 5 个在 ±100 音分以内。按拍子唱的那一遍不用检测器，用录音回放检查八分音符的两个字是不是一样长。</figcaption>
+</figure>
+
+<h4 id="sec-l13-qa">即兴：用八分音符回答（约 5 分钟）</h4>
+
+<p>问答的规则和以前一样：书弹两小节问句，你用 C 位置的音（可以伸指到 A4）答两小节，最后落在 C 上。新的规矩是：<b>问句里有八分音符，你的答句里也至少用一组八分音符</b>（一拍里两个音）。最省事的答法仍然是照着问句的节奏答、只换音：问句的八分音符在第几拍，你的也放在第几拍。这一课只用右手答，左手休息，把注意力全放在八分音符上；熟了以后，可以用下面的陪练乐队，左手一拍一下地弹 C3、G3，右手自己问、自己答。</p>
+
+<figure class="fig" id="ex-l13-qa">
+  <div class="mt-score" data-width="640" data-tempo="72"><script type="text/vnd.abc">
+X:1
+M:4/4
+L:1/8
+Q:1/4=72
+K:C
+"^问 1"!3!(EE D2 C2 D2 | E2 G2 D4) | "^你来答"x8 | x8 |
+"^问 2"!1!(CD EF G2 E2 | FE D2 G4) | "^你来答"x8 | x8 |
+"^问 3"!5!(G2 GF E2 ED | E2 F2 G4) | "^你来答"x8 | x8 |
+"^问 4"!3!(EF G2 EF G2 | FE DE D4) | "^你来答"x8 | x8 |]
+</script></div>
+  <figcaption><span class="fignum">图 13.15</span>八分音符问答的四个问句（本书原创）。每个问句都停在 D 或 G 上；你的答句要回到 C，并且至少有一组八分音符。点“播放”时书只弹问句，空着的两小节安静地走过去。</figcaption>
+</figure>
+
+<figure class="fig" id="demo-l13-qatest">
+  <div class="pn-rec" data-mode="qa" data-bpm="72" data-meter="4/4" data-countin="1" data-qbars="2" data-abars="2" data-tonic="C4" data-min="3"
+       data-questions="E4/2 E4/2 D4 C4 D4 E4 G4 D4*2;C4/2 D4/2 E4/2 F4/2 G4 E4 F4/2 E4/2 D4 G4*2;G4 G4/2 F4/2 E4 E4/2 D4/2 E4 F4 G4*2;E4/2 F4/2 G4 E4/2 F4/2 G4 F4/2 E4/2 D4/2 E4/2 D4*2" data-tempos="60" data-mark="pass-l11-4"></div>
+  <figcaption><span class="fignum">图 13.16</span>书问你答（录音分析器，♩=72，4 轮，只算练习，不计入过关表；它和第 11 课的双手问答是同一类，用过它的那天，那一项当天不算冷启动、复习）。先响一小节预备拍；书弹两小节问句，节拍器一直响，接下来的两小节你用右手答。机器每一轮核对：答句里至少 3 个音、最后一个音是 C、答句结束后不再弹；答句里有没有八分音符、好不好听，回放时自己听。测量的那一遍只在心里数拍。</figcaption>
+</figure>
+
+<details class="qa"><summary>想一想：卡住了，看看参考答案？</summary><div class="body">
+<p>答：每个问句的一种回答。答 1、答 3 照着问句的节奏答；答 2、答 4 换了一点节奏，但都保留了一组八分音符。</p>
+<div class="mt-score" data-width="640" data-tempo="72"><script type="text/vnd.abc">
+X:1
+M:4/4
+L:1/8
+Q:1/4=72
+K:C
+"^问 1"!3!(EE D2 C2 D2 | E2 G2 D4) | "^答"!3!(EE D2 C2 E2 | D2 D2 C4) |
+"^问 2"!1!(CD EF G2 E2 | FE D2 G4) | "^答"!5!(GF ED E2 D2 | ED C2 C4) |
+"^问 3"!5!(G2 GF E2 ED | E2 F2 G4) | "^答"!5!(G2 GF E2 ED | E2 D2 C4) |
+"^问 4"!3!(EF G2 EF G2 | FE DE D4) | "^答"!3!(EF G2 FE D2 | ED C2 C4) |]
+</script></div>
+</div></details>
+
+<figure class="fig" id="demo-l13-qaband">
+  <div class="pn-band" data-style="pop8" data-key="C" data-prog="C G G C" data-bpm="72" data-countin="1" data-mute="bass"></div>
+  <figcaption><span class="fignum">图 13.17</span>提高：自己问、自己答。8 beat 的乐队四小节一循环（C → G → G → C），贝斯已经关掉：左手一拍一下地弹 C3、G3、G3、C3（每小节四下），右手前两小节自己问、后两小节自己答，都用上八分音符。踩镲的“嚓嚓”就是“1 和”。</figcaption>
+</figure>
+
+<h4 id="sec-l13-ear-task">耳朵：含八分音符的节奏听写（约 5 分钟）</h4>
+
+<p>每题播放一小节节奏（只在一个音上），你从四种写法里选出它。听的办法：第一遍跟着播放在腿上拍拍子，同时嘴里小声念“1 和 2 和 3 和 4 和”；第二遍听哪几个字上有音、哪个音拖长了。八分音符的那一拍，“数字”和“和”上都有音；四分音符的那一拍，只有数字上有音；八分休止符的那一拍，数字上没有、“和”上有。</p>
+
+<figure class="fig" id="demo-l13-dict">
+  <div class="pn-dict" data-kind="rhythm" data-lesson="13" data-len="1" data-meter="4/4" data-bpm="80" data-n="10" data-acc="0.8" data-pass="pass-l13-3"></div>
+  <figcaption><span class="fignum">图 13.18</span>节奏听写：每题一小节（只用第 13 课为止学过的音符和休止，含八分音符和八分休止符），从四个选项里选出它的写法。一组 10 题，合格标准：正确率 ≥ 80%。不需要麦克风，在屏幕上作答、自动计分：同一天最近连续 3 组合格，练习记录就显示“可以申请过关”；之后某一天热身 5 分钟后的第一组就是冷启动。</figcaption>
+</figure>
+
+<figure class="fig" id="demo-l13-dictprac">
+  <div class="pn-dict" data-kind="rhythm" data-lesson="13" data-len="1" data-meter="4/4" data-bpm="80" data-n="10" data-acc="0.8" data-mark="pass-l13-3"></div>
+  <figcaption><span class="fignum">图 13.19</span>节奏听写练习版（10 题，只算练习，不记录）：和上面的节奏听写一样出题，正确率 ≥ 80% 是合格。这一项攒到“可以申请过关”以后，维护块的听辨用它；用过它的那天，节奏听写当天就不算冷启动、复习了。</figcaption>
+</figure>
+
+<h3 id="sec-l13-theory">当下的知识：八分音符及其数法</h3>
+
+<p><b>音符的长短是“对半分”的。</b>一个全音符 = 两个二分音符 = 四个四分音符 = 八个八分音符；每往下一层，长度减一半，写法上多一样东西：二分音符有符干、空心符头，四分音符把符头涂实，八分音符再加一条符尾。以后的十六分音符会有两条符尾（第 36 课）。在以四分音符为一拍的拍子里，八分音符是半拍，八分休止符也是半拍。详见乐理书<a href="../music_theory_from_zero/04_duration.html#sec-duration-tree">第 4 章“二分体系”</a>与<a href="../music_theory_from_zero/04_duration.html#sec-duration-rests">“休止符”</a>。</p>
+
+<p><b>符尾和符杠。</b>单独的八分音符用符尾；几个挨着的八分音符用符杠连起来。连的方式不是随便的：同一条符杠只连同一拍（或同一组拍子）里的音，让读谱的人一眼看出每一拍从哪里开始。这就是上一课提过的<b>音值组合法</b>。本书的八分音符都是两个一组、一条符杠管一拍。详见乐理书<a href="../music_theory_from_zero/04_duration.html#sec-duration-beam">第 4 章“符尾与符杠”</a>和<a href="../music_theory_from_zero/07_rhythm.html#sec-rhythm-grouping">第 7 章“音值组合法”</a>。</p>
+
+<p><b>“1 和 2 和”。</b>把一拍平均分成两半，前一半数拍子的数字，后一半数“和”，这叫把拍子<b>细分</b>。数八分音符、甚至以后数附点和十六分音符，都从这个细分开始：心里有了“和”，长短不同的音才有地方放。乐理书把这种一拍平均分成两份的节奏叫“均分节奏型”。详见乐理书<a href="../music_theory_from_zero/07_rhythm.html#sec-rhythm-even">第 7 章“均分节奏型”</a>和<a href="../music_theory_from_zero/04_duration.html#sec-duration-count">第 4 章“数拍子入门”</a>。</p>
+
+<div class="callout ext"><span class="tag">选读 · 为什么中文说“和”</span><p>英文的老师数八分音符时说“one and two and”，写成“1 &amp; 2 &amp;”，中文的“和”就是从这里来的。也有老师数“1 嗒 2 嗒”，或者干脆数“1 2 3 4 5 6 7 8”（一个八分音符一个数）。用哪一种都行，关键只有两条：一是拍子上的字和“和”上的字分得开，你总知道现在在第几拍；二是每个字一样长。本书全用“和”。跳过这一段不影响后面的学习。</p></div>
+
+<h3 id="sec-l13-plan">这一课怎么练</h3>
+
+<p>时间分配照阶段 2 的比例（<a class="xref" href="#tab-l13-session">表 13.1</a>）。这一课的新东西在节奏上，所以每一次练琴都从“念和拍”开始：嘴里的“和”匀了，手上的八分音符才会匀。</p>
+
+<figure class="tab" id="tab-l13-session"><div class="tblwrap"><table class="tbl">
+<thead><tr><th>环节</th><th class="num">比例</th><th class="num">一次 40 分钟</th><th>这一课练什么</th></tr></thead>
+<tbody>
+<tr><td>热身</td><td class="num">15%*</td><td class="num">5 分钟</td><td>维护块热身 3 分钟（甩手，再用四分音符慢弹一遍五指操，两只手分开各一遍）、身体检查 1 分钟、轻松的单指落键 1 分钟。不弹、不做今天要测的项目和它的测试曲：不念、不拍、不弹八分音符的练习，不弹《镜子》；五指操今天到期复习的话，热身里只甩手</td></tr>
+<tr><td>复习与冷启动</td><td class="num">15%</td><td class="num">6 分钟</td><td>紧接着热身做，在所有新内容之前：到期的复习最多 3 项（复测和核心项优先，过期最久的先做），例如《小火车》、《欢乐颂》双手版、《齐步》；今天要冷启动的项目（节奏测验 A、B，《扬基歌》，《雨点》……）也放在这里。它们都要是当天的第一遍，而且第一遍就用正式设置（正式速度、正式时限；找键、指法这类规定在琴上作答的测验，用琴键作答）。测同一个动作的两项不在同一天冷启动；都到期复习，做一项、另一项顺延；一项要冷启动、另一项同一天到期复习，先复习，冷启动顺延到第二天。其余几项同一天做时，技术项和曲子先做，识谱、听辨、节奏卡这类随机出题放最后。第 12 课的两手节奏测验和《小火车》算同一个动作，同一天到期就做一项、另一项顺延；这一课的节奏听写放在最后</td></tr>
+<tr><td>技术</td><td class="num">*</td><td class="num">1 分钟</td><td>按住音练习（第 5 课），两只手各 30 秒</td></tr>
+<tr class="hl"><td>新曲与练习曲</td><td class="num">35%</td><td class="num">14 分钟</td><td>先做一遍<a href="#drill-l13-2">一个键上的八分音符</a>或<a href="#drill-l13-3">五个手指的八分音符</a>（2 分钟）；《雨点》按合手五步法走几步；《扬基歌》隔次练；再加一首练习曲（基础 1 最先，它是节奏测验的内容）</td></tr>
+<tr><td>读谱与视奏</td><td class="num">15%</td><td class="num">6 分钟</td><td>识谱 60 秒 1 组；双手视奏 2 条（各 4 小节）；节奏卡 8 张（现在有八分音符了）</td></tr>
+<tr><td>耳朵</td><td class="num">10%</td><td class="num">4 分钟</td><td>节奏听写一组（要攒“可以申请过关”的那天 3 组以上）</td></tr>
+<tr><td>唱</td><td class="num">5%</td><td class="num">2 分钟</td><td>唱名模唱 5 条；唱《两只老虎》</td></tr>
+<tr><td>和弦·即兴·编配</td><td class="num">5%</td><td class="num">2 分钟</td><td>八分音符问答</td></tr>
+</tbody></table></div><figcaption><span class="fignum">表 13.1</span>第 13 课一次练琴的时间分配（阶段 2 的比例，按一次 40 分钟计算；每练 25 分钟左右歇 5 分钟，不算在内）。从上往下就是一次练琴的先后。* 热身与技术合占 15%（6 分钟）：热身 5 分钟放在最前面，和冷启动前允许的热身一样；技术 1 分钟挪到复习之后，这样到期的复习和冷启动前面不演练要测的项目。要攒“同一天最近连续 3 组（3 遍）”的那天，这一项连测 3 组以上（多出的几分钟从新曲里挪）。两遍测的曲子（T、R）复习一项约 3 分钟。到期的复习多、“复习与冷启动”一格装不下时，这一格可以用到 10 分钟，从新曲里挪；还装不下，复测和核心项优先，其余复习顺延，冷启动顺延到第二天。</figcaption></figure>
+
+<p>新内容的顺序：四条分解练习 → 基础 1《八分节奏卡》（一开始就天天弹，它是 ★ 节奏测验的 A 部分）→ 基础 2《小溪》（先练右手，它的前四小节是 B 部分）→ 基础 3《雨点》（★ 过关曲，第三次练琴前后开始合手）→《扬基歌》（隔次练）→ 巩固 1《两只老虎》、巩固 2《旋转木马》→ 提高 1《8 beat 小曲》。单手（包括接力的《扬基歌》）用第一个梯子；两只手同时弹的曲子用第二个梯子。</p>
+
+<figure class="fig" id="demo-l13-ladder1">
+  <div class="pn-metro" data-bpm="60" data-meter="4/4" data-sub="2" data-accent="1" data-ladder="60:4:80"></div>
+  <figcaption><span class="fignum">图 13.20</span>单手和接力曲的提速梯子：♩=60 起，每档加 4，到 ♩=80；开着八分音符细分，到 ♩=72 以后可以关掉细分（每拍一下）。《扬基歌》是 2/4 拍，先在下拉框里换好拍号。</figcaption>
+</figure>
+
+<figure class="fig" id="demo-l13-ladder2">
+  <div class="pn-metro" data-bpm="40" data-meter="4/4" data-sub="2" data-accent="1" data-ladder="40:8:80"></div>
+  <figcaption><span class="fignum">图 13.21</span>两只手同时弹的提速梯子：♩=40 起，每档加 8，到 ♩=80（合手五步法）。速度很慢时细分的“和”特别有用，帮你把右手的八分音符放在正中间。</figcaption>
+</figure>
+
+<p><b>大约要练几次。</b>两个核心项：节奏测验的两部分都只有 4–8 小节、单手，爬梯子快；《雨点》双手要从 ♩=40 爬五档到 ♩=80，还要测 T、R 两遍。必做的《扬基歌》要从 ♩=60 爬五档到 ♩=80，交接要专门练。加上每项“某一天连续 3 遍合格 + 之后某一天冷启动”，这一课大约要 <b>6–8 次练琴</b>。通常第一、二次做分解练习和《八分节奏卡》，第三次节奏测验申请过关、《雨点》开始合手；第四、五次《雨点》到 ♩=80 申请过关，节奏测验冷启动，《扬基歌》爬到 ♩=72 左右；第六、七次《雨点》冷启动，《扬基歌》到 ♩=80；节奏听写穿插着做，通常两三次就能过。</p>
+
+<div class="pn-maint" data-stage="2"><div class="mt-title">本阶段每次练琴的维护块</div><ul>
+<li>热身 3 分钟：甩手，再慢弹一遍五指操（今天有五指操、低音型这类项目冷启动或复习时，只甩手）；</li>
+<li>身体检查 1 分钟；</li>
+<li>到期复习，每次最多 3 项（复测和核心项优先，过期最久的先做），在新内容之前做，第一遍就是复习；</li>
+<li>识谱 1 组（C3–C5）；</li>
+<li>双手视奏：第 12、13 课 2 条 4 小节；第 14 课起 1 条 8 小节（或 2 条 4 小节，至少隔一次用 8 小节）；第 15 课起每周一次用判分的视奏“测一测”一首 8 小节（只算练习）；</li>
+<li>节奏卡 8 张（八分音符、附点）；</li>
+<li>阶段 2 考核要抽查的找键（C2–C7 的白键 10 题，每题 2 秒），每学一课做一次（这一课的第二次练琴），只算练习：那一次识谱换成找键（识谱 60 秒平时每次都做）；</li>
+<li>唱名模唱 5 条；</li>
+<li>听辨 10 题（低音是 1 还是 5、唱名 1–5）；每周有一次换成 3 个音的旋律听写 10 题（只算练习）；</li>
+<li>左手根音加右手即兴 2 分钟。</li></ul>
+<p class="mt-lesson">这一课另加和调整：热身的五指操照旧用四分音符，右手第 5 课、左手第 8 课的《五级台阶》，♩=60，两只手分开各一遍；八分音符的练习（《小溪》的音型、一个键上的八分音符）和《镜子》都放在“新曲与练习曲”里做，不进热身——它们和本课的节奏测验太像了。识谱仍是大谱表 C3–A4。节奏卡用第 13 课的生成器，卡上开始出现八分音符和八分休止符，拍的时候念“1 和 2 和”（附点第 14 课才进来）；隔一次练琴，改用下面的“随机节奏卡”分析器弹这 8 张（一张一张出新卡，测每张弹得准不准，只算练习、不记成绩；它算节奏卡的练习版，用过它的那天，第 3、6 课的节奏卡和阶段 0、1 考核的节奏卡那一行当天都不算冷启动、复习），它为第 14 课的随机节奏卡和阶段 2 考核的节奏测验 B 打底。双手视奏用比本课低一级的题，也就是第 12 课的内容：右手旋律，左手是二分音符或全音符的低音，还没有八分音符；每条只弹一遍，错、漏、多弹加起来不超过 3 个。听辨 10 题用下面的<a href="#demo-l13-bass15">“低音是 1 还是 5”练习版</a>，或换成本课的节奏听写（节奏听写攒到“可以申请过关”以后，改用下面的<a href="#demo-l13-dictprac">节奏听写练习版</a>；唱名 1–5 第 16 课才开始）。“左手根音加右手即兴”这一课用本课的<a href="#demo-l13-qaband">8 beat 乐队</a>：左手一拍一下地弹 C3、G3，右手用八分音符自己问、自己答。<b>听写和找键</b>照第 11 课的轮换表（<a class="xref" href="l11_hands_together.html#tab-l11-mrot">表 11.3</a>）：每周有一次（挑不攒耳朵一格那一项的日子），听辨 10 题换成下面的<a href="#demo-l13-mdict">旋律听写练习版</a>（3 个音，10 题）；这一课的第二次练琴，识谱换成下面的<a href="#demo-l13-mfind">找键练习版</a>（10 题）。两样都只算练习，维护块的时间不变；阶段 1 考核的 30 天复测通过以前，每周一首阶段 1 的抽签曲也照这张表弹。整个维护块大约 15 分钟（不算到期复习）。</p></div>
+
+<figure class="fig" id="demo-l13-mfind">
+  <div class="pn-test" data-kind="findkey" data-range="C2-C7" data-keys="white" data-limit="2" data-n="10" data-acc="1" data-mark="pass-l02-1 exam-x0-2 exam-x1-12 exam-x2-12" data-intro="找键练习版：C2–C7 的白键，每题 2 秒，10 题。只算练习，不记录。"></div>
+  <figcaption><span class="fignum">图 13.22</span>维护块的找键练习版（只算练习，不记录）：页面报出 C2–C7 里一个白键的名字和八度，每题 2 秒内在琴上弹出来，10 题。阶段 2 考核 ⑫ 会抽查这一项（10 题全对），维护块里每学一课做一次（这一课的第二次练琴），那一次识谱换成它。它写了第 2 课找键、阶段 0 考核 ②、阶段 1 考核 ⑫ 和阶段 2 考核 ⑫ 的练习标记：用过它的那一天，这几项当天就不算复习、复测了。点屏幕键盘作答只算练习。</figcaption>
+</figure>
+
+<figure class="fig" id="demo-l13-mdict">
+  <div class="pn-dict" data-kind="melody" data-n="10" data-len="3" data-range="C4-G4" data-steps="2" data-acc="0.8" data-mark="pass-l10-4 exam-x1-9 exam-x2-14"></div>
+  <figcaption><span class="fignum">图 13.23</span>维护块的旋律听写（只算练习，不记录）：每周有一次，耳朵一格的听辨 10 题换成它。每题 3 个音（第一个音告诉你，有级进也有跳进，C4–G4），10 题，正确率 ≥ 80%，就是第 10 课旋律听写的题型，阶段 2 考核 ⑭ 会抽查它。用琴作答，没有麦克风时点屏幕键盘。它写了第 10 课旋律听写、阶段 1 考核 ⑨ 和阶段 2 考核 ⑭ 的练习标记：用过它的那一天，这几项当天就不算复习、考核了。</figcaption>
+</figure>
+
+<figure class="fig" id="demo-l13-bass15">
+  <div class="pn-ear" data-kind="bass15" data-n="10" data-acc="0.9" data-mark="pass-l11-3"></div>
+  <figcaption><span class="fignum">图 13.24</span>维护块的听辨：低音是 1 还是 5（第 11 课，10 题，只算练习，不记录）。它写了第 11 课这一项的练习标记：那一项到期复习的那天，先在“复习与冷启动”一格里测第 11 课的组件，再做它。</figcaption>
+</figure>
+
+
+<div class="pn-due"></div>
+
+<figure class="fig" id="demo-l13-read">
+  <div class="pn-test" data-kind="read" data-clef="grand" data-range="C3-A4" data-time="60" data-goal="25" data-acc="0.95" data-mark="pass-l08-1 pass-l09-2 exam-x1-2"></div>
+  <figcaption><span class="fignum">图 13.25</span>维护块的识谱：大谱表 C3–A4，60 秒，保持答对 ≥ 25 个、正确率 ≥ 95%。</figcaption>
+</figure>
+
+<figure class="fig" id="demo-l13-sight">
+  <div class="pn-sight" data-mark="pass-l10-2 exam-x1-7" data-lesson="13" data-level="-1" data-bars="4" data-hands="RL" data-bpm="60"></div>
+  <figcaption><span class="fignum">图 13.26</span>双手视奏生成器：比本课低一级（第 12 课的内容：右手旋律，左手是二分音符或全音符的低音，还没有八分音符），每次 4 小节没见过的新题，♩=60。按视奏三步：看拍号和两只手的最高、最低音，竖着默数一遍两只手的节奏，开节拍器只往前走，每条只弹一遍；错、漏、多弹加起来不超过 3 个，这一条就弹成了。熟了以后用“换一题”连着弹两条，为阶段 2 考核的“双手视奏 8 小节”做准备。</figcaption>
+</figure>
+
+<figure class="fig" id="demo-l13-rcards">
+  <div class="pn-rcards" data-mark="pass-l03-2 exam-x0-3 pass-l06-4 exam-x1-3" data-lesson="13" data-n="8" data-bars="1"></div>
+  <div class="pn-rec" data-mode="cards" data-lesson="13" data-n="8" data-goal="7" data-dev="50" data-bpm="72" data-tempos="60" data-mark="pass-l03-2 exam-x0-3 pass-l06-4 exam-x1-3"></div>
+  <figcaption><span class="fignum">图 13.27</span>上面是节奏卡生成器（第 13 课为止的内容，含八分音符和八分休止符）：先念“1 和 2 和”拍一遍，再在一个键上弹一遍；拿不准就点“听”。下面是“随机节奏卡”分析器（练习版，隔一次练琴用一次）：一张一张出没见过的卡，每张先看一小节（这一小节节拍器不响），再响一小节预备拍，然后在一个键上把它弹出来；8 张里弹对 7 张、每张平均偏差 ≤ 50 毫秒，这一组就弹成了。它只算练习、不记录；用过以后，第 6 课的随机节奏卡当天不算冷启动、复习。测量的那一遍只在心里数拍，不出声。</figcaption>
+</figure>
+
+<figure class="fig" id="demo-l13-pitch5">
+  <div class="pn-pitch" data-target="F4 D4 G4 C4 A4" data-tol="100" data-octave="any" data-goal="4" data-mark="pass-l05-4 exam-x1-10"></div>
+  <figcaption><span class="fignum">图 13.28</span>维护块里的唱名模唱（本课这一组）：听一个音，用它的唱名唱出来，检测器按最近的八度比。5 条里至少 4 条在 ±100 音分以内。</figcaption>
+</figure>
+
+<p><b>进入复习的项目。</b>两个核心项（节奏测验、《雨点》双手）正式过关以后，在第 1、3、7、14、30 天各复习一次，之后算“已稳固”，靠维护块、阶段考核的抽查和 30 天复测来保持；两个非核心项（《扬基歌》、节奏听写）过关 7 天后复习一次。复习那天第一遍不合格，第二天再复习，间隔从头算（第 1、3、7、14、30 天重新数）；有复习速度表的，下次复习还是这个速度。复习按过关时的标准测；速度方面，《雨点》按分析器的复习速度表逐步加快（♩=80、88、88、96、96），其余项目按过关时的速度。两次复习之间，用提速梯子把《雨点》练到下一次的复习速度，连续 3 遍合格；复习当天不先练。那天的热身不先练要复习的那一项。冷启动和复习那天，第一遍就用正式设置测（正式速度、正式时限；找键、指法这类规定在琴上作答的测验，用琴键作答）：当天先用练习速度、更宽的时限或屏幕键盘（找键、指法一类）弹过的，这一项那天就不算冷启动、复习，改天再测。先做过写了标记的练习版，这一项当天就不算冷启动、复习了（不写部分的标记，分部分的项目所有部分当天都不算）；陪练乐队、播放器认不出，要你自己守：冷启动、复习那天先测，再练。复习节奏测验时 A、B 两部分都测，复习《雨点》时 T、R 两遍都测；复习那天任何一部分的第一遍没合格，这次复习就没过。下一课的附点节奏要在八分音符上“长出来”：第 14 课开始前，节奏测验最好已经做过一次到期复习，并且合格。</p>
+
+<h3 id="sec-l13-pass">过关</h3>
+
+<p>这一课 4 个过关项，2 个核心项（节奏测验、《雨点》双手）必须正式过关才往下学第 14 课——第 14 课的双手曲正是建立在“右手八分、左手四分”上，再加上附点；《扬基歌》和节奏听写可以边学后面的课边补，在进阶段 2 综合课、做综合练习以前补齐。先用检查点确认几件事想清楚了。</p>
+
+<div class="checkpoint" id="cp-l13-1" data-title="八分音符"><div class="cp-head"><span class="cp-no">检查点 13.1</span><span class="cp-title">八分音符</span></div>
+  <p class="cp-intro">看谱题先念“1 和 2 和”，再选。</p>
+  <div class="quiz" data-answer="C">
+    <div class="q">这一小节一共有几拍？<div class="mt-score" data-width="240" data-noplay><script type="text/vnd.abc">
+X:1
+M:4/4
+L:1/8
+K:C
+!3!EE EE E2 E2 |]
+</script></div></div>
+    <ul class="opts"><li>6 拍（6 个音）</li><li>3 拍</li><li>4 拍</li></ul>
+    <div class="explain">前面四个八分音符，每个半拍，两个一组连着，一共 2 拍；后面两个四分音符各 1 拍。2 + 1 + 1 = 4 拍，正好是 4/4 拍的一小节。选 A 是把每个音都当成了一拍；数“1 和 2 和 3 4”就对上了。</div>
+  </div>
+  <div class="quiz" data-answer="B">
+    <div class="q">这一小节第 2 拍的音，在什么时候弹？<div class="mt-score" data-width="240" data-noplay><script type="text/vnd.abc">
+X:1
+M:4/4
+L:1/8
+K:C
+!3!E2 zE E2 E2 |]
+</script></div></div>
+    <ul class="opts"><li>数“2”的时候</li><li>数“2 和”里的“和”的时候</li><li>数“3”的时候</li></ul>
+    <div class="explain">第 2 拍先是一个八分休止符（像斜着的“7”），所以数“2”时不弹，手停在键面上；接着的八分音符在“和”上弹，只有半拍，到“3”就结束了。选 A 是没看见休止符，音早了半拍。</div>
+  </div>
+  <div class="quiz" data-answer="A">
+    <div class="q">下面两段都在一个键上弹八分音符，哪一段是均匀的？<button class="mt-play" data-notes="E4/2 E4/2 E4/2 E4/2 E4/2 E4/2 E4/2 E4/2 E4*2" data-tempo="84">第一段</button> <button class="mt-play" data-notes="E4*2/3 E4*1/3 E4*2/3 E4*1/3 E4*2/3 E4*1/3 E4*2/3 E4*1/3 E4*2" data-tempo="84">第二段</button></div>
+    <ul class="opts"><li>第一段</li><li>第二段</li><li>两段一样</li></ul>
+    <div class="explain">第一段每两个音之间的距离都一样；第二段是“长—短、长—短”，像骑马，“和”上的音被挤到了后面。录音分析器测间隔波动时，第二段会远远超过 15%。你自己弹的录音听起来要像第一段。</div>
+  </div>
+  <div class="quiz" data-answer="B">
+    <div class="q">右手弹四个八分音符“C D E F”，左手同时在 C3 上弹两个四分音符。左手的第二个音和右手的哪个音一起落下？</div>
+    <ul class="opts"><li>右手的 D（第二个音）</li><li>右手的 E（第三个音）</li><li>不和任何音一起</li></ul>
+    <div class="explain">竖着按拍子对：右手 C、D 在第 1 拍（“1 和”），E、F 在第 2 拍（“2 和”）；左手一拍一个音，第二个音在第 2 拍的开头，和 E 一起。“和”上的 D、F 只有右手。选 A 又是“数音不数拍”。</div>
+  </div>
+  <details class="qa"><summary>想一想：只用麦克风时，为什么《扬基歌》的分析器能判错音，而第 11、12 课的双手曲不能？</summary><div class="body"><p>答：麦克风一次只能可靠地听出一条单音旋律的音高。第 11、12 课的双手曲，两只手常常同时响，分析器听到的是两个音叠在一起，分不清哪个是哪只手的，所以只测节奏，错音靠你回放去听。《扬基歌》虽然用两只手，却是接力：任何时候只有一只手在弹，旋律始终只有一条线，分析器就能逐个比对每个音的音高。连着 MIDI 时就没有这个分别：琴把每个键分别告诉书，双手曲两只手的错音也都自动判。</p></div></details>
+</div>
+
+<p>★ 节奏测验分两部分，各自记录（各部分各自攒同一天最近连续 3 遍、各自冷启动，可以不在同一天；都正式过关，这一项才过关）：A 部分测“八分音符和其他时值混在一起时准不准”，B 部分测“一连串八分音符匀不匀”。两部分都只用右手。</p>
+
+<figure class="fig" id="demo-l13-testA">
+  <div class="pn-rec" data-mode="timing" data-bpm="80" data-meter="4/4" data-bars="8" data-countin="1"
+       data-pattern="4 4 4 4 | 2 2 4 4 4 | 4 4 2 2 4 | 2 2 2 2 8 | 2 2 2 2 2 2 2 2 | 8 2 2 4 | r2 2 4 r2 2 4 | 2 2 4 8"
+       data-expect="E4 E4 E4 E4 E4 E4 E4 E4 E4 E4 E4 E4 E4 E4 E4 E4 E4 E4 E4 E4 E4 E4 E4 E4 E4 E4 E4 E4 E4 E4 E4 E4 E4 E4 E4 E4 E4 E4 E4"
+       data-thresh="dev&lt;=45 maxdev&lt;=0.125b hold&gt;=1" data-tempos="60 68 72" data-pass="pass-l13-1" data-part="A"></div>
+  <figcaption><span class="fignum">图 13.29</span>节奏测验 A：弹基础 1《八分节奏卡》（8 小节，♩=80，3 指在 E4 上）。先响一小节预备拍。分析器要听到 39 个音。合格的标准：平均偏差 ≤ 45 毫秒，单个音不超过 1/8 拍（约 94 毫秒），没有漏弹、多弹，二分音符按满。节拍器在测量时每拍响一下，“和”要你自己放在正中间。可以先用上方的练习速度测。测量的那一遍只在心里数拍，不出声。</figcaption>
+</figure>
+
+<figure class="fig" id="demo-l13-testB">
+  <div class="pn-rec" data-mode="even" data-bpm="80" data-meter="4/4" data-sub="2" data-bars="4" data-countin="1"
+       data-expect="C4 D4 E4 F4 G4 F4 E4 D4 E4 F4 G4 F4 E4 D4 C4 D4 E4 D4 C4 D4 E4 F4 G4 F4 E4 D4 E4 F4 G4"
+       data-thresh="cv&lt;=0.15 dev&lt;=45 maxdev&lt;=0.125b hit&gt;=1" data-tempos="60 68 72" data-pass="pass-l13-1" data-part="B"></div>
+  <figcaption><span class="fignum">图 13.30</span>节奏测验 B：八分音符的均匀度。弹基础 2《小溪》前四小节的右手（只用右手，♩=80）：28 个八分音符，最后一个 G 按两拍。合格的标准：间隔波动 ≤ 15%（相邻两个音的距离忽长忽短的程度；弹成“长短长短”会超过这个数），平均偏差 ≤ 45 毫秒，单个音不超过 1/8 拍（约 94 毫秒），音都弹对。测量的那一遍只在心里数拍，不出声。</figcaption>
+</figure>
+
+<p>★《雨点》双手用下面的分析器测，和第 12 课的《小火车》一样测两遍：T 遍两只手都出声，R 遍右手出声、左手空弹。</p>
+
+<figure class="fig" id="demo-l13-rain">
+  <div class="pn-rec" data-mode="timing" data-bpm="80" data-meter="4/4" data-bars="8" data-countin="1"
+       data-pattern="4 2 2 4 4 | 4 2 2 8 | 4 2 2 4 4 | 2 2 2 2 8 | 4 2 2 4 4 | 4 2 2 8 | 4 2 2 2 2 2 2 | 4 4 8"
+       data-expect="*E4 *E4 E4 *D4 *C4 *D4 *D4 D4 *E4 *E4 *E4 E4 *F4 *G4 *F4 E4 *D4 C4 *D4 *E4 *E4 E4 *D4 *C4 *D4 *D4 D4 *E4 *G4 *G4 G4 *F4 E4 *D4 E4 *C4 G3 C3"
+       data-lpattern="4 4 4 4 | 4 4 8 | 4 4 4 4 | 4 4 8 | 4 4 4 4 | 4 4 8 | 4 4 4 4 | 4 4 8" data-lexpect="C3 C3 C3 C3 G3 G3 C3 C3 C3 C3 C3 G3 G3 G3 C3 C3 C3 C3 G3 G3 C3 C3 C3 G3 G3 C3 G3 C3"
+       data-thresh="dev&lt;=45 maxdev&lt;=0.125b hold&gt;=1 align&lt;=30 alignmax&lt;=60 lhit&gt;=1 lhold&gt;=1" data-midi-thresh="hit&gt;=1" data-hands="2" data-tempos="56 64 72 88 96" data-review-tempos="80 88 88 96 96" data-pass="pass-l13-4" data-part="T"></div>
+  <div class="pn-rec" data-mode="timing" data-bpm="80" data-meter="4/4" data-bars="8" data-countin="1"
+       data-pattern="4 2 2 4 4 | 4 2 2 8 | 4 2 2 4 4 | 2 2 2 2 8 | 4 2 2 4 4 | 4 2 2 8 | 4 2 2 2 2 2 2 | 16"
+       data-expect="E4 E4 E4 D4 C4 D4 D4 D4 E4 E4 E4 E4 F4 G4 F4 E4 D4 C4 D4 E4 E4 E4 D4 C4 D4 D4 D4 E4 G4 G4 G4 F4 E4 D4 E4 C4"
+       data-thresh="dev&lt;=45 maxdev&lt;=0.125b hit&gt;=1 hold&gt;=1" data-tempos="56 64 72 88 96" data-review-tempos="80 88 88 96 96" data-pass="pass-l13-4" data-part="R"></div>
+  <figcaption><span class="fignum">图 13.31</span>《雨点》双手测试（录音分析器，♩=80，8 小节，测两遍）。上面是第一遍（T）：两只手都出声。每拍开头两只手一起落下，在分析器听来是一个音；“和”上只有右手。所以它要听到的是两只手合起来的 38 下。八分音符弹成“长短长短”时，“和”上的音会晚，偏差就大了，测得出来。下面是第二遍（R）：右手出声、左手在键面上照着一拍一下空弹，分析器只听右手的 36 个音，右手的错音和长音按满都测得出来；R 遍的冷启动那一遍俯拍录像留档，回放看左手每一拍都在空弹。两遍的标准相同：平均偏差 ≤ 45 毫秒，单个音不超过 1/8 拍（♩=80 约 94 毫秒，复习提到 ♩=96 时约 78 毫秒），没有漏掉或多出来的音（R 遍还要求右手没有错音、长音按满）。两遍各自记录：各部分各自攒同一天最近连续 3 遍、各自冷启动，可以不在同一天；都正式过关，这一项才过关。T 遍连着 MIDI 时，书还会自动测：两只手差多少毫秒（九成的地方 ≤ 30 毫秒，最大的一处 ≤ 60 毫秒）、右手的旋律和左手的低音有没有弹错、左手的二分音符和两只手一起停住的长音按没按满；只有麦克风时这几样测不出来，结果里会提示你用回放自查（两只手差到 90 毫秒以上会被听成两下，算多弹的音）。有一样不管哪种测法都要靠回放：左手在“和”上多弹了一下（它和右手的八分音符同时落下，被合成了一下）。T 遍测完回放听这一条，只有麦克风时也听左手有没有弹错；有问题就点“改判为没合格”。过关以后，复习时两遍都会按速度表自动换成 ♩=80、88、88、96、96。用复习速度表里最快的一档测时，麦克风偶尔会多听或漏听一下：报了 1 个漏掉或多出来的音，回放从头听一遍，尤其听同一个键连弹两下的第二下（第 7 小节的第二个 G4），确实都弹对了再改判。可以先用上方的练习速度测，只算练习。测量的那一遍只在心里数拍，不出声。</figcaption>
+</figure>
+
+<figure class="tab" id="tab-l13-pass"><div class="tblwrap"><table class="tbl pn-pass">
+<thead><tr><th>过关项</th><th>标准</th><th>怎么测</th></tr></thead>
+<tbody>
+<tr id="pass-l13-1" data-core="1" data-kind="rhythm" data-parts="A B"><td>节奏测验（八分音符）</td><td>♩=80，两部分各自冷启动一遍合格：A 《八分节奏卡》8 小节，平均偏差 ≤ 45 毫秒，单个音不超过 1/8 拍（约 94 毫秒），没有漏弹、多弹，长音按满；B 《小溪》前四小节右手，间隔波动 ≤ 15%，平均偏差 ≤ 45 毫秒，音都弹对</td><td>录音分析器 <a href="#demo-l13-testA">节奏测验 A</a>、<a href="#demo-l13-testB">节奏测验 B</a>（两部分各自攒、各自冷启动，可以不在同一天；都正式过关这一项才过关；冷启动时哪一部分没过，只有那一部分重新攒）；替代（没有麦克风）：用 FP-18 自带的节拍器（或另一台设备放节拍器），用手机录 A、B 两遍，回放对照检查表——①每个音都和节拍器的“嗒”或两拍正中间重合；②八分音符听不出“长短长短”；③休止后不抢；④二分音符响满。录音留档</td></tr>
+<tr id="pass-l13-2" data-kind="piece"><td>《扬基歌》（必做）</td><td>♩=80，冷启动一遍合格（弹两遍共 16 小节）：停顿 0 次，错音 0 个，平均节奏偏差 ≤ 45 毫秒，单个音不超过 1/8 拍（约 94 毫秒）；三处交接都不断拍、不抢</td><td>录音分析器 <a href="#demo-l13-yankee">《扬基歌》测试</a>（单条旋律，连错音一起判）；替代（没有麦克风）：用 FP-18 自带的节拍器（或另一台设备放节拍器），用手机录一遍，回放对照检查表——①没有停、没有回头重弹；②没有错音；③每个音都和节拍器或两拍正中间重合；④反复回去时没有断。录音留档</td></tr>
+<tr id="pass-l13-3" data-kind="ear" data-noself="1"><td>节奏听写（含八分音符）</td><td>10 题，正确率 ≥ 80%</td><td>页面练习 <a href="#demo-l13-dict">节奏听写</a>（不需要麦克风）</td></tr>
+<tr id="pass-l13-4" data-core="1" data-kind="piece" data-parts="T R"><td>《雨点》双手（右手八分、左手四分）</td><td>♩=80，T、R 两部分各自冷启动一遍合格（T 两只手都出声，R 右手出声、左手空弹；哪一部分没过，只有那一部分重新攒）：停顿 0 次，错音 0 个（右手、左手都算），平均节奏偏差 ≤ 45 毫秒，单个音不超过 1/8 拍（♩=80 约 94 毫秒，复习提到 ♩=96 时约 78 毫秒），没有漏掉或多出来的音；左手只在拍子上落，没有在“和”上多弹；八分音符听不出“长短长短”；每拍开头听不出双响（连 MIDI 时两手差：九成的地方 ≤ 30 毫秒，最大的一处 ≤ 60 毫秒）</td><td>录音分析器 <a href="#demo-l13-rain">《雨点》测试</a>：T 遍测两只手合起来的节奏、漏音和多出来的音（连 MIDI 时也测两手差多少毫秒、两只手的错音和长音按满），R 遍测右手的节奏、错音和长音按满。T 遍测完回放对照检查表——①左手每拍一下，只在拍子上；②右手、左手都没有错音；③八分音符一样长；④每拍开头只听到一声；⑤第 2、4、6 小节的二分音符和最后的全音符响满。R 遍的冷启动那一遍俯拍录像留档（一个人时手机夹在 iPad 右边斜着拍，见第 1 课），回放看左手每一拍都在空弹。不符合就改判为没合格。只有麦克风时，②④⑤靠回放；用复习速度表里最快的一档测时报了 1 个漏掉或多出来的音，回放从头听一遍，尤其听第 7 小节的第二个 G4，确实都弹对了再改判。替代（没有麦克风）：用 FP-18 自带的节拍器（或另一台设备放节拍器），用手机录像（俯拍，一个人时手机夹在 iPad 右边斜着拍，见第 1 课）一遍，对照同一张检查表。不管用没用分析器，冷启动那一遍都录音或录像留档</td></tr>
+</tbody></table></div><figcaption><span class="fignum">表 13.2</span>第 13 课过关表。★ 为核心项，必须正式过关才往下学；《扬基歌》和节奏听写可以在进阶段 2 综合课、做综合练习以前补齐。全部按“过关的三步”：同一天最近连续 3 遍（分析器记下的）合格是“可以申请过关”，之后某一天的第一遍（冷启动）合格才算正式过关；分部分的项目（节奏测验 A、B，《雨点》T、R），各部分各自攒、各自冷启动，可以不在同一天，都正式过关这一项才过关，冷启动时哪一部分没过，只有那一部分重新攒。节奏测验是阶段 2 考核“节奏测验（八分、附点）”A 部分的更简单的同类项（附点在第 14 课加上）；《雨点》双手在“随机抽 3 首双手曲”的名单里，也是第 14 课双手曲《哦，苏珊娜》里“右手八分、左手四分”的更简单的同类项；《扬基歌》是接力曲，不进抽签名单。</figcaption></figure>
+
+<p><b>申请过关与冷启动</b>照旧。这一课的提醒：冷启动那天只做时间表第一行的 5 分钟热身（五指操用四分音符、两只手分开慢弹），不弹八分音符的练习，不弹《镜子》，不要先念一遍《八分节奏卡》，也不要先合手弹《雨点》——冷启动测的就是“第一次就能把‘和’放准”。第一遍就用正式设置测：用练习速度先弹过的那天，这一项不算冷启动，改天再测。《雨点》冷启动那天先测 T、紧接着测 R；只有麦克风的话，双响和按满要回放自查（连着 MIDI 时自动测）。先做过写了标记的练习版，这一项当天就不算冷启动、复习了（不写部分的标记，分部分的项目所有部分当天都不算）；陪练乐队、播放器认不出，要你自己守：冷启动、复习那天先测，再练。</p>
+
+<p><b>攒到“可以申请过关”以后。</b>这一项攒到“可以申请过关”以后，平时用练习版练；它的过关测验只在冷启动那天、复习与冷启动那一格里做，那一遍就是冷启动。这一课的练习版：★ 节奏测验 A、B 用两个测验上方的 ♩=60、68、72 和补救卡里的小分析器，也可以只跟<a href="#demo-l13-ladder1">单手的提速梯子</a>（带细分）弹，不开分析器；《扬基歌》用测试上方的 ♩=60、68、72，或者只跟那个节拍器弹；节奏听写用<a href="#demo-l13-dictprac">节奏听写练习版</a>；★《雨点》用测试上方的 ♩=56、64、72 和 ♩=88、96，或者只跟<a href="#demo-l13-ladder2">合手的提速梯子</a>弹（T、R 都一样）。正式过关以后也一样：维护块和时间表平时都用这些练习版；过关组件只在冷启动、到期复习那天的“复习与冷启动”一格里用。</p>
+
+<h3 id="sec-l13-remedy">没过关怎么办</h3>
+
+<p>八分音符的问题，几乎都能用同一个顺序解决：<b>念 → 拍 → 一个键 → 五个手指 → 加左手</b>，再把节拍器的细分打开。卡在哪一步，就回到哪一步。</p>
+
+<details class="pn-remedy" id="rem-l13-1" data-for="pass-l13-1"><summary>节奏测验：八分音符不匀、四分音符后面抢拍，或者休止后抢</summary><div class="body">
+<p><b>现象</b>：B 部分的间隔波动超过 15%，回放听起来“长短长短”；A 部分第 2、3、6 张卡的四分音符抢早了，第 7 张卡“和”上的音早了；越弹越快。</p>
+<p><b>常见原因</b>：心里没有“和”，随手补一个音；第一个八分音符带的重量太多、停得太久；手指抬得太高，来不及。</p>
+<ol>
+<li><b>一个键上，打开细分。</b>节拍器 ♩=72，细分两下，3 指在 E4 上一拍两下地弹 8 小节（第 13 课分解练习 2），每一下都和节拍器的一下重合。再用下面这个一个键的分析器测（它不判音高，结果只算练习、不记录；可以先用 ♩=60、♩=66 的练习速度）。做到：♩=72 的 8 小节录音里听不出长短，间隔波动 ≤ 15%。<div class="pn-rec" data-mode="even" data-bpm="72" data-meter="4/4" data-sub="2" data-bars="8" data-countin="1" data-thresh="cv&lt;=0.15 dev&lt;=45" data-tempos="60 66" data-mark="pass-l13-1"></div></li>
+<li><b>念出四分音符的“和”。</b>A 部分的八张卡，每张先念、再拍、再弹，四分音符后面的“和”出声念（小声）。做到：♩=72 连续 3 遍不抢。</li>
+<li><b>慢速测，再回到正式速度。</b>A、B 两部分都先用 ♩=60、♩=68、♩=72 的练习速度测，每档合格再升。做到：♩=72 两部分都合格，再回到 ♩=80 的正式测验，按过关的三步测（每次练琴测 3 遍以上；能合格的那天，测到最近连续 3 遍都合格为止，这就是可以申请过关）。</li>
+</ol>
+<p><b>连续 3 次练琴还不过</b>：回到<a class="xref" href="l06_four_four.html">第 6 课</a>，复测四分音符的节奏测验——拍子本身不稳，细分只会更乱；再重做本课的<a href="#drill-l13-1">分解练习 1</a>。</p>
+</div></details>
+
+<details class="pn-remedy" id="rem-l13-2" data-for="pass-l13-2"><summary>《扬基歌》：交接晚了、左手的八分音符不匀，或者反复时断了</summary><div class="body">
+<p><b>现象</b>：第 2 小节的 G3 晚了半拍或者没弹；第 4 小节右手 C 和左手 B 之间空了一下；第 7 小节左手的 B G A B 忽快忽慢；弹到第 8 小节结尾停了一下才回到开头。</p>
+<p><b>常见原因</b>：左手没有提前悬在要弹的键上；左手的八分音符练得比右手少；反复记号没有提前看。</p>
+<ol>
+<li><b>只练第一次交接。</b>第 2 小节最后两个音加第 3 小节第一个音：“D（右 2）— G（左 4）— C（右 1）”，♩=48、细分两下，做 5 次。右手弹 D 的时候，左手 4 指已经悬在 G3 上方。做到：5 次都和细分的节拍器重合。</li>
+<li><b>左手单独练第 7 小节。</b>左手 2–4–3–2 指弹“B G A B”八分音符，♩=60 细分两下，连续 8 遍。做到：录音里听不出长短。</li>
+<li><b>练反复。</b>只弹第 7、8 小节再接第 1、2 小节，♩=60，嘴里念“7 和 8 和 | 1 和 2 和”，中间不停。做到：连续 5 遍不停。</li>
+<li><b>降速重爬梯子。</b>用<a href="#demo-l13-yankee">《扬基歌》测试</a>的 ♩=60、♩=68、♩=72 练习速度逐档测。做到：♩=80 能合格以后，每次练琴测 3 遍以上；能合格的那天，测到最近连续 3 遍都合格为止，这就是可以申请过关；之后某一天测冷启动。</li>
+</ol>
+<p><b>连续 3 次练琴还不过</b>：回到<a class="xref" href="l09_middle_c.html">第 9 课</a>，复测接力曲（四分音符的交接），把“下一只手提前就位”找回来；再回来练八分音符的交接。</p>
+</div></details>
+
+<details class="pn-remedy" id="rem-l13-3" data-for="pass-l13-3"><summary>节奏听写：正确率不到 80%</summary><div class="body">
+<p><b>现象</b>：听得出有快有慢，但选不对；常把“八分音符 + 四分音符”和“四分音符 + 八分音符”弄反。</p>
+<p><b>常见原因</b>：听的时候没有跟着数；只记住了“有几个音”，没记住它们在哪几拍。</p>
+<ol>
+<li><b>跟着念。</b>每题第一遍只在腿上拍拍子、嘴里小声念“1 和 2 和 3 和 4 和”，记下哪几个字上有音；第二遍再看选项。做到：10 题 ≥ 60%。</li>
+<li><b>先排除。</b>先看每个选项第 1 拍是什么（四分还是两个八分），把和你听到的不一样的划掉；再看第 2 拍……做到：10 题 ≥ 70%。</li>
+<li><b>自己出题。</b>用<a href="#demo-l13-rcards">节奏卡生成器</a>，点“听”之前先盖住谱，听完说出它的写法，再看谱核对。做到：连续 8 张说对，再回到正式的节奏听写，按过关的三步测（每次练琴做 3 组以上；能合格的那天，测到最近连续 3 组都合格为止，这就是可以申请过关）。</li>
+</ol>
+<p><b>连续 3 次练琴还不过</b>：回到<a class="xref" href="l06_four_four.html">第 6 课</a>的节奏听写（没有八分音符的那一种），复测 ≥ 80%，再回来。</p>
+</div></details>
+
+<details class="pn-remedy" id="rem-l13-4" data-for="pass-l13-4"><summary>《雨点》双手：左手在“和”上多弹、八分音符不匀，或者两只手对不齐</summary><div class="body">
+<p><b>现象</b>：回放时低音在“和”上也冒出来（左手跟着右手弹起了八分音符）；右手的八分音符“长短长短”，或者在“和”上等左手；每拍开头“嗒—咚”；分析器报偏差太大或多出来的音。</p>
+<p><b>常见原因</b>：拍腿那一步跳过了；左手的四分音符还不够“自动”，一听到右手快起来就跟着快；合手时速度太快。</p>
+<ol>
+<li><b>回到腿上。</b>节拍器 ♩=60，左手拍左腿一拍一下，右手照《雨点》的节奏拍右腿，先开左手两小节再加右手。做到：8 小节连续 2 遍不错，左手一次都没有在“和”上拍。</li>
+<li><b>每只手一个键。</b>左手 5 指在 C3、右手 3 指在 E4，照《雨点》的节奏弹，♩=60。做到：连续 3 遍；录音回放里“和”上只有高音。</li>
+<li><b>一只手出声、一只手空弹。</b>照谱弹，♩=60：右手出声、左手空弹一遍，听右手的八分音符匀不匀；左手出声、右手空弹一遍，听左手是不是每拍一下、只在拍子上。做到：两遍都对。</li>
+<li><b>降速重爬梯子。</b>合手从 ♩=40 起每档 +8；到了 ♩=56 以后，用<a href="#demo-l13-rain">《雨点》测试</a>的练习速度 ♩=56、64、72 逐档测（T、R 两遍都测），每档合格再升。做到：♩=80 能合格以后，每次练琴测 3 遍以上；能合格的那天，测到最近连续 3 遍都合格为止，这就是这一部分可以申请过关；之后某一天测冷启动（哪一部分已经正式过关，就只练没过的那一部分）。</li>
+</ol>
+<p><b>连续 3 次练琴还不过</b>：回到<a href="#drill-l13-4">分解练习 4</a>，把“左手 C3 一拍一下、右手五指音型八分音符”在 ♩=80 弹稳；再复测第 12 课的两手节奏测验——左手一拍一下不稳，加上八分音符一定更乱。</p>
+</div></details>
+
+<div class="callout summary"><span class="tag">本课小结</span>
+<ul>
+<li><b>八分音符</b>是半拍，带一条符尾；几个挨着的用<b>符杠</b>连起来，本书一条符杠管一拍。<b>八分休止符</b>像斜着的“7”，也是半拍。</li>
+<li>数“<b>1 和 2 和</b>”：数字在拍子上，“和”在两拍正中间，每个字一样长。四分音符占两个字，八分音符占一个字。</li>
+<li>一个键上的八分音符：手指不离开键面，动作要小，每一下都轻，八下一样长（拍子上那一下可以稍响一点，但不在它上面多停），手腕不点头。</li>
+<li>两个八分音符一样长，不要弹成“长短长短”；练的时候打开节拍器的细分、出声念“和”、录音听。</li>
+<li>右手八分、左手四分：每拍开头两只手一起落下，“和”上只有右手；左手不要跟着多弹。★《雨点》测的就是它，第 14 课的双手曲也建立在它上面。</li>
+<li>八分音符的接力（《扬基歌》）：下一只手在上一只手弹最后一个音时就悬在键上，交接只有半拍。</li>
+</ul>
+<p class="next"><b>下一站：</b>两个八分音符一样长，这是“均分”。<a class="xref" href="l14_dotted_quarter.html">第 14 课</a>要让它们变得不一样：把第一个音拉长一半、第二个音缩短一半，就是<b>附点四分音符 + 八分音符</b>，数“1（和）2 和”。你会回到《欢乐颂》，弹出它真正的节奏——第 5 课简化掉的那个附点。</p>
+</div>
+
+</section>
+<nav class="pager" aria-label="翻页"><a class="prev" href="l12_hands_rhythm.html"><span class="lab">‹ 上一页 · 第 12 课</span><span class="ttl">双手同时（二）：左手四分音符，两手节奏不同</span></a><a class="next" href="l14_dotted_quarter.html"><span class="lab">下一页 · 第 14 课 ›</span><span class="ttl">附点四分音符</span></a></nav>
+<p class="footnote-book">《零基础钢琴弹奏》 · 第 13 课 · 八分音符</p>
+  </main>
+</div>
+<script src="assets/abcjs-basic-min.js"></script>
+<script src="assets/mt-core.js"></script>
+<script src="assets/mt-widgets.js"></script>
+<script src="assets/mt-explorers.js"></script>
+<script src="assets/pn-passindex.js"></script>
+<script src="assets/pn-vocab.js"></script>
+<script src="assets/pn-lyrics.js"></script>
+<script src="assets/pn-core.js"></script>
+<script src="assets/pn-audio.js"></script>
+<script src="assets/pn-mic.js"></script>
+<script src="assets/pn-midi.js"></script>
+<script src="assets/pn-input.js"></script>
+<script src="assets/pn-assess.js"></script>
+<script src="assets/pn-band.js"></script>
+<script src="assets/pn-practice.js"></script>
+<script src="assets/pn-records.js"></script>
+<script src="assets/book.js"></script>
+
+</body>
+</html>
