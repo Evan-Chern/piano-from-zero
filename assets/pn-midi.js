@@ -1,7 +1,8 @@
 /* 《零基础钢琴弹奏》 pn-midi: optional Web MIDI (feature-detected) + the MIDI self-check widget (.pn-midicheck).
  *   PN.midi.supported()            navigator.requestMIDIAccess exists (Safari on iPad: no; bridge browsers / desktop Chrome: yes)
  *   PN.midi.connect() -> Promise   ask for access, attach every input, keep listening to hot-plug
- *   PN.midi.on(fn)                 fn({type:'on'|'off'|'cc', note, vel, cc, val, t (AudioContext seconds), ts (ms)}) ; returns unsubscribe
+ *   PN.midi.on(fn)                 fn({type:'on'|'off'|'cc', note, vel, cc, val, t (AudioContext seconds), ts (ms), port}) ; returns unsubscribe
+ *   PN.midi.watch(fn) -> {hit, stop()}   a take judged on MIDI: fn('midi') once when its MIDI input goes away on the way (7z3)
  *   PN.midi.send(note, vel, whenCtx, durSec, ch)   note to the first output (the FP-18), scheduled with MIDI timestamps */
 (function () {
   'use strict';
@@ -26,25 +27,59 @@
     else if (st === 0xb0) ev = { type: 'cc', cc: d[1], val: d[2] };
     if (!ev) return;
     ev.ts = e.timeStamp || performance.now(); ev.t = ctxTime(ev.ts);
+    ev.port = portKey(e.currentTarget || e.target);      // 7z3: which input it came from (M.watch)
     M.log.push(ev); if (M.log.length > 2000) M.log.splice(0, 1000);
     M.listeners.slice().forEach(function (fn) { try { fn(ev); } catch (err) { } });
   }
+  /* 7z3: a port unplugged may stay in the access's maps with its state 'disconnected' (Chrome keeps it there for a replug): it is
+     not counted — before, the book went on taking MIDI as connected after the cable was pulled */
+  function portKey(p) { return p ? String(p.id || p.name || '') : ''; }
   function attach() {
     M.ins = []; M.outs = [];
-    M.access.inputs.forEach(function (inp) { inp.onmidimessage = onMsg; M.ins.push(inp); });
-    M.access.outputs.forEach(function (o) { M.outs.push(o); });
+    M.access.inputs.forEach(function (inp) { inp.onmidimessage = onMsg; if (inp.state !== 'disconnected') M.ins.push(inp); });
+    M.access.outputs.forEach(function (o) { if (o.state !== 'disconnected') M.outs.push(o); });
     M.connected = M.ins.length > 0;
   }
+  /* 7z (data-need="midi"): every change of the connection is told — to the listeners ({type: 'state'}) and as a page event
+     'pn-midi-state' {connected}: the first connection too (it used to be told only to the one who asked), so a test waiting for MIDI
+     opens when the book reconnects by itself after the page has loaded */
+  function told(e) {
+    M.listeners.slice().forEach(function (fn) { try { fn({ type: 'state', port: e && e.port && e.port.name, state: e && e.port && e.port.state }); } catch (err) { } });
+    try { document.dispatchEvent(new CustomEvent('pn-midi-state', { detail: { connected: M.connected } })); } catch (err) { }
+  }
+  M._told = told;      // tests
   M.connect = function () {
-    if (M.access) { attach(); return Promise.resolve(M); }
+    if (M.access) { attach(); told(null); return Promise.resolve(M); }
     if (!M.supported()) return Promise.reject(new Error('这个浏览器不支持网页 MIDI（iPad 的 Safari 不支持；可以用 MIDI 桥接浏览器，或电脑上的 Chrome / Edge）'));
     return navigator.requestMIDIAccess({ sysex: false }).then(function (acc) {
       M.access = acc; attach();
-      acc.onstatechange = function (e) { attach(); M.listeners.slice().forEach(function (fn) { try { fn({ type: 'state', port: e.port && e.port.name, state: e.port && e.port.state }); } catch (err) { } }); };
+      acc.onstatechange = function (e) { attach(); told(e); };
+      told(null);
       return M;
     });
   };
   M.on = function (fn) { M.listeners.push(fn); return function () { var i = M.listeners.indexOf(fn); if (i >= 0) M.listeners.splice(i, 1); }; };
+  /* 7z3 (协调人 12-30, as 7w E228's “中途被打断”): a take judged on MIDI whose MIDI input goes away on the way (unplugged: its state
+     'disconnected', or gone from the inputs) stops at once and counts neither way. M.watch(fn) at the start of the take (MIDI
+     connected): fn('midi') once, when an input that was there at the start is gone and it is the one in use — the one the take's
+     notes came from; before the first note, any of them (with one input, that one) — or no input is left; w.hit = 'midi' (null: none),
+     w.stop() when the take is over. MIDI coming back does not resume it (the take starts again with its button) */
+  M.watch = function (fn) {
+    var w = { hit: null, off: false }, start = M.ins.map(portKey), used = {};
+    var un = M.on(function (ev) {
+      if (w.off || w.hit) return;
+      if (ev.type !== 'state') { if (ev.port) used[ev.port] = 1; return; }
+      var now = M.ins.map(portKey), lost = start.filter(function (k) { return now.indexOf(k) < 0; });
+      var anyUsed = Object.keys(used).length > 0;
+      if (!M.connected || (lost.length && (!anyUsed || lost.some(function (k) { return used[k]; })))) {
+        w.hit = 'midi';
+        try { fn('midi'); } catch (e) { if (PN.errors) PN.errors.push('midi.watch: ' + e); }
+      }
+    });
+    w.stop = function () { w.off = true; un(); };
+    return w;
+  };
+  PN.MIDI_GONE_TXT = 'MIDI 在测的途中断开了：这一遍不算，不记合格也不记没合格。接好以后重新开始。';      // 7z3: what a take stopped by it says
   M.send = function (note, vel, whenCtx, dur, ch) {
     var o = M.outs[0]; if (!o) return false;
     ch = (ch || 1) - 1;

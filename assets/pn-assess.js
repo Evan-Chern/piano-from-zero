@@ -501,7 +501,7 @@
     box.appendChild(el('div', 'pn-head', '▶ ' + cfg.title));
     var splitName = !cfg.split || cfg.split === 60 ? '中央 C ' : ' ' + PN.midiName(cfg.split) + ' ';    // data-split="D4" (第 25 课)
     var rule = (cfg.inv === 'any' ? '原位、转位都可以' : '不带斜杠的和弦弹原位，带斜杠的（如 C/E）最低的音弹斜杠后面那个音') + (cfg.hand === 'L' ? '；用左手，在' + splitName + '以下' : cfg.hand === 'R' ? '；用右手，在' + splitName + '以上' : '');
-    box.appendChild(el('div', 'pn-note', '和弦范围：' + cfg.syms.map(symZh).join('、') + '；' + (cfg.mode === 'prompt' ? '共 ' + cfg.n + ' 个，每个 ' + cfg.limit + ' 秒内，正确率 ≥ ' + Math.round(cfg.acc * 100) + '%' : '♩=' + cfg.bpm + '，共 ' + cfg.n + ' 个，提前一拍显示下一个') + '；' + rule + '。连 MIDI 时自动判对错；没有 MIDI 时，测完列出全部和弦，对照录像自评，并保存录像。'));
+    box.appendChild(el('div', 'pn-note', '和弦范围：' + cfg.syms.map(symZh).join('、') + '；' + (cfg.mode === 'prompt' ? '共 ' + cfg.n + ' 个，每个 ' + cfg.limit + ' 秒内，正确率 ≥ ' + Math.round(cfg.acc * 100) + '%' : '♩=' + cfg.bpm + '，共 ' + cfg.n + ' 个，提前一拍显示下一个') + '；' + rule + '。连 MIDI 时自动判对错；没有 MIDI 时，书用麦克风把这一遍录下来，测完列出全部和弦，回放这一遍听，对照着自评。'));      // 7z (NP-4, 6)
     // data-limits="8 3 2" (prompt mode): practice time limits; a limit looser than data-limit (0 = 不限时) is practice only
     var lim = cfg.limit, looser = false;
     if (cfg.mode === 'prompt' && cfg.limits && cfg.limits.length) {
@@ -516,12 +516,40 @@
     }
     var row = el('div', 'pn-row'), bGo = el('button', 'pn-btn big', '▶ 开始'), big = el('div', 'pn-big', '—'), nextLab = el('span', 'pn-note', '');
     row.appendChild(bGo); row.appendChild(big); row.appendChild(nextLab); box.appendChild(row);
+    // 7z: data-need="midi" (as PN.Quiz): only with MIDI — without it the box says so and “▶ 开始” cannot be pressed
+    // 7z2 (FX1): data-need-quiet="1" with it — the page says it itself: no note, only “▶ 开始” held back
+    var needMidi = box.getAttribute('data-need') === 'midi', needQuiet = needMidi && box.getAttribute('data-need-quiet') === '1', needN = null;
+    function needPaint() {
+      if (!needMidi || !box.isConnected) return;
+      if (!needN && !needQuiet) { needN = el('div', 'pn-note pn-needmidi', ''); box.insertBefore(needN, row.nextSibling); }
+      var on = hasMidi(); if (needN) needN.textContent = on ? '这一项只在连 MIDI 时测：已经连上 MIDI，可以测了。' : (PN.NEED_MIDI_TXT || '这一项要连 MIDI 才能测；没连 MIDI 的，这一项不做，不挡着往下学。');
+      if (!running) bGo.disabled = !on;
+    }
+    if (needMidi) { document.addEventListener('pn-midi-state', needPaint); needPaint(); }
     var bPain = null;
     if (passId) { bPain = el('button', 'pn-btn', /^exam-/.test(passId) ? '疼痛，停下（不记成绩）' : '疼痛，停下（不算没过）'); bPain.style.display = 'none'; row.appendChild(bPain); }
     var fb = el('div', 'pn-note', ''); box.appendChild(fb);
     var res = el('div', 'pn-res'); res.style.display = 'none'; box.appendChild(res);
     var met = null, seq = [], timers = [], evs = [], un = null, running = false, useMidi = false, pq = null, watchG = null;
-    function stop() { if (met) met.stop(); met = null; timers.forEach(clearTimeout); timers = []; if (un) un(); un = null; running = false; bGo.textContent = '▶ 开始'; if (bPain) bPain.style.display = 'none'; if (watchG) { clearInterval(watchG); watchG = null; } brkCOff(); pz = null; }
+    /* 7z (第 6 条; NP-4): without MIDI the run is recorded with the iPad's microphone, from the start (before the first “嘀”) to the
+       end of the last chord, and played back under the list of chords (“▶ 回放这一遍”, as an analyzer's take): the learner listens,
+       checks each chord against the list and self-grades. With MIDI nothing is recorded (the book judges) */
+    var qRec = null, qCap = null;
+    function stop() { if (met) met.stop(); met = null; timers.forEach(clearTimeout); timers = []; if (un) un(); un = null; running = false; bGo.textContent = '▶ 开始'; if (bPain) bPain.style.display = 'none'; if (watchG) { clearInterval(watchG); watchG = null; }
+      if (qRec) { try { qCap = qRec.stop(); } catch (e) { qCap = null; } qRec = null; } brkCOff(); midiWOff(); pz = null; }
+    /* 7z3 (协调人 12-30, as E228's “中途被打断”): a run on MIDI whose MIDI input goes away on the way (PN.midi.watch) stops at once and
+       counts neither way — no attempt, no mark (today's cold start is still there), nothing for data-mark: the chords left would only
+       have run out of time. MIDI coming back does not resume it; without MIDI it does not go on with the microphone */
+    var midiW = null;
+    function midiWOff() { if (midiW) { midiW.stop(); midiW = null; } }
+    function onMidiGoneC() {
+      midiWOff();
+      if (!running || !box.isConnected) return;
+      stop(); big.textContent = '—'; nextLab.textContent = ''; fb.textContent = '';
+      res.style.display = ''; res.innerHTML = '<div class="pn-verdict">这一遍不算数：MIDI 断开了</div><div class="pn-note">' + PN.MIDI_GONE_TXT + '</div>';
+      needPaint();
+      box._broke = 'midi';      // tests
+    }
     /* 7w E228 (RB3 存疑 2): a run interrupted (the page hidden: another app, the lock screen; the book's sound stopped by the system,
        PN.breakWatch). The prompt mode on MIDI with a time limit: the chord on the screen counts neither way and the run waits for
        “▶ 继续（换一个和弦）” (another chord in its place, its clock from then). The metronome mode, and the prompt mode without MIDI (its
@@ -566,13 +594,31 @@
         }
         return;
       }
+      if (needMidi && !hasMidi()) { needPaint(); return; }      // 7z: data-need="midi"
       res.style.display = 'none'; fb.textContent = passId && PN.records ? (PN.records.coldNote(passId, part) || '') : '';
       seq = pick(cfg.n); evs = []; useMidi = hasMidi(); running = true; bGo.textContent = '■ 停止'; if (bPain) bPain.style.display = ''; watchGone();
       looser = cfg.mode === 'prompt' && (!lim || lim > cfg.limit);
-      voidedC = 0; brkCOn();      // E228
+      voidedC = 0; qCap = null;
       // t: the audio clock (the metronome mode's beats); tp: the system clock (the prompt mode, E67) — a MIDI note's own time stamp,
       // or the moment it came in where a source has none (or one far off)
       if (useMidi) un = PN.midi.on(function (ev) { if (ev.type === 'on') { var pn = performance.now(), ts = ev.ts && Math.abs(pn - ev.ts) < 5000 ? ev.ts : pn; evs.push({ t: ev.t, tp: ts / 1000, note: ev.note }); } });
+      midiWOff(); if (useMidi && PN.midi.watch) midiW = PN.midi.watch(onMidiGoneC);      // 7z3
+      if (useMidi || !(PN.mic && PN.mic.open && PN.mic.record)) { brkCOn(); return go(); }      // E228
+      // 7z: no MIDI — the microphone first (its permission may take a moment), then the run: the recording has the first “嘀”
+      if (MT.audio.ensure) MT.audio.ensure();      // the sound starts within the tap (iPad), before the microphone's answer
+      var fb0 = fb.textContent; fb.textContent = '正在打开麦克风（这一遍要录下来，测完回放听）……';
+      PN.mic.open().then(function () {
+        if (!running || !box.isConnected) return;
+        try { qRec = PN.mic.record(); } catch (e) { qRec = null; }
+        fb.textContent = fb0; brkCOn(); go();
+      }).catch(function (err) {
+        if (!running) return;
+        stop(); big.textContent = '—'; nextLab.textContent = '';
+        fb.textContent = '麦克风用不了（' + String(err && err.message || err) + '）：没连 MIDI 时，这一项要用麦克风把这一遍录下来、测完回放听。连上 MIDI 就能测（机器判，不用麦克风）；没有 MIDI 的，先只练不测，修好麦克风再测（开课准备里有麦克风的设置）。';      // 7z4: the words as the analyzers'
+      });
+    };
+    function go() {
+      if (!running) return;
       if (cfg.mode === 'prompt') return startPrompt();
       met = new PN.Metro({ bpm: cfg.bpm, meter: '4/4', countIn: 1 }); met.start();
       var c = MT.audio.ctx, spb = 60 / cfg.bpm;
@@ -629,7 +675,7 @@
         if (k >= seq.length) { stop(); finish(rows, right); return; }
         open = true;
         var tg = seq[k], T0 = now(), L = lim || 1e9; big.textContent = symZh(tg.sym); nextLab.textContent = '第 ' + (k + 1) + ' 个 / 共 ' + seq.length + ' 个';
-        if (!useMidi) {      // no MIDI: a short high tick when each chord appears, so the video shows whether it came within the limit
+        if (!useMidi) {      // no MIDI: a short high tick when each chord appears, so the recording (7z) shows whether it came within the limit
           try {
             if (MT.audio.ensure) MT.audio.ensure();
             var c0 = MT.audio.ctx.currentTime;
@@ -672,7 +718,16 @@
           if (PN.records.markPractice) PN.records.markPractice(passId, part, false);
         } else if (passId && PN.records) { PN.records.attempt(passId, ok, { right: right, n: n }, { part: part, retest: rtOnly, warms: box.getAttribute('data-mark') }); PN.records.resultBar(res, passId, ok); }
       } else {
-        res.innerHTML = '<div class="pn-note">没有 MIDI：下面是这一遍出过的全部和弦。回放录像，逐个核对：每个都弹对了（' + (cfg.mode === 'prompt' ? (lim ? '在“嘀”之后、轻轻的“嗒”之前，也就是 ' + lim + ' 秒内' : '不限时') : '在它自己的那一拍落下、三个音一起') + '）吗？</div>' + list;
+        var capOk = !!(qCap && qCap.x && qCap.x.length);      // 7z: the microphone's recording of this run
+        res.innerHTML = '<div class="pn-note">没有 MIDI：下面是这一遍出过的全部和弦。' + (capOk ? '点“▶ 回放这一遍”听（每响一声“嘀”就是下一个和弦），' : '这一遍没有录下来（麦克风没有声音），没法回放；连 MIDI 再测，或者检查麦克风以后再测一遍。') + (capOk ? '逐个核对：每个都弹对了（' + (cfg.mode === 'prompt' ? (lim ? '在“嘀”之后、轻轻的“嗒”之前，也就是 ' + lim + ' 秒内' : '不限时') : '在它自己的那一拍落下、三个音一起') + '）吗？' : '') + '</div>' + list;
+        if (capOk && PN.player) {      // 7z3 ②: the player (pause, back 5 s, slower where the pitch stays)
+          var prow = el('div', 'pn-pbs'); PN.player(prow, { cap: qCap }, { label: '▶ 回放这一遍' });
+          res.insertBefore(prow, res.firstChild.nextSibling);
+        } else if (capOk && PN.playCap) {
+          var prow2 = el('div', 'pn-row'), bpb = el('button', 'pn-btn', '▶ 回放这一遍'); bpb.onclick = function () { PN.playCap(qCap); }; prow2.appendChild(bpb);
+          res.insertBefore(prow2, res.firstChild.nextSibling);
+        }
+        if (!capOk) { if (passId && PN.records && PN.records.markPractice && !looser) PN.records.markPractice(passId, part, rtOnly, false, true); return; }      // nothing to check: counts neither way (as a take that did not count)
         if (looser && passId) {      // practice limit: list only, nothing to grade
           res.appendChild(el('div', 'pn-note', '这一次选的时限比过关标准（' + cfg.limit + ' 秒）宽：只算练习，不记进过关记录。'));
           if (PN.records && PN.records.markPractice) PN.records.markPractice(passId, part, false);
@@ -680,7 +735,7 @@
         }
         var r2 = el('div', 'pn-row'), y = el('button', 'pn-btn ok', '✓ 全部弹对'), n2 = el('button', 'pn-btn', '✗ 有错');
         if (cfg.mode === 'prompt') { var all1 = cfg.acc >= 1 - 1e-9; y.textContent = all1 ? '✓ 全对' : '✓ 弹对的 ≥ ' + Math.round(cfg.acc * 100) + '%'; n2.textContent = all1 ? '✗ 没有全对' : '✗ 不到 ' + Math.round(cfg.acc * 100) + '%'; }      // 第 5 批 E99 ①
-        y.onclick = function () { if (passId && PN.records) PN.records.attempt(passId, true, { self: 1 }, { src: 'self', part: part, retest: rtOnly, warms: box.getAttribute('data-mark') }); res.innerHTML = '<div class="pn-verdict pass">已记一次合格（自评，请保存录像）</div>' + list; };
+        y.onclick = function () { if (passId && PN.records) PN.records.attempt(passId, true, { self: 1 }, { src: 'self', part: part, retest: rtOnly, warms: box.getAttribute('data-mark') }); res.innerHTML = '<div class="pn-verdict pass">已记一次合格（自评）</div>' + list; };
         n2.onclick = function () { if (passId && PN.records) PN.records.attempt(passId, false, { self: 1 }, { src: 'self', part: part, retest: rtOnly, warms: box.getAttribute('data-mark') }); res.innerHTML = '<div class="pn-verdict fail">已记一次没合格</div>' + list; };
         r2.appendChild(y); r2.appendChild(n2); res.appendChild(r2);
       }
@@ -2924,7 +2979,7 @@
         // 7l E168 (R2-乙必改 8): the budget said is this test's own err (data-midi-thresh, else data-thresh; 3 when neither has one) — it said 3
         // where the standard was err<=5 (维护块, x7 ⑨) or 4 (第 64 课)
         var errOf = function (s0) { var m0 = /(?:^|\s)err<=(\d+)/.exec(s0 || ''); return m0 ? +m0[1] : null; }, eN = errOf(mth) !== null ? errOf(mth) : errOf(thresh) !== null ? errOf(thresh) : 3;
-        host.appendChild(el('div', 'pn-note', lhMode === 'chords' ? '这一首测过了：现在点“回放这一遍”和“示范”对照着听。左手：连 MIDI 时机器按和弦记号核对你选的那种配法（根音、五音，哪个八度都行），和右手一起算进“合计 ≤ ' + eN + '”（1-5-8-5 弹错一个小节就是 4 个音）。只有麦克风时，' + (cur.sel !== 'root' ? '左手选了' + lhName(cur.sel, cur.meter) + '，低音一直很响，机器只判两只手的节奏、听到的音够不够、有没有停下，不判音对不对：回放和“示范”对照着逐小节听右手，看俯拍的录像核对左手，' : '机器判右手的音和两只手的节奏（左手同时落下、刚落下的那一拍里，右手的音只粗查），左手的音看俯拍的录像，') + '两只手的错音、漏音、多弹合计超过 ' + eN + ' 个，' + NO + '；它把弹对的音判错了，' + YES + '。再测请点“换一首”：同一首再弹就不算视奏了。' : '这一首测过了：现在点“回放这一遍”和“示范”对照着听。' + (lhMode === 'voice' ? '左手那条旋律的错音' : '左手的错音') + '也算进“合计 ≤ ' + eN + '”里（连 MIDI 时左手由机器核对），超过了' + (flip ? '就点“改判为没合格”' : '，这一遍就当没做到') + '；它把弹对的音判错了，' + YES + '。' + (lhMode === 'pedal' ? '踏板：连 MIDI 时机器判每小节换得对不对（8 次里至少 7 次）；只有麦克风时听回放自查——换的地方声音不断、前一个和弦也不糊进来，错了两处或更多' + (flip ? '就点“改判为没合格”' : '，这一遍就当没做到') + '。只有麦克风时，机器只测节奏、听到的音够不够多、有没有停下，不判音对不对：回放和“示范”对照着逐小节听两只手的音，错音、漏音合计超过 ' + eN + ' 个，' + (flip ? '也点“改判为没合格”' : '这一遍也当没做到') + '。' : '') + '再测请点“换一首”：同一首再弹就不算视奏了。'));
+        host.appendChild(el('div', 'pn-note', lhMode === 'chords' ? '这一首测过了：现在点“回放这一遍”和“示范”对照着听。左手：连 MIDI 时机器按和弦记号核对你选的那种配法（根音、五音，哪个八度都行），和右手一起算进“合计 ≤ ' + eN + '”（1-5-8-5 弹错一个小节就是 4 个音）。只有麦克风时，' + (cur.sel !== 'root' ? '左手选了' + lhName(cur.sel, cur.meter) + '，低音一直很响，机器只判两只手的节奏、听到的音够不够、有没有停下，不判音对不对：回放和“示范”对照着逐小节听，先听右手，再听左手，' : '机器判右手的音和两只手的节奏（左手同时落下、刚落下的那一拍里，右手的音只粗查），左手的音回放和“示范”对照着听，') + '两只手的错音、漏音、多弹合计超过 ' + eN + ' 个，' + NO + '；它把弹对的音判错了，' + YES + '。再测请点“换一首”：同一首再弹就不算视奏了。' : '这一首测过了：现在点“回放这一遍”和“示范”对照着听。' + (lhMode === 'voice' ? '左手那条旋律的错音' : '左手的错音') + '也算进“合计 ≤ ' + eN + '”里（连 MIDI 时左手由机器核对），超过了' + (flip ? '就点“改判为没合格”' : '，这一遍就当没做到') + '；它把弹对的音判错了，' + YES + '。' + (lhMode === 'pedal' ? '踏板：连 MIDI 时机器判每小节换得对不对（8 次里至少 7 次）；只有麦克风时听回放自查——换的地方声音不断、前一个和弦也不糊进来，错了两处或更多' + (flip ? '就点“改判为没合格”' : '，这一遍就当没做到') + '。只有麦克风时，机器只测节奏、听到的音够不够多、有没有停下，不判音对不对：回放和“示范”对照着逐小节听两只手的音，错音、漏音合计超过 ' + eN + ' 个，' + (flip ? '也点“改判为没合格”' : '这一遍也当没做到') + '。' : '') + '再测请点“换一首”：同一首再弹就不算视奏了。'));
       }, 500);
     }
     bNew.onclick = function () { render(true); };
@@ -3065,7 +3120,7 @@
       key = PN.stretchKey(); save(key, 0); render();
     });
     row2.appendChild(zero); box.appendChild(row2);
-    box.appendChild(el('div', 'pn-note', '和其他课的张手计时记在同一个地方：同一天里各页的时间加在一起，第二天自动从 0 开始。一天练两次的，两次合起来按 5 分钟算。没有计时器时，用手机的秒表做同样的事。'));
+    box.appendChild(el('div', 'pn-note', '和其他课的张手计时记在同一个地方：同一天里各页的时间加在一起，第二天自动从 0 开始。一天练两次的，两次合起来按 5 分钟算。'));      // 7z (NP-1): no phone
     render();
   });
   /* .pn-timer (阶段 7 第 1 批 E23): a countdown for the long timed tasks (第 63 课 10 分钟换算，第 64、65 课每首 15 分钟，第 66–68 课
@@ -3156,29 +3211,31 @@
   });
 
   /* .pn-tap (阶段 7 第 2 批 E42): tap the beats by hand, two uses.
-     data-mode="bars" (对拍, default; 第 62 课、毕业 A): play your own video (or audio) here — "选录像" — and tap the first beat of every
-       bar: the big button, the space bar or any MIDI key; the taps are taken on the video's clock (pausing, slowing down are fine;
+     data-mode="bars" (对拍, default; 第 62 课、毕业 A): record the take here — “● 录下这一遍” (the iPad's microphone, 7z) — or choose a
+       recording made elsewhere (“选一个录音文件（备用）”), play it here and tap the first beat of every
+       bar: the big button, the space bar or any MIDI key; the taps are taken on the recording's clock (pausing, slowing down are fine;
        going back and tapping again replaces the taps after that point). "↶ 撤销" takes the last tap back. "完成，算速度": the tempo of
        every 4 bars (data-group) from the bar lengths, data-meter's beats a bar; the first 4 bars against data-bpm, every later 4
        against the first 4, each within data-tol % (5). Bars that do not count (a ritardando, a fermata): data-skip="15 16", or tick
        them in the result and press again. A bar much longer or shorter than the others is pointed out (a tap missed or doubled).
-       data-pass (+ data-part, data-mark, data-retest-only E128): "完成" records one attempt (the result bar can flip it). Without a video: tap along with it
+       data-pass (+ data-part, data-mark, data-retest-only E128): "完成" records one attempt (the result bar can flip it). Without a recording: tap along with it
        played on another device (the taps on this device's clock). 第 6 批之后 E101: a last group shorter than data-group bars is shown,
-       not judged (its last bar is as long as the last chord is held); one video file is recorded once on this device (choosing it
+       not judged (its last bar is as long as the last chord is held); one recording file is recorded once on this device (choosing it
        again or “↺ 重来” only lets it be measured again, by its name, size and date). E125: data-last="first" — the last tap is on
        beat 1 of the last bar (the page teaches it so): the note says so, the last bar is not measured (the bars are the taps' spans
        as always: 15 taps = bars 1–14) and the result says the last bar was not measured; without it the last tap ends the last bar.
      data-mode="bpm" (点拍测速; 第 68 课“大致速度”): tap along with a recording; from data-n taps (8) the tempo to a whole number,
        the last data-n taps after more. */
-  /* 7q E201 (第 58 课起写“俯拍录像放慢到 50% 回放核对”，页面上却没有能放慢的东西): pn-tap data-mode="view" — 录像慢放: choose a video
-     (or a recording) on this device, play it at 0.5× / 0.75× / 1×, back 5 s, pause; nothing tapped, nothing recorded */
+  /* 7q E201 (第 58 课起写“俯拍录像放慢到 50% 回放核对”，页面上却没有能放慢的东西): pn-tap data-mode="view" — choose a recording on this
+     device, play it at 0.5× / 0.75× / 1×, back 5 s, pause; nothing tapped, nothing recorded. 7z2: no page uses it now; its words are
+     a recording's (慢放回听, 选录音: the book keeps no video); a video file still plays (accept stays audio and video) */
   function tapView(box) {
     var label = box.getAttribute('data-label') || '';
     box.classList.add('pn-w'); box.innerHTML = '';
-    box.appendChild(el('div', 'pn-head', '▶ 录像慢放' + (label ? ' · ' + label : '')));
-    box.appendChild(el('div', 'pn-note', '选一段录像（或录音），可以放慢到 0.5×、0.75×，倒退 5 秒，暂停。录像只在这台设备上放，不上传，不记录。'));
+    box.appendChild(el('div', 'pn-head', '▶ 慢放回听' + (label ? ' · ' + label : '')));
+    box.appendChild(el('div', 'pn-note', '选一段录音，可以放慢到 0.5×、0.75×，倒退 5 秒，暂停。只在这台设备上放，不上传，不记录。'));
     var mrow = el('div', 'pn-row'), file = el('input'); file.type = 'file'; file.accept = 'video/*,audio/*';
-    var fLab = el('label', 'pn-btn', '选录像'); fLab.appendChild(file); file.style.display = 'none'; mrow.appendChild(fLab); box.appendChild(mrow);
+    var fLab = el('label', 'pn-btn', '选录音'); fLab.appendChild(file); file.style.display = 'none'; mrow.appendChild(fLab); box.appendChild(mrow);
     var vwrap = el('div', ''); box.appendChild(vwrap);
     var row = el('div', 'pn-row'), bPlay = el('button', 'pn-btn', '▶ 放'), bBack = el('button', 'pn-btn', '⟲ 倒退 5 秒'), sp = [0.5, 0.75, 1], spB = [], media = null, rate = 1;
     var tpos = el('span', 'pn-note', '');
@@ -3186,7 +3243,7 @@
     sp.forEach(function (v) { var b = el('button', 'pn-btn sm' + (v === 1 ? ' on' : ''), v + '×'); b.onclick = function () { rate = v; if (media) { media.playbackRate = v; try { media.preservesPitch = true; } catch (e) { } } spB.forEach(function (x) { x.classList.toggle('on', x === b); }); }; spB.push(b); row.appendChild(b); });
     row.appendChild(tpos); box.appendChild(row);
     function mmss(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
-    function paint() { bPlay.textContent = media && !media.paused ? '‖ 暂停' : '▶ 放'; tpos.textContent = media ? mmss(media.currentTime) + ' / ' + mmss(media.duration) + (rate !== 1 ? '（' + rate + '×）' : '') : '还没选录像'; }
+    function paint() { bPlay.textContent = media && !media.paused ? '‖ 暂停' : '▶ 放'; tpos.textContent = media ? mmss(media.currentTime) + ' / ' + mmss(media.duration) + (rate !== 1 ? '（' + rate + '×）' : '') : '还没选录音'; }
     function open(src, audio) {
       if (media) { try { media.pause(); URL.revokeObjectURL(media.src); } catch (e) { } }
       vwrap.innerHTML = ''; media = el(audio ? 'audio' : 'video', ''); media.controls = true; media.setAttribute('playsinline', ''); media.style.cssText = 'max-width:100%;width:480px;display:block;margin:.4em 0';
@@ -3217,16 +3274,56 @@
     box.appendChild(el('div', 'pn-head', '▶ ' + (mode === 'bpm' ? '点拍测速' : '回放对拍') + (label ? ' · ' + label : '') + (mode === 'bars' && target ? '（目标 ' + bs + '=' + target + '，每 ' + group + ' 小节相差 ≤ ' + tolP + '%）' : '')));
     var bigBeat = den0 === 8 && num0 % 3 === 0 && num0 > 3;      // 7o E162 (第 68 课): 6/8, 9/8, 12/8 — tap the big beats (dotted quarters)
     box.appendChild(el('div', 'pn-note', mode === 'bpm' ? '跟着录音，' + (bigBeat ? '每一大拍（' + bs + '，' + num0 + '/8 一小节 ' + beats + ' 下）' : '每一拍') + '点一下（大按钮、空格键或 MIDI 键都行）；点满 ' + nBpm + ' 下就算出速度，多点几下用最后 ' + nBpm + ' 下。'
-      : '回放这一遍的录像，每一小节的第 1 拍点一下（大按钮、空格键或 MIDI 键都行），从第 1 小节的第 1 拍点起，' + (lastFirst ? '最后一下点在最后一小节的第 1 拍（最后一小节不量）' : '最后一小节结束时再点一下') + '。点错了按“↶ 撤销”。可以暂停、调慢；倒回去重点，倒回去那一点以后的会换掉。'));
+      : '先点“● 录下这一遍”（iPad 的麦克风录），弹完、唱完点“■ 停”。再放这一遍，每一小节的第 1 拍点一下（大按钮、空格键或 MIDI 键都行），从第 1 小节的第 1 拍点起，' + (lastFirst ? '最后一下点在最后一小节的第 1 拍（最后一小节不量）' : '最后一小节结束时再点一下') + '。点错了按“↶ 撤销”。可以暂停、调慢；倒回去重点，倒回去那一点以后的会换掉。'));
     var mrow = el('div', 'pn-row'), file = el('input'); file.type = 'file'; file.accept = 'video/*,audio/*';
-    var fLab = el('label', 'pn-btn', mode === 'bpm' ? '选录音（可以不选）' : '选录像'); fLab.appendChild(file); file.style.display = 'none';
-    mrow.appendChild(fLab); mrow.appendChild(el('span', 'pn-note', '　不选：在别的设备上放，这里只点。')); box.appendChild(mrow);
+    /* 7z (第 7 条; NP-1): the bars mode records the take itself — “● 录下这一遍” (the iPad's microphone), “■ 停”; then it is played here
+       and tapped as a chosen file was (the taps on its clock). While it records the tap buttons are hidden (no tap by mistake). A file
+       recorded elsewhere can still be chosen (“选一个录音文件”, kept as a spare) */
+    var fLab = el('label', 'pn-btn' + (mode === 'bars' ? ' sm' : ''), mode === 'bpm' ? '选录音（可以不选）' : '选一个录音文件（备用）'); fLab.appendChild(file); file.style.display = 'none';
+    var bRecT = null, recInfo = null, recT = null, recording = false;
+    if (mode === 'bars') { bRecT = el('button', 'pn-btn', '● 录下这一遍'); recInfo = el('span', 'pn-note', ''); mrow.appendChild(bRecT); mrow.appendChild(recInfo); }
+    mrow.appendChild(fLab); if (mode === 'bpm') mrow.appendChild(el('span', 'pn-note', '　不选：在别的设备上放，这里只点。')); box.appendChild(mrow);
     var vwrap = el('div', ''); box.appendChild(vwrap);
     var row = el('div', 'pn-row'), bTap = el('button', 'pn-btn big', mode === 'bpm' ? (bigBeat ? '点（每一大拍）' : '点（每一拍）') : '点（第 1 拍）'), bUndo = el('button', 'pn-btn', '↶ 撤销'), bReset = el('button', 'pn-btn sm', '↺ 重来');
     var big = el('span', 'pn-big sm', '—'), info = el('span', 'pn-note', '');
     row.appendChild(bTap); row.appendChild(bUndo); row.appendChild(big); row.appendChild(info); row.appendChild(bReset); box.appendChild(row);
     var bDone = el('button', 'pn-btn', '✓ 完成，算速度'), drow = el('div', 'pn-row'); if (mode === 'bars') { drow.appendChild(bDone); box.appendChild(drow); }
     var res = el('div', 'pn-res'); res.style.display = 'none'; box.appendChild(res);
+    function wavBlob(x, sr) {      // 16-bit mono WAV, brought up to a hearing level (a room recording is quiet)
+      var n = x.length, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf), pk = 0, i;
+      function str(o, t) { for (var k = 0; k < t.length; k++) v.setUint8(o + k, t.charCodeAt(k)); }
+      str(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); str(8, 'WAVE'); str(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); str(36, 'data'); v.setUint32(40, n * 2, true);
+      for (i = 0; i < n; i++) { var a = Math.abs(x[i]); if (a > pk) pk = a; }
+      var g = pk > 0 ? Math.min(8, 0.9 / pk) : 1;
+      for (i = 0; i < n; i++) { var q = Math.max(-1, Math.min(1, x[i] * g)); v.setInt16(44 + i * 2, q < 0 ? q * 0x8000 : q * 0x7FFF, true); }
+      return new Blob([buf], { type: 'audio/wav' });
+    }
+    function useMedia(src, kind, sig) {
+      vwrap.innerHTML = ''; media = el(kind, ''); media.controls = true; media.setAttribute('playsinline', ''); media.style.cssText = 'max-width:100%;width:480px;display:block;margin:.4em 0';
+      fileSig = sig; media.src = src; vwrap.appendChild(media); taps = []; recorded = !!passId && recFiles().indexOf(fileSig) >= 0; active = true;
+      res.style.display = 'none'; res.innerHTML = ''; paint();
+    }
+    if (bRecT) bRecT.onclick = function () {
+      if (recording) {      // ■ 停
+        var cap = null; try { cap = recT.stop(); } catch (e) { cap = null; } recT = null; recording = false;
+        bRecT.textContent = '● 重新录一遍'; row.style.display = ''; drow.style.display = '';
+        if (!cap || !cap.x || !cap.x.length) { recInfo.textContent = '没有录到声音。'; paint(); return; }
+        recInfo.textContent = '录好了（' + Math.round(cap.x.length / cap.sr) + ' 秒）：放这一遍，跟着点。';
+        useMedia(URL.createObjectURL(wavBlob(cap.x, cap.sr)), 'audio', 'rec|' + Date.now());
+        return;
+      }
+      if (!(PN.mic && PN.mic.open && PN.mic.record)) { recInfo.textContent = '这一页用不了麦克风。'; return; }
+      if (MT.audio.ensure) MT.audio.ensure();
+      recInfo.textContent = '正在打开麦克风……';
+      PN.mic.open().then(function () {
+        if (!box.isConnected) return;
+        try { recT = PN.mic.record(); } catch (e) { recT = null; }
+        if (!recT) { recInfo.textContent = '麦克风用不了。'; return; }
+        recording = true; active = false; if (media) { try { media.pause(); } catch (e) { } }
+        bRecT.textContent = '■ 停'; recInfo.textContent = '正在录：弹完、唱完点“■ 停”。'; row.style.display = 'none'; drow.style.display = 'none'; res.style.display = 'none';
+      }).catch(function (err) { recInfo.textContent = '麦克风用不了：' + String(err && err.message || err) + '。连着 MIDI 的不用这个（自由演奏分析会量速度）；没有 MIDI 的，先只练不测，修好麦克风再测。'; });
+    };
     file.onchange = function () {
       var f = file.files && file.files[0]; if (!f) return;
       vwrap.innerHTML = ''; media = el(/^audio\//.test(f.type) ? 'audio' : 'video', ''); media.controls = true; media.setAttribute('playsinline', ''); media.style.cssText = 'max-width:100%;width:480px;display:block;margin:.4em 0';
@@ -3235,6 +3332,7 @@
     };
     function now() { return media ? media.currentTime : performance.now() / 1000; }
     function tap(t) {
+      if (recording) return;      // 7z: no tap while it records
       if (t === undefined) t = now();
       active = true;
       if (media && taps.length && t < taps[taps.length - 1] - 0.05) taps = taps.filter(function (x) { return x < t - 0.05; });      // went back: tap again from here
@@ -3261,7 +3359,7 @@
         return;
       }
       big.textContent = taps.length ? String(taps.length) : '—';
-      info.textContent = taps.length ? '已点 ' + taps.length + ' 下' + (taps.length >= 2 ? '：' + (taps.length - 1) + ' 小节' + (nBars ? ' / ' + nBars : '') : '') : (media ? '放录像，第 1 小节的第 1 拍点第一下' : '');
+      info.textContent = taps.length ? '已点 ' + taps.length + ' 下' + (taps.length >= 2 ? '：' + (taps.length - 1) + ' 小节' + (nBars ? ' / ' + nBars : '') : '') : (media ? '放这一遍，第 1 小节的第 1 拍点第一下' : mode === 'bars' ? '先录下这一遍' : '');
       bDone.disabled = taps.length < group + 1;
     }
     /* the result (pure, for tests): taps (seconds) → bars, groups */
@@ -3324,7 +3422,7 @@
           PN.records.resultBar(res, passId, r.ok);
         };
         rr.appendChild(bRec);
-      } else if (passId && recorded) res.appendChild(el('div', 'pn-note', fileSig && recFiles().indexOf(fileSig) >= 0 ? '这一份录像在这台设备上已经记过一次了（一份录像只记一次）；再算只是看一看。' : '这一遍已经记过了；再算只是看一看。'));      // E101
+      } else if (passId && recorded) res.appendChild(el('div', 'pn-note', fileSig && recFiles().indexOf(fileSig) >= 0 ? '这一遍在这台设备上已经记过一次了（一遍只记一次）；再算只是看一看。' : '这一遍已经记过了；再算只是看一看。'));      // E101
       else if (mark && PN.records && PN.records.markList) PN.records.markList(mark);
       box._last = r;
     };
@@ -4063,7 +4161,7 @@
         var only3 = r ? !r.r3 && !r.exc && r.r1 && r.r2 && r.r4 : !v.r3 && !v.exc;
         if (withExc && only3 && !Object.keys(st.exc).length) {      // ③ only, once a take
           var bx = el('button', 'pn-btn sm', '例外：听过了，这一处跳三全音也好');
-          bx.onclick = function () { if (!window.confirm('听过了、觉得这一处低音跳三全音也好，就标成例外（一首只能标一处，这一首会标成自查；把这一处弹一遍录下来留档）？')) return; st.exc[k] = 1; save(); reRecord(); paintRes(); };
+          bx.onclick = function () { if (!window.confirm('听过了、觉得这一处低音跳三全音也好，就标成例外（一首只能标一处，这一首会标成自查）？')) return; st.exc[k] = 1; save(); reRecord(); paintRes(); };
           td.appendChild(bx);
         }
         tr.appendChild(td); t.appendChild(tr);
@@ -4277,13 +4375,13 @@
         }
         if (r.flag && !r.ovr) {
           var bo = el('button', 'pn-btn sm', '听过了，算合理');
-          bo.onclick = function () { if (!window.confirm('听过了、觉得这个和弦合理，就算合理（改判只有一次，这一首会标成自查；把这一处弹一遍录下来留档）？')) return; st.ovr[r.i] = 1; save(); reRecord(); paintRes(); };
+          bo.onclick = function () { if (!window.confirm('听过了、觉得这个和弦合理，就算合理（改判只有一次，这一首会标成自查）？')) return; st.ovr[r.i] = 1; save(); reRecord(); paintRes(); };
           td.appendChild(bo);
         }
         tr.appendChild(td); t.appendChild(tr);
       });
       var wrap = el('div', 'pn-res'); wrap.appendChild(t); res.appendChild(wrap);
-      if (flags && !ovrN) res.appendChild(el('div', 'pn-note', '标“？”的是书里没列、可是 ① ③ 都满足的：点“▶ 听这一处”听一听，觉得合理就点“听过了，算合理”（只能改一次，录音留档）。'));
+      if (flags && !ovrN) res.appendChild(el('div', 'pn-note', '标“？”的是书里没列、可是 ① ③ 都满足的：点“▶ 听这一处”听一听，觉得合理就点“听过了，算合理”（只能改一次）。'));      // 7z (NP-4)
       var refRow = el('div', 'pn-row'), bRef = el('button', 'pn-btn', '▶ 听书的参考答案');
       bRef.onclick = function () { playEvents(hEvents(pc, pc.pos.map(function (P) { return P.ref; }), bpm)); };
       refRow.appendChild(bRef); res.appendChild(refRow);

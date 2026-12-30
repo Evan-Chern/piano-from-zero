@@ -7,7 +7,8 @@
  *     · the FIRST attempt of an item on a calendar day is its cold-start attempt (automatic);
  *     · "可以申请过关" (ready): on one day, 3 CONSECUTIVE good attempts;
  *     · next day (or later) the cold-start attempt decides: good → "正式过关" (passed); bad → back to not-ready;
- *       core technique rows (data-check3) also need that day's 动作三查 ticked before the pass counts;
+ *       core technique rows (data-check3) also need that day's 动作两查 ticked before the pass counts (7z, NP-2: 甩腕、不疼; it was
+ *       动作三查 with a video check — a day ticked then counts as before);
  *     · passed → core items reviewed on day +1, +3, +7, +14, +30, then 已稳固; other items once on day +7; on a due day the first attempt decides
  *       (good → next interval, bad → back to +1);
  *     · data-parts="A B C": each part is measured separately; the day's cold-start / streak rules apply to every part;
@@ -24,7 +25,14 @@
   /* reviews after passing (days from the pass): core items 1, 3, 7, 14, 30, then "已稳固" (kept up by the maintenance blocks,
      the stage exams' spot checks and the 30-day retests); other items one review after 7 days. No endless reviews. */
   var KEY = 'pn-records-v1', SCHED = [1, 3, 7, 14, 30], SCHED_MINOR = [7];
-  var R = PN.records = { _parts: {}, _once: {}, _exam: {}, _retest: {}, _retestParts: {}, _check3: {}, _core: {}, _streak: {} };
+  var R = PN.records = { _parts: {}, _once: {}, _exam: {}, _retest: {}, _retestParts: {}, _check3: {}, _core: {}, _streak: {}, _midi: {} };
+  /* 7z (NP-5: 两头的键): an item only MIDI can judge — every component recording it (data-pass) has data-need="midi" (found on its own
+     page, or the pass index's midi flag on any page; the row itself may say data-need="midi" too). Not passed and no MIDI connected:
+     it holds nobody back — its row says “要连 MIDI 才测（没连不挡着往下学）”, it has no self-grade, and the dashboard leaves it out of
+     the counts until it is passed. 7z2 (FX1): passed, its review or retest is left out of the due lists while MIDI is not connected
+     (R.due; the row says why), and comes back when it is */
+  R.needsMidi = function (id) { return !!(R._midi[id] || ((window.PN_PASSINDEX || {})[id] || {}).midi); };
+  function midiOn() { return !!(PN.midi && PN.midi.connected); }
   function today(d) { d = d || new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function addDays(s, n) { var d = new Date(s + 'T12:00:00'); d.setDate(d.getDate() + n); return today(d); }
   function zh(s) { if (!s) return ''; var p = s.split('-'); return (+p[1]) + ' 月 ' + (+p[2]) + ' 日'; }
@@ -56,7 +64,7 @@
         if (warm) return;                                                // no cold start today; still ready
         if (L[0].pain) return;                                           // stopped for pain: no cold start today, still ready (阶段 5 R1B)
         if (L[0].ok) {
-          if (opt.check3 && !c3[d]) { r.coldPending = d; return; }       // cold start good, waiting for that day's 动作三查
+          if (opt.check3 && !c3[d]) { r.coldPending = d; return; }       // cold start good, waiting for that day's 动作两查
           r.state = 'passed'; r.passedOn = d; r.coldPending = false; return;
         }
         r.state = 'new'; r.readyOn = null; r.coldPending = false; skipFirst = true; run = 0;   // failed cold start: earn "ready" again
@@ -263,9 +271,15 @@
   function svOpen(att, f) { var i = att.indexOf(f); if (i < 0) return false; for (var j = att.length - 1; j > i; j--) if (att[j].d === f.d && (att[j].part || null) === (f.part || null)) return false; return true; }
   function warmWhy(f, att) { return f.pain ? '疼痛停下' : f.sv ? '“不算数”的一遍' + (svOpen(att, f) ? '（回放听出真有问题，点“✗ 自评没合格”就记成没合格）' : '') : '练习版或练习速度'; }
   R.check3Today = function (id) { var db = R.load(); return !!((db.check3 || {})[id] || {})[today()]; };
+  /* due today: a review (after the pass), a retest (an exam item's 30-day retest; a failed one 7 days later at the earliest, E230) */
+  function reviewDue(st, d) { return !!(st.state === 'passed' && st.due && st.due <= d && !st.once); }
+  function retestDue(st, d) { return !!(st.retestDue && st.retestDue <= d && st.retest !== 'ok' && !(st.retest === 'fail' && d < st.retestFrom)); }
   R.status = function (id) {
     var st = R.state(id), d = today(), it = R.get(id);
+    if (R.needsMidi(id) && st.state !== 'passed' && !midiOn()) return { cls: 'new', text: '要连 MIDI 才测（没连不挡着往下学）' };      // 7z
     var todayA = it.attempts.filter(function (a) { return a.d === d && !a.practice; }), M = metaOf(id);
+    // 7z2 (FX1): passed, its review or retest due, no MIDI now — left out of the due lists (R.due) until MIDI is connected
+    if (R.needsMidi(id) && st.state === 'passed' && !midiOn() && (reviewDue(st, d) || retestDue(st, d))) return { cls: 'passed', text: (M.exam ? '已通过' : '已正式过关') + '（' + zh(st.passedOn) + '）· ' + (retestDue(st, d) ? '复测' : '复习') + '到期了，要连 MIDI 才测：连上 MIDI 的那天再做（没连不挡着往下学）' };
     if (M.exam) {
       if (M.parts && st.parts && st.state !== 'passed') {      // an exam row in parts: each part is examined on its own first attempt of a day
         // 7y E239 (W31: x7 ⑦、x7m ①): a part whose first entry today is a mark (a practice copy, a practice tempo) or a pain stop is not
@@ -292,8 +306,8 @@
       if (rvW) return { cls: 'passed', text: '已正式过关（' + zh(st.passedOn) + '）· 下次复习 ' + zh(st.due) + ' · 今天不算复习（今天的第一遍是' + warmWhy(rvW, it.attempts) + '）：明天热身 5 分钟后的第一遍再复习' };
     }
     if (st.state === 'passed') return { cls: 'passed', text: '已正式过关（' + zh(st.passedOn) + '）· 下次复习 ' + zh(st.due) + (st.due <= d ? '（今天到期：今天第一遍就是复习）' : '') };
-    if (st.coldPending) return st.coldPending === d ? { cls: 'ready', text: '冷启动合格：今天勾完下面的动作三查就正式过关' }
-      : { cls: 'ready', text: '那天冷启动合格了，但当天没有勾动作三查：今天热身后重新冷启动一遍，三查今天勾上' };
+    if (st.coldPending) return st.coldPending === d ? { cls: 'ready', text: '冷启动合格：今天勾完下面的动作两查就正式过关' }
+      : { cls: 'ready', text: '那天冷启动合格了，但当天没有勾动作两查：今天热身后重新冷启动一遍，两查今天勾上' };
     if (st.state === 'ready' && st.parts) {
       var pp = M.parts || [], pend = pp.filter(function (x) { return st.parts[x] !== 'passed'; });
       return { cls: 'ready', text: '可以申请过关 · 已过关的部分：' + (pp.filter(function (x) { return st.parts[x] === 'passed'; }).join('、') || '还没有') + ' · 还要冷启动的部分：' + pend.join('、') + '（每部分当天的第一遍就是它的冷启动）' };
@@ -339,9 +353,10 @@
   R.due = function () {
     var db = R.load(), d = today(), out = [];
     Object.keys(db.items).forEach(function (id) {
+      if (R.needsMidi(id) && !midiOn()) return;      // 7z2 (FX1): an item only MIDI can judge waits for MIDI — it holds nobody back
       var st = R.state(id);
-      if (st.state === 'passed' && st.due && st.due <= d && !st.once) out.push({ id: id, since: st.due, core: isCore(id), rt: false });
-      if (st.retestDue && st.retestDue <= d && st.retest !== 'ok' && !(st.retest === 'fail' && d < st.retestFrom)) out.push({ id: id, since: st.retest === 'fail' ? st.retestFrom : st.retestDue, core: true, rt: true });      // E230
+      if (reviewDue(st, d)) out.push({ id: id, since: st.due, core: isCore(id), rt: false });
+      if (retestDue(st, d)) out.push({ id: id, since: st.retest === 'fail' ? st.retestFrom : st.retestDue, core: true, rt: true });      // E230
     });
     out.sort(function (a, b) { return (b.rt - a.rt) || (b.core - a.core) || (a.since < b.since ? -1 : a.since > b.since ? 1 : 0); });
     return out.map(function (x) { return x.id; });
@@ -387,6 +402,7 @@
 
   // ---------------------------------------------------------------- table UI
   var rows = {};
+  document.addEventListener('pn-midi-state', function () { Object.keys(rows).forEach(function (id) { if (R.needsMidi(id)) R.refresh(id); }); });      // 7z
   R.refresh = function (id) {
     (rows[id] || []).forEach(function (u) { var st = R.status(id); u.st.textContent = st.text; u.st.className = 'pn-st ' + st.cls; if (u.c3) { var on = R.check3Today(id); u.c3.forEach(function (cb) { if (on) cb.checked = true; }); } });
   };
@@ -405,12 +421,14 @@
       if (tr.getAttribute('data-streak') === 'days') R._streak[id] = true;
       if (!exam) R._core[id] = tr.getAttribute('data-core') === '1';
       if (tr.getAttribute('data-parts')) R._parts[id] = tr.getAttribute('data-parts').trim().split(/\s+/);
-      var check3 = tr.getAttribute('data-kind') === 'tech' && tr.getAttribute('data-core') === '1' && tr.getAttribute('data-check3');
+      // 7z5 ② (第十五节第 5 条): a ★ row (data-core="1") with data-check3 has the two ticks and waits for them, whatever its data-kind
+      // (第 47、58 课 弹唱 ★); a row without ★ has none (build_book shows only “弹的时候留意：……”)
+      var check3 = tr.getAttribute('data-core') === '1' && tr.hasAttribute('data-check3');
       if (check3) R._check3[id] = true;
       var u = { st: document.createElement('div') }; u.st.className = 'pn-st';
       var ok = document.createElement('button'); ok.className = 'pn-btn sm'; ok.textContent = '✓ 自评合格';
       var no = document.createElement('button'); no.className = 'pn-btn sm'; no.textContent = '✗ 自评没合格';
-      ok.title = no.title = '只在没有麦克风、或这一项本来就靠检查表时用；冷启动那一遍要保存录音或录像';
+      ok.title = no.title = '只在机器测不了时用：弹完回放听这一遍，再点';      // 7z (NP-4): no archive
       // a multi-part item (data-parts): one self-grade covers every part of it — or only the parts named in data-self-parts
       // (e.g. data-parts="P S" data-self-parts="S": the piano part is measured by the analyzer, only the singing is self-graded)
       var selfParts = tr.getAttribute('data-self-parts') ? tr.getAttribute('data-self-parts').trim().split(/\s+/) : null;
@@ -431,12 +449,43 @@
         // 7y E242 (W31: x7m ③ data-self-parts="B"): a part measured on this page only by page quizzes (pn-test: scored on the screen,
         // no microphone needed) is not offered — there is no self-grade for it
         partSel = document.createElement('select'); partSel.className = 'pn-partsel'; partSel.title = '自评记到哪一部分';
-        [[selfParts.join(' '), '只记 ' + selfParts.join('、')]].concat(R._parts[id].filter(function (p) { return selfParts.indexOf(p) < 0 && !quizOnly(p); }).map(function (p) { return [p, '只记 ' + p + '（没有麦克风时）']; }))
+        [[selfParts.join(' '), '只记 ' + selfParts.join('、')]].concat(R._parts[id].filter(function (p) { return selfParts.indexOf(p) < 0 && !quizOnly(p); }).map(function (p) { return [p, '只记 ' + p]; }))      // 7z3 ④: no “（没有麦克风时）” (the book takes the iPad's microphone as given)
           .forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; partSel.appendChild(op); });
         partSel.onchange = function () { var lab = partSel.value.split(' ').join('、'); ok.textContent = '✓ 自评合格（' + lab + '）'; no.textContent = '✗ 自评没合格（' + lab + '）'; };
       }
+      /* 7z5 ① (第十五节第 4 条): a part recorded by a scoring component — one that judges and not only with MIDI (the pass index's sc, from
+         every page: not the recording box, not data-need="midi" / data-midi-only, not a review or retest-only copy) — is not passed by
+         one's own word: no “✓ 自评合格” for it. “✗ 自评没合格” stays (it only records a fail; E211's “不算数” take, E228). A flip under an
+         analyzer's result stays as it was (标为自查). data-noself="0" keeps both buttons, data-noself="1" none, as before. A row in parts:
+         the selector's first choice is the parts not scored (data-self-parts when it names only those), then each part on its own;
+         “✓” only while the choice is parts not scored */
+      var scP = ((window.PN_PASSINDEX || {})[id] || {}).sc || [], prts = R._parts[id] && R._parts[id].length ? R._parts[id] : null;
+      var isSc = function (p) { return scP.indexOf('*') >= 0 || scP.indexOf(p) >= 0; };
+      // data-noself="ok" (7z5, 协调人: 抽签以后脚本现做分析器的行 — the index cannot see them): as a row scored by the index — no “✓”,
+      // “✗” stays; with data-self-parts, those parts keep “✓” (the others are scored)
+      var nsA = tr.getAttribute('data-noself');
+      var unsc = nsA === 'ok' ? (prts && selfParts ? prts.filter(function (p) { return selfParts.indexOf(p) >= 0; }) : [])
+        : prts ? prts.filter(function (p) { return !isSc(p); }) : (scP.length ? [] : null);      // null: nothing scores the row
+      var sc7 = nsA !== '0' && unsc !== null && !(prts && unsc.length === prts.length);
+      if (sc7) {
+        partSel = null;
+        if (prts && prts.length > 1) {
+          var grp = unsc.length ? (selfParts && selfParts.length && selfParts.every(function (p) { return unsc.indexOf(p) >= 0; }) ? selfParts : unsc) : prts;
+          partSel = document.createElement('select'); partSel.className = 'pn-partsel'; partSel.title = '自评记到哪一部分';
+          [[grp.join(' '), (unsc.length ? '只记 ' : '全部部分：') + grp.join('、')]].concat(prts.filter(function (p) { return !(grp.length === 1 && grp[0] === p); }).map(function (p) { return [p, '只记 ' + p]; }))
+            .forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; partSel.appendChild(op); });
+        }
+        var paint7 = function () {
+          var cur = partSel ? partSel.value.split(' ') : null;
+          ok.style.display = unsc.length && cur && cur.every(function (p) { return unsc.indexOf(p) >= 0; }) ? '' : 'none';
+          var lab = cur ? '（' + cur.join('、') + '）' : '';
+          ok.textContent = '✓ 自评合格' + lab; no.textContent = '✗ 自评没合格' + lab;
+        };
+        if (partSel) partSel.onchange = paint7;
+        paint7();
+      }
       function selfGrade(v) {
-        var ps = selfParts ? (partSel ? partSel.value.split(' ').filter(Boolean) : selfParts) : (partSel && partSel.value ? [partSel.value] : R._parts[id]);
+        var ps = sc7 ? (partSel ? partSel.value.split(' ').filter(Boolean) : prts) : selfParts ? (partSel ? partSel.value.split(' ').filter(Boolean) : selfParts) : (partSel && partSel.value ? [partSel.value] : R._parts[id]);
         if (ps && ps.length) ps.forEach(function (p) { R.attempt(id, v, null, { src: 'self', part: p }); }); else R.attempt(id, v, null, { src: 'self' });
       }
       // exam rows: a self-grade becomes the official result, so it needs a second tap to confirm
@@ -456,12 +505,17 @@
       // data-noself="1" hides the self-grade buttons, data-noself="0" forces them (e.g. an ear row measured by the microphone,
       // whose no-microphone route is "play only + phone recording + self-grade"); by default ear rows (scored on screen) have none
       var ns = tr.getAttribute('data-noself');
-      if (ns === '0' || (ns !== '1' && tr.getAttribute('data-kind') !== 'ear')) { if (partSel) td.appendChild(partSel); td.appendChild(ok); td.appendChild(no); }
+      // 7z: an item only MIDI can judge (its components all data-need="midi", or the row's own data-need): no self-grade
+      var mcs = [].filter.call(document.querySelectorAll('[data-pass]'), function (c) { return c.getAttribute('data-pass') === id && !tr.contains(c); });
+      if (tr.getAttribute('data-need') === 'midi' || (mcs.length && mcs.every(function (c) { return c.getAttribute('data-need') === 'midi'; }))) { R._midi[id] = true; ns = '1'; }
+      if (ns === '0' || ns === 'ok' || (ns !== '1' && tr.getAttribute('data-kind') !== 'ear')) { if (partSel) td.appendChild(partSel); td.appendChild(ok); td.appendChild(no); }      // 7z5: "ok" — ✗ only
       if (check3) {
         var box = document.createElement('div'); box.className = 'pn-c3';
-        box.innerHTML = '<b>今天的动作三查：</b>';
+        box.innerHTML = '<b>今天的动作两查：</b>';
         u.c3 = [];
-        ['① 录像对照过', '② 弹完 3 秒内甩松', '③ 申请过关以后到今天早上都不疼'].forEach(function (t) {
+        // 7z (NP-2): 动作两查 — the video check is gone; both ticked = that day's check done (stored as before: one mark a day, so a day
+        // ticked with the three boxes still counts)
+        ['① 甩腕：手腕 3 秒内晃得起来', '② 不疼：申请过关以后到今天早上都不疼'].forEach(function (t) {
           var l = document.createElement('label'); l.className = 'pn-chk sm'; l.innerHTML = '<input type="checkbox"> ' + t;
           u.c3.push(l.firstChild); box.appendChild(l);
         });
@@ -589,7 +643,7 @@
         L.forEach(function (e, i) {
           var tr = PN.el('tr'), td = PN.el('td');
           tr.appendChild(PN.el('td', '', String(i + 1)));
-          var tt = PN.el('td'); tt.textContent = e.title + (e.pass ? '' : '（自己练成' + (e.cold ? '，' + zh(e.cold) + '合格' : '') + (e.video ? '，录像：' + e.video : '') + '）'); tr.appendChild(tt);
+          var tt = PN.el('td'); tt.textContent = e.title + (e.pass ? '' : '（自己练成' + (e.cold ? '，' + zh(e.cold) + '合格' : '') + '）'); tr.appendChild(tt);      // 7z (NP-4): no video kept
           tr.appendChild(PN.el('td', '', repCats(e)));
           tr.appendChild(PN.el('td', '', zh(e.added)));
           tr.appendChild(PN.el('td', '', repLast(e) ? zh(repLast(e)) : '还没轮到'));
@@ -614,8 +668,7 @@
       r1.appendChild(PN.el('span', 'pn-note', '哪一首：')); r1.appendChild(sel); f.appendChild(r1);
       var r2 = PN.el('div', 'pn-row'), title = document.createElement('input'); title.type = 'text'; title.placeholder = '曲名'; title.size = 28;
       var cold = document.createElement('input'); cold.type = 'date'; cold.title = '另一天的第一遍合格的那天';
-      var vid = document.createElement('input'); vid.type = 'text'; vid.placeholder = '那一遍的录像存在哪里'; vid.size = 22;
-      r2.appendChild(title); r2.appendChild(PN.el('span', 'pn-note', ' 合格那天 ')); r2.appendChild(cold); r2.appendChild(vid); f.appendChild(r2);
+      r2.appendChild(title); r2.appendChild(PN.el('span', 'pn-note', ' 合格那天 ')); r2.appendChild(cold); f.appendChild(r2);      // 7z (NP-4): the video field is gone
       function radios(name, map) { var r = PN.el('div', 'pn-row'); Object.keys(map).forEach(function (k, i) { var l = PN.el('label', 'pn-chk', '<input type="radio" name="' + name + '"' + (i ? '' : ' checked') + ' value="' + k + '"> ' + map[k]); r.appendChild(l); }); return r; }
       var nm0 = 'rep' + Math.floor(Math.random() * 1e6), rk = radios(nm0 + 'k', REP_KIND), rf = radios(nm0 + 'f', REP_FEEL);
       f.appendChild(rk); f.appendChild(rf);
@@ -624,14 +677,14 @@
       var msg = PN.el('div', 'pn-note', ''), r4 = PN.el('div', 'pn-row'), go = PN.el('button', 'pn-btn', '登记');
       r4.appendChild(go); f.appendChild(r4); f.appendChild(msg);
       sel.onchange = function () {
-        var id = sel.value; title.value = id ? (idx[id].label || '').replace(/^第 \d+ 课 · /, '') : ''; cold.style.display = vid.style.display = id ? 'none' : '';
+        var id = sel.value; title.value = id ? (idx[id].label || '').replace(/^第 \d+ 课 · /, '') : ''; cold.style.display = id ? 'none' : '';
         if (id) { var want = idx[id].kind === 'sing' ? 'sing' : 'solo', rb = rk.querySelector('input[value="' + want + '"]'); if (rb) rb.checked = true; }      // E73: a singing row is 弹唱
       };
       go.onclick = function () {
         var id = sel.value, val = function (r) { var x = r.querySelector('input:checked'); return x ? x.value : ''; };
         if (!title.value.trim()) { msg.textContent = '先写曲名。'; return; }
-        if (!id && !cold.value) { msg.textContent = '自己练成的曲子要写合格的那天（照那一课的标准、另一天的第一遍合格），录像要留着。'; return; }
-        R.repAdd({ title: title.value, pass: id, kind: val(rk), feel: val(rf), film: cf.firstChild.checked, mem: cm.firstChild.checked, cold: id ? (R.state(id).passedOn || '') : cold.value, video: id ? '' : vid.value });
+        if (!id && !cold.value) { msg.textContent = '自己练成的曲子要写合格的那天（照那一课的标准、另一天的第一遍合格）。'; return; }
+        R.repAdd({ title: title.value, pass: id, kind: val(rk), feel: val(rf), film: cf.firstChild.checked, mem: cm.firstChild.checked, cold: id ? (R.state(id).passedOn || '') : cold.value });
         render();
       };
       box.appendChild(f);
@@ -773,10 +826,12 @@
       var stages = {};
       Object.keys(idx).forEach(function (id) { var x = idx[id]; (stages[x.stage] = stages[x.stage] || []).push(id); });
       h += '<table><tr><th>阶段</th><th>核心项正式过关</th><th>全部项正式过关</th><th>可以申请过关</th><th>考核项通过</th><th>用过自评的项目</th></tr>';
+      var mSkip = 0;      // 7z: items only MIDI can judge, not passed — left out of the counts (they hold nobody back)
       Object.keys(stages).sort(function (a, b) { return a - b; }).forEach(function (s) {
-        var ids = stages[s], les = ids.filter(function (i) { return !/^exam-/.test(i); }), ex = ids.filter(function (i) { return /^exam-/.test(i); });
-        var core = les.filter(function (i) { return idx[i].core; });
         var stt = function (i) { return R.state(i).state; };
+        var ids = stages[s].filter(function (i) { var out = (idx[i].midi || R._midi[i]) && stt(i) !== 'passed'; if (out) mSkip++; return !out; });
+        var les = ids.filter(function (i) { return !/^exam-/.test(i); }), ex = ids.filter(function (i) { return /^exam-/.test(i); });
+        var core = les.filter(function (i) { return idx[i].core; });
         // 7w E224 (RB3 必改 1): a self-graded take or a flip (改判) — a practice mark has no src (it was counted: nearly every item had one)
         var self = ids.filter(function (i) { var it = db.items[i]; return it && it.attempts.some(function (a) { return !a.practice && (a.src === 'self' || a.src === 'override'); }); }).length;
         // 7y E240 (W31): a stage with two exam pages (阶段 7: the mid-stage check x7m and the graduation x7) counts each on its own,
@@ -789,6 +844,7 @@
           exCell + '</td><td>' + self + '</td></tr>';
       });
       h += '</table>';
+      if (mSkip) h += '<p class="pn-note">要连 MIDI 才测、还没测过的 ' + mSkip + ' 项（例如两头的键）不算在上面的数里：没连 MIDI 的不用做，不挡着往下学。</p>';      // 7z
       p.innerHTML = h; box.appendChild(p);
       var row = PN.el('div', 'pn-row');
       var exb = PN.el('button', 'pn-btn', '⇩ 导出记录'), im = PN.el('label', 'pn-btn', '⇧ 导入记录<input type="file" accept=".json,application/json" style="display:none">');
@@ -813,13 +869,19 @@
       row.appendChild(exb); row.appendChild(im); box.appendChild(row);
     }
     render();
+    document.addEventListener('pn-midi-state', function () { if (box.isConnected) render(); });      // 7z2: the due list follows MIDI (R.due)
   }
   PN.register('.pn-records', initDash);
   /* due list on a lesson page: <div class="pn-due"></div> */
   PN.register('.pn-due', function (box) {
-    var due = R.due(), idx = window.PN_PASSINDEX || {};
+    var idx = window.PN_PASSINDEX || {};
     box.classList.add('pn-w');
-    box.innerHTML = '<div class="pn-head">▶ 今天到期的复习</div>' + (due.length ? '<ul>' + due.slice(0, 3).map(function (id) { var x = idx[id] || {}; return '<li>' + (x.core ? '★ ' : '') + '<a href="' + (x.page || '#') + '#' + id + '">' + (x.label || id) + '</a></li>'; }).join('') + '</ul><p class="pn-note">这次练琴就做这' + Math.min(3, due.length) + '项（热身之后、新内容之前，第一遍就是复习）' + (due.length > 3 ? '；另外还有 ' + (due.length - 3) + ' 项，以后几次再做，晚几天不要紧' : '') + '。全部清单见附录 E。</p>' : '<p class="pn-note">今天没有到期的复习。</p>');
+    function render() {
+      var due = R.due();
+      box.innerHTML = '<div class="pn-head">▶ 今天到期的复习</div>' + (due.length ? '<ul>' + due.slice(0, 3).map(function (id) { var x = idx[id] || {}; return '<li>' + (x.core ? '★ ' : '') + '<a href="' + (x.page || '#') + '#' + id + '">' + (x.label || id) + '</a></li>'; }).join('') + '</ul><p class="pn-note">这次练琴就做这 ' + Math.min(3, due.length) + ' 项（热身之后、新内容之前，第一遍就是复习）' + (due.length > 3 ? '；另外还有 ' + (due.length - 3) + ' 项，以后几次再做，晚几天不要紧' : '') + '。全部清单见附录 E。</p>' : '<p class="pn-note">今天没有到期的复习。</p>');
+    }
+    render();
+    document.addEventListener('pn-midi-state', function () { if (box.isConnected) render(); });      // 7z2: R.due leaves out what only MIDI can judge while it is not connected
   });
   R._initTable = initTable;      // for tests
   document.addEventListener('DOMContentLoaded', function () {

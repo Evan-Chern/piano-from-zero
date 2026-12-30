@@ -161,6 +161,19 @@
       box.appendChild(lrow);
     }
     bar.appendChild(bGo); bar.appendChild(prog); bar.appendChild(timer); box.appendChild(bar);
+    /* 7z (NP-5: 两头的键): data-need="midi" — a quiz only MIDI can judge (the microphone does not hear A0–B1, D7–C8 well enough). Without
+       MIDI the box says so, “▶ 开始” cannot be pressed, nothing is recorded (no fail: it does not hold the learner back); with MIDI it runs
+       as usual, answered on the keys only (not the microphone, not the screen keyboard). Its pass row: pn-records */
+    /* 7z2 (FX1): data-need-quiet="1" with it — the page says it itself (第 2 课、x0 的两头的键): no note, only “▶ 开始” held back */
+    var needMidi = box.getAttribute('data-need') === 'midi', needQuiet = needMidi && box.getAttribute('data-need-quiet') === '1', needN = null;
+    function needOn() { return !!(PN.midi && PN.midi.connected); }
+    function needPaint() {
+      if (!needMidi || !box.isConnected) return;
+      if (!needN && !needQuiet) { needN = el('div', 'pn-note pn-needmidi', ''); box.insertBefore(needN, bar.nextSibling); }
+      var on = needOn(); if (needN) needN.textContent = on ? '这一项只在连 MIDI 时测：已经连上 MIDI，可以测了。' : (PN.NEED_MIDI_TXT || '这一项要连 MIDI 才能测；没连 MIDI 的，这一项不做，不挡着往下学。');
+      if (!st) bGo.disabled = !on;
+    }
+    if (needMidi) { document.addEventListener('pn-midi-state', needPaint); needPaint(); }
     // exams: a pain stop records no result (the item is retaken another day, not failed); 第 7 批 E155: a lesson item played on the
     // keys (findkey, 指法, 识谱, 听写 …) too — 不算没过 (a quiz answered by clicking has nothing to hurt: none)
     var bPainQ = null, examQ = /^exam-/.test(cfg.passId || '');
@@ -171,7 +184,7 @@
       bPainQ.onclick = function () {
         if (!st) return;
         if (cfg.painVoid && !window.confirm('疼痛，停下？这一道作废，不记成绩；下一次点“开始”是一道新题。')) return;
-        clearInterval(tick); if (unlisten) unlisten(); unlisten = null; st = null; brkQOff();      // E228
+        clearInterval(tick); if (unlisten) unlisten(); unlisten = null; st = null; brkQOff(); midiWOff();      // E228; 7z3
         if (MT.stopAll) MT.stopAll();
         bGo.textContent = '▶ 开始'; stage.innerHTML = ''; opts.innerHTML = ''; bPainQ.style.display = 'none';
         if (PN.records) PN.records.attempt(cfg.passId, false, null, { pain: true, part: box.getAttribute('data-part') || null, retest: box.hasAttribute('data-retest-only') });
@@ -179,8 +192,12 @@
         res.style.display = ''; res.innerHTML = '<div class="pn-verdict">已停下：' + (cfg.painVoid ? '这一道作废，不记成绩（今天这一项不算冷启动、也不算复习，不算没过）；下一次点“开始”是一道新题。' : examQ ? '这一项今天不再记录成绩，改天再考，不算没过。' : '今天这一项不算冷启动、也不算复习，不算没过；改天再测。') + '</div><div class="pn-note">按第 1 课的疼痛规则处理（表 1.1）：疼的地方第二天还疼，先停 2–3 天。</div>';
       };
     }
-    var bPaced = null;
-    if (cfg.paced) {
+    /* 7z (NP-5): “按固定节奏报题（录像核对）” — the prompts at a fixed pace, checked against a phone video — is not shown any more: the
+       book takes the iPad's microphone as given and keeps no video (the pages no longer speak of it). The code stays, off (PACED_ON);
+       7z2: its words still speak of a phone video — change them before turning it on.
+       The chord quiz's own route without MIDI (pn-assess) stays: it records with the microphone and plays the take back */
+    var bPaced = null, PACED_ON = false;
+    if (cfg.paced && PACED_ON) {
       var prow = el('div', 'pn-row');
       bPaced = el('button', 'pn-btn', '没有麦克风：按固定节奏报题（录像核对）');
       prow.appendChild(bPaced); box.appendChild(prow);
@@ -195,7 +212,7 @@
        records nothing, marks nothing (it went on listening and its clock could finish it and record it) */
     function gone() {
       if (box.isConnected) return false;
-      clearInterval(tick); tick = 0; if (unlisten) unlisten(); unlisten = null; st = null; brkQOff();      // E228
+      clearInterval(tick); tick = 0; if (unlisten) unlisten(); unlisten = null; st = null; brkQOff(); midiWOff();      // E228; 7z3
       if (paced) { clearInterval(paced.tick); paced = null; }
       return true;
     }
@@ -213,7 +230,7 @@
       if (!st || gone()) return;
       if (cfg.time) {      // the whole quiz
         var rcd = quizRecordable();
-        clearInterval(tick); if (unlisten) unlisten(); unlisten = null; st = null;
+        clearInterval(tick); if (unlisten) unlisten(); unlisten = null; st = null; midiWOff();      // 7z3
         if (MT.stopAll) MT.stopAll();
         bGo.textContent = '▶ 再来一次'; stage.innerHTML = ''; opts.innerHTML = ''; timer.textContent = ''; prog.textContent = ''; fb.textContent = ''; if (bPainQ) bPainQ.style.display = 'none';
         res.style.display = '';
@@ -231,10 +248,27 @@
       var bc = el('button', 'pn-btn', '▶ 继续（换一题）'); bc.onclick = function () { if (!st || !st.paused) return; st.paused = false; fb.textContent = ''; brkQOn(); nextItem(); }; fb.appendChild(bc);
       box._broke = why;      // tests
     }
+    /* 7z3 (协调人 12-30, as E228's “中途被打断”): a quiz answered on the keys with MIDI connected at its start (PN.input.listen takes
+       MIDI then, not the microphone) whose MIDI input goes away on the way (PN.midi.watch) stops at once and counts neither way: no
+       attempt, no mark (today's cold start is still there), nothing for data-mark — the questions left would only have run out of time
+       or been answered late. MIDI coming back does not resume it (“▶ 再来一次”); without MIDI it does not go on with the microphone */
+    var midiW = null;
+    function midiWOff() { if (midiW) { midiW.stop(); midiW = null; } }
+    function onMidiGone() {
+      midiWOff();
+      if (!st || gone()) return;
+      clearInterval(tick); tick = 0; if (unlisten) unlisten(); unlisten = null; st = null; brkQOff();
+      if (MT.stopAll) MT.stopAll();
+      bGo.textContent = '▶ 再来一次'; stage.innerHTML = ''; opts.innerHTML = ''; timer.textContent = ''; prog.textContent = ''; fb.textContent = ''; if (bPainQ) bPainQ.style.display = 'none';
+      res.style.display = ''; res.innerHTML = '<div class="pn-verdict">这一遍不算数：MIDI 断开了</div><div class="pn-note">' + PN.MIDI_GONE_TXT + '</div>';
+      needPaint();
+      if (cfg.onEnd) cfg.onEnd('midi');
+      box._broke = 'midi';      // tests
+    }
     function finish() {
       if (!st) return;
       if (gone()) return;      // E206
-      brkQOff();      // E228
+      brkQOff(); midiWOff();      // E228; 7z3
       clearInterval(tick); if (unlisten) unlisten(); unlisten = null;
       var answered = st.right + st.wrong, accv = answered ? st.right / answered : 0;
       // cfg.noteScore (旋律听写): the accuracy is the share of right NOTES over all the questions, not of whole questions
@@ -259,7 +293,7 @@
       if (mkQ && PN.records && PN.records.markPractice) PN.records.markList(mkQ);
       if (recordIt) { PN.records.attempt(cfg.passId, ok, metr || { right: st.right, wrong: st.wrong, acc: Math.round(accv * 100) / 100 }, { part: box.getAttribute('data-part') || null, retest: box.hasAttribute('data-retest-only') }); PN.records.resultBar(res, cfg.passId, ok, (cfg.noFlip !== undefined ? cfg.noFlip : cfg.inputMode !== 'keys') ? { noFlip: true } : null); }      // E133: answered by clicking on the screen (not played on the keys): no “改判”
       else if (cfg.passId && cfg.kbdPractice && st.kbdUsed) res.appendChild(el('div', 'pn-note', '这一次用了屏幕键盘作答：只算练习，不记进过关记录（这一项练的是真琴上的手）。'));
-      bGo.textContent = '▶ 再来一次'; st = null; stage.innerHTML = ''; opts.innerHTML = ''; if (bPainQ) bPainQ.style.display = 'none';
+      bGo.textContent = '▶ 再来一次'; st = null; stage.innerHTML = ''; opts.innerHTML = ''; if (bPainQ) bPainQ.style.display = 'none'; needPaint();      // 7z
       if (cfg.onEnd) cfg.onEnd('finish');      // E170
     }
     function nextItem() {
@@ -329,14 +363,16 @@
     bGo.onclick = function () {
       if (paced) return;
       if (st) return finish();
+      if (needMidi && !needOn()) { needPaint(); return; }      // 7z: data-need="midi"
       st = { right: 0, wrong: 0, slow: 0, run: 0, best: 0 }; res.style.display = 'none'; fb.textContent = '';
       if (cfg.passId && PN.records) { var cn = PN.records.coldNote(cfg.passId, box.getAttribute('data-part')); if (cn) fb.textContent = cn; }
       bGo.textContent = '■ 结束'; if (bPainQ) bPainQ.style.display = '';
       brkQOn();      // E228
       if (cfg.inputMode === 'keys') {
         unlisten = PN.input.listen(function (ev) { if (ev.src === 'kbd') st.kbdUsed = true; if (kbd && ev.src !== 'kbd') kbd.flash(ev.midi, 'hit'); answer(ev.midi); },
-          { mic: cfg.mic !== false, kbd: kbd, onMicError: function () { fb.textContent = kbd ? (cfg.kbdPractice ? '麦克风用不了：可以用屏幕上的键盘练习（这一项练的是真琴上的手，屏幕键盘作答不记录），或者连接 MIDI。' : '麦克风用不了：可以点屏幕上的键盘作答（照常记录），或者连接 MIDI。') : (bPaced ? '麦克风用不了：点上面的“按固定节奏报题（录像核对）”，或者连接 MIDI。' : '麦克风用不了：连接 MIDI，或者检查开课准备里的麦克风设置。'); } });
+          { mic: cfg.mic !== false && !needMidi, kbd: needMidi ? null : kbd, onMicError: function () { fb.textContent = kbd ? (cfg.kbdPractice ? '麦克风用不了：可以用屏幕上的键盘练习（这一项练的是真琴上的手，屏幕键盘作答不记录），或者连接 MIDI。' : '麦克风用不了：可以点屏幕上的键盘作答（照常记录），或者连接 MIDI。') : (bPaced ? '麦克风用不了：点上面的“按固定节奏报题（录像核对）”，或者连接 MIDI。' : '麦克风用不了：连接 MIDI，或者检查开课准备里的麦克风设置。'); } });
       }
+      midiWOff(); if (cfg.inputMode === 'keys' && PN.midi && PN.midi.connected && PN.midi.watch) midiW = PN.midi.watch(onMidiGone);      // 7z3
       if (cfg.time) {
         var tEnd = performance.now() + cfg.time * 1000;
         tick = setInterval(function () { if (gone()) return; var left = Math.max(0, (tEnd - performance.now()) / 1000); timer.textContent = Math.ceil(left) + ' 秒'; if (left <= 0) finish(); }, 200);
